@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Osetin Helper
  * Description: Adds Recipe support to use within a theme
- * Version: 2.2
+ * Version: 2.2.1
  * Author: PinSupreme
  * Author URI: http://pinsupreme.com
  * Text Domain: osetin-helper
