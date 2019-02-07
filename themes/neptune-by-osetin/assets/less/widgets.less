@@ -1,4 +1,7 @@
 .widget{
+  .textwidget iframe {
+    max-width: 100%;
+  }
   .shortcode-categories-icons {
     table {
       width: 100%;
@@ -301,7 +304,7 @@
   }
 
   // POPULAR POSTS WIDGET
-  &.widget_widget_tptn_pop {
+  &.widget_widget_tptn_pop, &.tptn_posts_list_widget {
     ul {
       list-style: none;
       margin: 0px;
@@ -317,6 +320,7 @@
           width: 30%;
           img {
             max-width: 100%;
+            width: 100%;
             height: auto;
             border-radius: @globalBorderRadius;
           }
@@ -402,7 +406,7 @@
       }
     }
   }
-  .widget.widget_widget_tptn_pop {
+  .widget.widget_widget_tptn_pop, .widget.tptn_posts_list_widget {
     .tptn_after_thumb {
       padding-top: 5px;
       .tptn_link {
@@ -477,7 +481,7 @@
     }
 
 
-    .widget.widget_widget_tptn_pop {
+    .widget.widget_widget_tptn_pop, .widget.tptn_posts_list_widget {
       ul {
         li {
           border-bottom: 1px solid rgba(255,255,255,0.1);

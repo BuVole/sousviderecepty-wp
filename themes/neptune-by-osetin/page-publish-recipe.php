@@ -105,23 +105,31 @@ function tsm_deregister_admin_styles() {
     </div>
   </div>
 
-
   <?php  
-  if(has_post_thumbnail()){
-    $page_bg_image_url = wp_get_attachment_url( get_post_thumbnail_id() );
-  }else{
-    $page_bg_image_url = get_template_directory_uri().'/assets/img/patterns/flowers_light.jpg';
-  } ?>
-  <div class="os-container">
-    <div class="page-intro-header with-background" style="<?php echo osetin_get_css_prop('background-image', $page_bg_image_url, false, 'background-repeat: repeat; background-position: top left; '); ?>">
-      <h2><?php the_title(); ?></h2>
+  if(osetin_is_imaged_header(get_the_ID())){
+    if(osetin_is_bbpress()){
+      $page_bg_image_url = get_template_directory_uri().'/assets/img/patterns/flowers_light.jpg';
+    }else{
+      $page_bg_image_url = wp_get_attachment_url( get_post_thumbnail_id() );
+    } ?>
+    <div class="os-container">
+      <div class="page-intro-header with-background" style="<?php echo osetin_get_css_prop('background-image', $page_bg_image_url, false, 'background-repeat: repeat; background-position: top left; '); ?>">
+        <h2><?php echo osetin_get_the_title(get_the_ID()); ?></h2>
+      </div>
     </div>
-  </div>
+    <?php
+  }
+  ?>
   <div class="os-container">
     
     <div class="page-w <?php if ( osetin_is_active_sidebar( 'sidebar-index' ) ) echo 'with-sidebar sidebar-location-right'; ?>">
       <div class="page-content">
         <article id="page-<?php the_ID(); ?>" <?php post_class(); ?>>
+          <?php 
+          if(osetin_is_regular_header(get_the_ID())){
+            echo '<h1 class="page-title">'.osetin_get_the_title(get_the_ID()).'</h1>';
+          }
+          ?>
           <?php 
           the_content();
           if ($user_allowed_to_edit_this_post){
@@ -132,6 +140,7 @@ function tsm_deregister_admin_styles() {
               }else{
                 echo '<h2 class="form-header">'.__('Edit your recipe', 'osetin').'</h2>';
               }
+              include_once(ABSPATH.'wp-admin/includes/plugin.php');
               acf_form($new_post);
               echo '</div>';
             }else{

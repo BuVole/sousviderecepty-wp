@@ -83,7 +83,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_55f2b328ad88a",
@@ -111,7 +112,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d2c9fd44e9",
@@ -194,7 +196,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d2cacd44ea",
@@ -235,6 +238,44 @@
             "max_height": "",
             "max_size": "",
             "mime_types": ""
+        },
+        {
+            "key": "field_5a919c90d49c4",
+            "label": "Show ingredients open by default on mobile",
+            "name": "ingredients_open_on_mobile",
+            "type": "true_false",
+            "instructions": "By default ingredients panel will be closed on mobile devices - users will have to click on a plus sign to open it, you can check this box and it will make it open by default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Show ingredients on mobile",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_5a919d309d286",
+            "label": "Show nutritions open by default on mobile",
+            "name": "nutritions_open_on_mobile",
+            "type": "true_false",
+            "instructions": "By default nutritions panel will be closed on mobile devices - users will have to click on a plus sign to open it, you can check this box and it will make it open by default.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Show nutritions on mobile",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         },
         {
             "key": "field_563d2cb7d44eb",
@@ -356,7 +397,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d2cc6d44ec",
@@ -430,7 +472,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d3d60481f4",
@@ -473,7 +516,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d2965d44e0",
@@ -516,7 +560,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_564043e538783",
@@ -532,7 +577,10 @@
                 "id": ""
             },
             "message": "Use Rounded Corners for Dropdown Menu",
-            "default_value": 0
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         },
         {
             "key": "field_563d2ffc2d467",
@@ -575,7 +623,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563d2d16d44ee",
@@ -632,5 +681,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1447052310
+    "modified": 1519492440
 }

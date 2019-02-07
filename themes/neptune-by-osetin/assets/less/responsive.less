@@ -5,8 +5,22 @@
   .all-wrapper {
     padding: 0px;
   }
+  .top-profile-links-box {
+    top: auto;
+    right: auto;
+    position: relative;
+    border-radius: 0px;
+    text-align: center;
+    li {
+      white-space: nowrap;
+    }
+  }
   .main-header, .main-footer {
     border-radius: 0px;
+  }
+  .main-header .search-trigger {
+    padding-right: 40px;
+    width: 95px;
   }
 }
 
@@ -32,12 +46,77 @@
 
 
 
-
-
-
 @media (max-width: 991px) {
+  // MEAL PLANS
+  .meal-plans-list .meal-plan-actions a {
+    padding-right: 0px;
+    margin-left: 0px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    margin-top: 0px;
+    border-right: none;
+  }
+
+  // MY RECIPES PAGE
+  .my-recipes-list li {
+    display: block;
+    padding-bottom: 0px;
+    .my-recipe-img {
+      display: block;
+      width: auto;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    .my-recipe-info {
+      display: block;
+      width: auto;
+      padding: 20px;
+    }
+  }
+
+  // TOP BAR LINKS
   .top-profile-links-box-container {
     display: none;
+    .top-profile-links-box {
+      text-align: left;
+    }
+    .top-profile-links-box ul {
+      display: flex;
+      li {
+        flex: 1;
+        border-right: 1px solid rgba(255,255,255,0.1);
+        padding: 7px 10px;
+        text-align: center;
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+  }
+
+  // STYLES ONLY WHEN USER IS LOGGED IN
+  body.logged-in {
+
+    // TOP BAR LINKS
+    .top-profile-links-box {
+      padding-bottom: 20px;
+    }
+    .top-profile-links-box ul {
+      flex-wrap: wrap;
+      li:first-child {
+        flex: 0 0 100%;
+        text-align: center;
+      }
+      li {
+        text-align: left;
+        flex: 0 0 50%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 7px 10px;
+      }
+    }
   }
   .frontend-publisher-w {
     padding: 20px;
@@ -70,6 +149,9 @@
     .cooking-mode-i {
       width: 100%;
       padding: 60px 20px 40px 20px;
+    }
+    .single-sharing-box {
+      display: none;
     }
     .cooking-mode-close-btn-w {
       z-index: 9999;
@@ -204,12 +286,21 @@
 
 
 @media (max-width: 454px) {
+  .existing-reviews-w {
+    padding: 20px;
+  }
+  div.all-wrapper div.userpro, div.userpro-overlay-inner div.userpro {
+    padding: 20px!important;
+  }
   .hero-roll-w .archive-item-i .archive-item-content {
     right: auto;
     left: 50%;
     .transform(translate(-50%,-50%));
     width: 100%;
     max-width: 350px;
+  }
+  .single-sharing-box {
+    display: none;
   }
   .recipe-big-titled-header-box .recipe-big-titled-header-image {
     height: 280px!important;
@@ -437,6 +528,9 @@
       float: none;
       display: inline-block;
     }
+    i {
+      display: none!important;
+    }
     .print-share-recipe-btn-w {
       display: none;
     }
@@ -645,9 +739,11 @@
   }
   .mobile-header-w .mobile-header {
     .mobile-menu-toggler {
-      font-size: 30px;
+      font-size: 26px;
+      width: 60px;
     }
     .mobile-logo {
+      padding: 10px;
       img {
         width: auto;
         height: auto;
@@ -655,7 +751,8 @@
       }
     }
     .mobile-menu-search-toggler {
-      font-size: 30px;
+      font-size: 26px;
+      width: 60px;
     }
   }
   .main-footer {
@@ -874,16 +971,50 @@
         font-size: floor(@headingsBaseFontSize * 1);
       }
     }
-    table {
-      display: none;
+    &.hidden-on-mobile {
+      .single-nutritions-list,
+      .ingredients-table {
+        display: none;
+      }
     }
-    .single-nutritions-list {
-      display: none;
+    &.visible-on-mobile {
+      .close-btn .os-icon:before {
+        content: "\f068";
+      }
     }
   }
 }
 
+@media (max-width: 479px){
+  body div.userpro-overlay-inner {
+    width: 90%;
+    left: 0;
+    margin-left: 5%;
+  }
+  body div.userpro-body {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  body div.all-wrapper div.userpro-head, body div.userpro-overlay-inner div.userpro-head {
+    margin-bottom: 20px;
+  }
+  body div.all-wrapper div.userpro-section, body div.userpro-overlay-inner div.userpro-section {
+    margin: 10px -15px 10px;
+  }
+}
 
+@media (max-width: 320px) {
+  .cooking-mode-btn-w i {
+    display: none!important;
+  }
+  .mobile-header-w .mobile-header .mobile-menu-search-toggler,
+  .mobile-header-w .mobile-header .mobile-menu-toggler {
+    padding-right: 20px;
+  }
+  .mobile-header-w .mobile-header .mobile-logo {
+    width: auto!important;
+  }
+}
 
 
 
@@ -910,6 +1041,10 @@
 @media (min-width: 455px) and (max-width: 991px) {
   .display-type {
     content: "tablet";
+  }
+  .single-sharing-box {
+    right: -40px;
+    border-left: 1px dashed #ddd;
   }
   .big-meta-box {
     font-size: floor(@baseFontSize * 1.2);
@@ -1013,7 +1148,14 @@
   }
 }
 @media (min-width: 992px) and (max-width: 1150px) {
-
+  .recipe-floating-box {
+    width: 100%;
+    .add-to-mean-plan-btn, .cooking-mode-btn-w {
+      i {
+        display: none!important;
+      }
+    }
+  }
   body {
     font-size: floor(@baseFontSize * 0.85);
   }
@@ -1114,5 +1256,56 @@
   }
   .single-recipe-bookmark-box div.userpro-bm .userpro-bm-btn {
     font-size: floor(@headingsBaseFontSize * 0.8)!important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1550px) {
+  .single-sharing-box {
+    right: -50px;
+    border-left: 1px dashed #ddd;
+  }
+}
+@media (min-width: 1700px){
+  .floating-prev-post, .floating-next-post { 
+    display: block;
+  }
+}
+
+@media (min-width: 1450px) and (max-width: 1699px){
+  .floating-prev-post, .floating-next-post {
+    width: 150px;
+    display: block;
+  }
+  .floating-prev-post {
+    left: -70px;
+    figure .fader .fader-label {
+      right: 10%;
+      left: auto;
+      .transform(translate(0px, -50%));
+      .transition(all 0.2s ease);
+    }
+    &:hover {
+      figure .fader .fader-label {
+        right: auto;
+        left: 50%;
+        .transform(translate(-50%, -50%));
+      }
+    }
+  }
+  .floating-next-post { 
+    right: -70px;
+    figure .fader .fader-label {
+      left: 10%;
+      right: auto;
+      .transform(translate(0px, -50%));
+      .transition(all 0.2s ease);
+    }
+    &:hover {
+      figure .fader .fader-label {
+        left: 50%;
+        right: auto;
+        .transform(translate(-50%, -50%));
+      }
+    }
   }
 }
