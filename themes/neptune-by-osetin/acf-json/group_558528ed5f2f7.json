@@ -121,7 +121,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_5656a512552da",
@@ -174,7 +175,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_5588af3018cb3",
@@ -237,7 +239,7 @@
                 "3": "Hard"
             },
             "default_value": [
-                2
+                "2"
             ],
             "allow_null": 0,
             "multiple": 0,
@@ -245,7 +247,8 @@
             "ajax": 0,
             "placeholder": "",
             "disabled": 0,
-            "readonly": 0
+            "readonly": 0,
+            "return_format": "value"
         },
         {
             "key": "field_563041000427e",
@@ -345,7 +348,10 @@
                 "id": ""
             },
             "message": "Make ingredients searchable",
-            "default_value": 1
+            "default_value": 1,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         },
         {
             "key": "field_5585b695453f5",
@@ -361,8 +367,8 @@
                 "id": ""
             },
             "collapsed": "field_5620350d903a1",
-            "min": "",
-            "max": "",
+            "min": 0,
+            "max": 0,
             "layout": "table",
             "button_label": "Add Ingredient",
             "sub_fields": [
@@ -501,7 +507,26 @@
                         "id": ""
                     },
                     "message": "Separator?",
-                    "default_value": 0
+                    "default_value": 0,
+                    "ui": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": ""
+                },
+                {
+                    "key": "field_59195b56d9540",
+                    "label": "Custom Link URL",
+                    "name": "custom_link",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
                 }
             ]
         },
@@ -519,8 +544,8 @@
                 "id": ""
             },
             "collapsed": "field_5588b30c2df0d",
-            "min": "",
-            "max": "",
+            "min": 0,
+            "max": 0,
             "layout": "block",
             "button_label": "Add Step",
             "sub_fields": [
@@ -635,7 +660,10 @@
                         "id": ""
                     },
                     "message": "Step has images",
-                    "default_value": 0
+                    "default_value": 0,
+                    "ui": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": ""
                 }
             ]
         },
@@ -653,8 +681,8 @@
                 "id": ""
             },
             "collapsed": "field_558bba3a6bc23",
-            "min": "",
-            "max": "",
+            "min": 0,
+            "max": 0,
             "layout": "table",
             "button_label": "Add Nutrition",
             "sub_fields": [
@@ -754,9 +782,32 @@
                     "ajax": 0,
                     "placeholder": "",
                     "disabled": 0,
-                    "readonly": 0
+                    "readonly": 0,
+                    "return_format": "value"
                 }
             ]
+        },
+        {
+            "key": "field_57e88f8e63c51",
+            "label": "Show Selected Recipes as Relative (Optional)",
+            "name": "show_selected_posts_as_relative",
+            "type": "post_object",
+            "instructions": "By default theme will output posts that have the same tags as selected recipe or that belong to the same category as related (you can set it in theme settings -> general -> single post tag). You can also override that by selecting a specific set of posts to show in related posts area.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "osetin_recipe"
+            ],
+            "taxonomy": [],
+            "allow_null": 0,
+            "multiple": 1,
+            "return_format": "id",
+            "ui": 1
         }
     ],
     "location": [
@@ -776,5 +827,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1465503965
+    "modified": 1494858517
 }

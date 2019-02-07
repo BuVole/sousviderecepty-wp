@@ -1,3 +1,118 @@
+
+// INGREDIENTS
+
+.single-ingredients {
+  @bg: #faf5f1;
+  background-color: @bg;
+  padding: 40px 60px;
+  margin-bottom: 40px;
+  border-radius: @globalBorderRadius;
+  h3 {
+    font-size: floor(@headingsBaseFontSize * 1.7);
+    i {
+      margin-right: 25px;
+      font-size: floor(@headingsBaseFontSize * 1.5);
+    }
+    padding-bottom: 30px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+  }
+  table.ingredients-table {
+    width: 100%;
+    td {
+      border-bottom: 1px solid darken(@bg, 8%);
+      padding: 10px 20px;
+      font-size: floor(@headingsBaseFontSize * 1);
+      font-family: @headingsFontFamily;
+      font-weight: @headingsFontWeightNormal;
+      &.ingredient-action {
+        cursor: pointer;
+        width: 40px;
+        padding: 10px 5px;
+        text-align: center;
+        border-right: 1px solid darken(@bg, 8%);
+        .ingredient-mark-icon {
+          font-size: 16px;
+        }
+        .ingredient-mark-icon {
+          color: rgba(0,0,0,0.4);
+        }
+      }
+      .ingredient-heading {
+        font-size: floor(@headingsBaseFontSize * 0.9);
+        padding-top: 30px;
+        text-transform: uppercase;
+        color: rgba(0,0,0,0.5);
+      }
+      .ingredient-name {
+        a {
+          color: @textColor;
+          border-bottom: 1px dotted @textColor;
+          &:hover {
+            border-bottom: 1px solid #111;
+          }
+        }
+      }
+      .ingredient-info-popup {
+        display: none;
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        z-index: 999;
+      }
+      .ingredient-info-icon {
+        margin-left: 5px;
+        color: #836a57;
+        font-size: 16px;
+        position: relative;
+        &:hover {
+          .ingredient-info-popup {
+            display: block;
+            width: 250px;
+            text-align: center;
+            background-color: #1ebda9;
+            border-radius: 6px;
+            color: #fff;
+            padding: 7px 15px;
+            font-size: floor(@headingsBaseFontSize * 0.9);
+            z-index: 999;
+          }
+        }
+      }
+    }
+    tr.ingredient-off {
+      .ingredient-amount, .ingredient-name {
+        text-decoration: line-through;
+      }
+      td {
+
+        .ingredient-mark-icon {
+          color: rgba(111,150,44,0.8);
+        }
+      }
+    }
+  }
+}
+
+.load-more-infinite {
+  text-align: center;
+  margin-top: 20px;
+  span {
+    display: inline-block;
+    background-color: #f96760;
+    color: #fff;
+    .font-headings();
+    font-size: floor(@headingsBaseFontSize * 1);
+    padding: 7px 20px;
+    border: 1px solid #d24039;
+    &:hover {
+      cursor: pointer;
+      border-color: #000;
+      background-color: #000;
+    }
+  }
+}
+
 .ingredients-search-box-w {
   background-color: #fff;
   padding: 50px;
@@ -141,5 +256,54 @@
         margin-top: 0px;
       }
     }
+  }
+}
+
+
+
+
+// SERVES
+.ingredient-serves-label { 
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 13px;
+}
+.ingredient-serves {
+  text-align: center;
+  padding-bottom: 8px;
+  padding-top: 8px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background-color: #efe4db;
+  border: 1px solid #e0c6b1;
+}
+.servings-adjuster-control {
+  display: inline-block;
+  .ingredient-serves-decr, .ingredient-serves-incr {
+    font-size: 16px;
+    color: #C98A66;
+    padding: 0px 5px;
+    cursor: pointer;
+    &:hover {
+      color: #000;
+    }
+  }
+  .ingredient-serves-decr {
+  }
+  .ingredient-serves-incr {
+  }
+  input {
+    width: 40px;
+    border: 1px solid #e0c6b0;
+    box-shadow: none;
+    border-radius: 6px;
+    text-align: center;
+    .font-regular();
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+  input, .ingredient-serves-decr, .ingredient-serves-incr {
+    display: inline-block;
+    vertical-align: middle;
   }
 }

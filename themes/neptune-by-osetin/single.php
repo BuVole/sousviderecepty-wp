@@ -44,6 +44,28 @@ get_header(); ?>
           <?php 
           if(('video' == get_post_format()) && osetin_get_field('video_shortcode')){
             echo do_shortcode(osetin_get_field('video_shortcode')); 
+          }elseif(('gallery' == get_post_format()) && osetin_get_field('gallery_images', false, false, true)){
+            $gallery_images = osetin_get_field('gallery_images', false, false, true);
+            $html = '';
+            $html.= '<div class="single-main-media">';
+            foreach( $gallery_images as $key => $image ){
+              $active_class = ($key == 0) ? 'active' : '';
+              $html.= '<div class="single-main-media-image-w has-gallery osetin-lightbox-trigger fader-activator '.$active_class.'" id="singleMainMedia'.$key.'" 
+              data-lightbox-caption="'.$image['caption'].'" 
+              data-lightbox-img-src="'.$image['sizes']['osetin-full-width'].'" 
+              data-lightbox-thumb-src="'.$image['sizes']['osetin-medium-square-thumbnail'].'">
+              <span class="image-fader lighter"><span class="hover-icon-w"><i class="os-icon os-icon-plus"></i></span></span>
+              <img src="'.$image['sizes']['osetin-full-width'].'"/></div>';
+            }
+            $html.= '<div class="single-post-gallery-images"><div class="single-post-gallery-images-i">';
+            foreach( $gallery_images as $key => $image ){
+              $active_class = ($key == 0) ? 'active' : '';
+              $html.= '<div class="gallery-image-source '.$active_class.' fader-activator" data-image-id="singleMainMedia'.$key.'">
+              <span class="image-fader"><span class="hover-icon-w"><i class="os-icon os-icon-plus"></i></span></span>
+              <img src="'.$image['sizes']['osetin-medium-square-thumbnail'].'"/></div>';
+            }
+            $html.= '</div></div></div>';
+            echo $html;
           }else{
             the_post_thumbnail('osetin-full-width');
           } ?>

@@ -33,11 +33,11 @@ function osetin_generate_votes(){
     
   <div id = "vote_box" data-voting-in-progress="no">                
     <a class="user_vote_like" data-nonce="<?php echo esc_attr($nonce)?>" data-post_id="<?php echo esc_attr(get_the_ID())?>" href="#" >
-      <i class="os-icon os-icon-thin-thumbs-up"></i>
+      <i class="os-icon os-icon-ui-05"></i>
       <span id="vote_like_counter" data-votes="<?php echo esc_attr($likes_count)?>" data-vote-status="<?php echo esc_attr($is_liked)?>"> <?php echo esc_html($likes_count)?> </span>
     </a>
     <a class="rotated user_vote_dislike" data-nonce="<?php echo esc_attr($nonce)?>" data-post_id="<?php echo esc_attr(get_the_ID())?>" href="#" >
-      <i class="os-icon os-icon-thin-thumbs-down"></i>
+      <i class="os-icon os-icon-ui-06"></i>
       <span id="vote_dislike_counter" data-votes="<?php echo esc_attr($dislikes_count)?>" data-vote-status="<?php echo esc_attr($is_disliked)?>"><?php echo esc_html($dislikes_count)?></span>
     </a>
     <span style="display:none;" id="user_vote_label" data-loading-label=<?php esc_attr_e('Loading…','osetin')?> data-label=<?php esc_attr_e('Vote','osetin')?>><?php esc_html_e('Vote','osetin')?></span>

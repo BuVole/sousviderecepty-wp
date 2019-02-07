@@ -175,6 +175,30 @@
       max-width: 100%;
       height: auto;
     }
+    .gif-label {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: #0bc3ab;
+      color: #fff;
+      font-size: floor(@headingsBaseFontSize * 0.8);
+      font-weight: @headingsFontWeightBold;
+      z-index: 3;
+      .font-headings();
+      .transition(all 0.2s ease);
+      .os-icon {
+        display: inline-block;
+        margin-right: 5px;
+        vertical-align: middle;
+        font-size: 20px;
+      }
+      span {
+        display: inline-block;
+        vertical-align: middle;
+      }
+    }
   }
   &.masonry-grid-w {
     .masonry-grid {
@@ -783,7 +807,7 @@
         position: relative;
       }
       .archive-item-media-thumbnail {
-        border-radius: 0px;
+        border-radius: @globalBorderRadius;
         height: 450px;
       }
       .archive-item-media:hover {
@@ -833,7 +857,7 @@
         }
       }
       .archive-item-content {
-        border-radius: 0px;
+        border-radius: 0px @globalBorderRadius @globalBorderRadius 0px;
         background-color: rgba(30,127,147,0.7);
         position: absolute;
         bottom: 0px;

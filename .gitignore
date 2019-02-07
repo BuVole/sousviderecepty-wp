@@ -13,3 +13,4 @@
 /object-cache\.php
 /object-cache-memcache\.php
 /object-cache-memcached\.php
+/wflogs/

@@ -67,7 +67,9 @@
   .print-logo-w {
     text-align: center;
     padding-bottom: 40px;
-    display: none;
+    div + div {
+      margin-top: 10px;
+    }
   }
   .mobile-header-w,
   .main-header-w,
@@ -87,8 +89,16 @@
   .fixed-header-w,
   .top-profile-links-box-w,
   .single-post-reviews-w,
+  .single-sharing-box,
+  .single-meta-share,
+  .single-meta-rating,
+  .floating-prev-post,
+  .floating-next-post,
   .author-social-links, {
-    display: none;
+    display: none!important;
+  }
+  .single-step-number-i {
+    border: none!important;
   }
   .quick-description-quote {
     &:before, &:after {
