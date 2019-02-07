@@ -1,0 +1,81 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Osetin Helper\n"
+"POT-Creation-Date: 2015-10-07 22:04-0700\n"
+"PO-Revision-Date: 2015-10-07 22:02-0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.8.5\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-WPHeader: osetin-helper.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: osetin-helper.php:20
+msgid "Recipes"
+msgstr ""
+
+#: osetin-helper.php:21
+msgid "Recipe"
+msgstr ""
+
+#: osetin-helper.php:22
+msgid "Add Recipe"
+msgstr ""
+
+#: osetin-helper.php:23
+msgid "Add New Recipe"
+msgstr ""
+
+#: osetin-helper.php:24
+msgid "Edit Recipe"
+msgstr ""
+
+#: osetin-helper.php:25
+msgid "New Recipe"
+msgstr ""
+
+#: osetin-helper.php:26
+msgid "View Recipe"
+msgstr ""
+
+#: osetin-helper.php:27
+msgid "Search Recipes"
+msgstr ""
+
+#: osetin-helper.php:28
+msgid "No Recipes Found"
+msgstr ""
+
+#: osetin-helper.php:30
+msgid "recipe"
+msgstr ""
+
+#: osetin-helper.php:134
+msgid "Feature"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Osetin Helper"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Adds Recipe support to use within a theme"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "PinSupreme"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "http://pinsupreme.com"
+msgstr ""
