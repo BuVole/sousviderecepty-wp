@@ -1,0 +1,28 @@
+.wp-admin .acf-featured-image-field {
+  display: none;
+}
+
+.plugins #advanced-custom-fields-pro-update {
+  display: none;
+}
+
+.plugins #advanced-custom-fields-pro .check-column, .plugins tr[data-slug="advanced-custom-fields-pro"] .check-column {
+  border-left: 4px solid #00a0d2!important;
+}
+.plugins #advanced-custom-fields-pro th, .plugins tr[data-slug="advanced-custom-fields-pro"] th,
+.plugins #advanced-custom-fields-pro td, .plugins tr[data-slug="advanced-custom-fields-pro"] td {
+  background-color: #f7fcfe!important;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.1)!important;
+}
+
+.acf-field[data-name="recipe_features"],
+.acf-field[data-name="recipe_cuisine"],
+.acf-field[data-name="recipe_category"]{
+  // display: none;
+}
+#tagsdiv-recipe_ingredient.postbox,
+#recipe_cuisinediv.postbox,
+#categorydiv.postbox,
+#recipe_featurediv.postbox {
+  display: none;
+}

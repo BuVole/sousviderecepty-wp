@@ -1,0 +1,15 @@
+/aiowps_backups/
+/cache/
+/gallery/
+/gd-star-rating/
+/poker/
+/upgrade/
+/upload/
+/uploads/
+/w3tc-config/
+/wppa-depot/
+/advanced-cache\.php
+/db\.php
+/object-cache\.php
+/object-cache-memcache\.php
+/object-cache-memcached\.php
