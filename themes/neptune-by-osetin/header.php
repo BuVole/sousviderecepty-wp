@@ -67,7 +67,8 @@ $mobile_logo_image_width = osetin_get_field('mobile_logo_image_width', 'option',
   <div class="all-wrapper with-animations">
     <div class="print-w">
       <div class="print-logo-w">
-        <img src="<?php echo $logo_image_url; ?>" alt="">
+        <div><img src="<?php echo $logo_image_url; ?>" alt=""></div>
+        <div><?php echo site_url(); ?></div>
       </div>
     </div>
     <?php if(osetin_top_bar_visible()){ ?>
@@ -94,25 +95,32 @@ $mobile_logo_image_width = osetin_get_field('mobile_logo_image_width', 'option',
                     );
                     $user_has_posts = new WP_Query($user_has_posts_query);
                     if (isset($user_has_posts->posts) && count($user_has_posts->posts) > 0){ ?>
-                    <li><a href="<?php echo get_author_posts_url( get_current_user_id() ); ?>"><i class="os-icon os-icon-paper"></i> <span><?php _e('My Recipes', 'osetin') ?></span></a></li>  
+                    <li><a href="<?php echo get_author_posts_url( get_current_user_id() ); ?>"><i class="os-icon os-icon-home-03"></i> <span><?php _e('My Recipes', 'osetin') ?></span></a></li>  
                     <?php 
                     }
                   ?>
                   <?php if(get_page_by_title( 'Bookmarks' )){ ?>
-                    <li><a href="<?php echo get_permalink( get_page_by_title( 'Bookmarks' ) ); ?>"><i class="os-icon os-icon-ribbon"></i> <span><?php _e('My Bookmarks', 'osetin') ?></span></a></li>
+                    <li><a href="<?php echo get_permalink( get_page_by_title( 'Bookmarks' ) ); ?>"><i class="os-icon os-icon-ui-33"></i> <span><?php _e('My Bookmarks', 'osetin') ?></span></a></li>
                   <?php } ?>
-                  <li><a href="<?php echo wp_logout_url(); ?>"><i class="os-icon os-icon-power"></i> <span><?php _e('Logout', 'osetin') ?></span></a></li>
+                  <?php 
+                    // try to see if there is a page with meal plans list template
+                    $user_meal_plans_permalink = get_user_meal_plans_permalink();
+                    if($user_meal_plans_permalink){
+                      echo '<li><a href="'.$user_meal_plans_permalink.'"><i class="os-icon os-icon-phone-21"></i> <span>'.__('My Meal Plans', 'osetin').'</span></a></li>';
+                    }
+                   ?>
+                  <li><a href="<?php echo wp_logout_url(); ?>"><i class="os-icon os-icon-signs-12"></i> <span><?php _e('Logout', 'osetin') ?></span></a></li>
                 <?php } ?>
               <?php }else{ ?>
-                <li><a href="#" class="popup-login"><?php _e('Login', 'osetin'); ?></a></li>
-                <li><a href="#" class="popup-register"><?php _e('Register', 'osetin'); ?></a></li>
+                <li><a href="#" class="popup-login"><i class="os-icon os-icon-head"></i> <span><?php _e('Login', 'osetin'); ?></span></a></li>
+                <li><a href="#" class="popup-register"><i class="os-icon os-icon-home-03"></i> <span><?php _e('Register', 'osetin'); ?></span></a></li>
               <?php } ?>
             <?php } ?>
             <?php if(osetin_top_bar_cart_button_visible()){ ?>
               <?php if(WC()->cart->cart_contents_count > 0){ ?>
-              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart', 'osetin' ); ?>"><i class="os-icon os-icon-bag"></i> <span><?php echo sprintf (_n( '%d item', '%d items', WC()->cart->cart_contents_count, 'osetin' ), WC()->cart->cart_contents_count ); ?> - <?php echo WC()->cart->get_cart_total(); ?></span></a></li>
+              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart', 'osetin' ); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php echo sprintf (_n( '%d item', '%d items', WC()->cart->cart_contents_count, 'osetin' ), WC()->cart->cart_contents_count ); ?> - <?php echo WC()->cart->get_cart_total(); ?></span></a></li>
               <?php }else{ ?>
-              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>"><i class="os-icon os-icon-bag"></i> <span><?php _e('Cart is empty', 'osetin'); ?></span></a></li>
+              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php _e('Cart is empty', 'osetin'); ?></span></a></li>
               <?php } ?>
             <?php } ?>
             <?php if(osetin_top_bar_checkout_button_visible()){ ?>

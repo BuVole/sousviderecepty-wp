@@ -16,9 +16,16 @@ function osetin_search_init(){
 function osetin_search_process_request(){
   if(isset($_POST['search_ingredient_ids'])){
 
+    if(isset($_POST['paged']) && is_numeric($_POST['paged'])){
+      $paged = $_POST['paged'];
+    }else{
+      $paged = 1;
+    }
     $args = array(  
     'post_status' => 'publish',
     'post_type' => 'osetin_recipe',
+    'posts_per_page' => 1,
+    'paged' => $paged,
     'tax_query' => array(
         array(
            'taxonomy' => 'recipe_ingredient',
@@ -31,9 +38,36 @@ function osetin_search_process_request(){
 
     $response_html = '';
     
-    $layout_type = 'masonry_4';
-    $response_html = build_index_posts($layout_type, false, $osetin_recipes_query);
-    echo wp_send_json(array('status' => 200, 'message' => $response_html));
+
+    if($paged == 1){
+      $response_html = '<div class="archive-posts-w">
+                          <div class="archive-posts masonry-grid-w per-row-4">
+                            <div class="masonry-grid" data-layout-mode="fitRows">';
+    }
+
+    $layout_type_for_index = 'masonry_4';
+    $limit = 20;
+    $current_step_class = 'full_full';
+    
+    while ( $osetin_recipes_query->have_posts() ) : $osetin_recipes_query->the_post();
+      $response_html.= '<div class="masonry-item any fourth">';
+        ob_start();
+        include(locate_template('content.php'));
+        $response_html.= ob_get_clean();
+      $response_html.= '</div>';
+    endwhile;
+
+    $is_last_page = ($osetin_recipes_query->max_num_pages > $paged) ? 'no' : 'yes';
+
+    if($paged == 1){
+      $paged = 2;
+      $response_html.=      '</div>
+                          </div>
+                          <div class="load-more-infinite" data-label-loading="'.esc_attr__('Searching...', 'osetin').'" data-paged="'.$paged.'"><span>'.__('Load More', 'osetin').'</span></div>
+                        </div>';
+    }
+
+    echo wp_send_json(array('status' => 200, 'message' => $response_html, 'is_last_page' => $is_last_page));
 
   }else{
     echo wp_send_json(array('status' => 422, 'message' => esc_html__('Invalid data supplied', 'osetin')));

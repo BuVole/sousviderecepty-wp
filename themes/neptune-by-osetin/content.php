@@ -28,7 +28,10 @@ if(!isset($hidden_elements_array)){
     <?php } ?>
     <div class="archive-item-media">
       <?php 
+      // ------ MEDIA
+
       if((get_post_format() == 'gallery') && osetin_get_field('gallery_images', false, false, true) && !isset($only_image)){
+        // GALLERY
         $gallery_images = osetin_get_field('gallery_images', false, false, true);
         $thumb_name = osetin_get_archive_thumb_name($current_step_class);
         if(isset($gallery_images[0])){ ?>
@@ -43,9 +46,11 @@ if(!isset($hidden_elements_array)){
         echo '<div class="gallery-image-previous"><i class="os-icon os-icon-angle-left"></i></div>';
         echo '<div class="gallery-image-next"><i class="os-icon os-icon-angle-right"></i></div>';
       }elseif(get_post_format() == 'video' && osetin_get_field('video_shortcode') && !isset($only_image)){
+        // VIDEO
         echo do_shortcode(osetin_get_field('video_shortcode'));
       }else{ ?>
         <?php 
+          $gif_html = '';
           if($current_step_class == 'hero'){ 
             $custom_image_for_header = osetin_get_field('custom_image_for_header', false, false, true);
             if(is_array($custom_image_for_header)){
@@ -56,9 +61,19 @@ if(!isset($hidden_elements_array)){
           }else{
             $item_bg_image = osetin_output_post_thumbnail_url(osetin_get_archive_thumb_name($current_step_class), false);
           }
+          if(pathinfo($item_bg_image, PATHINFO_EXTENSION) == 'gif' && osetin_get_field('is_gif_media')){
+            $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'sun').'</span></span>';
+            if(osetin_get_field('preview_image_for_lazy_gif')){
+              $preview_img_src = wp_get_attachment_image_src(osetin_get_field('preview_image_for_lazy_gif'), 'osetin-full-width');
+              if(!empty($preview_img_src[0])){
+                $item_bg_image = $preview_img_src[0];
+              }
+            }
+          }
         ?>
         <a href="<?php the_permalink(); ?>" class="archive-item-media-thumbnail fader-activator" style="background-image:url(<?php echo $item_bg_image; ?>); background-size: cover;">
           <span class="image-fader"><span class="hover-icon-w"><i class="os-icon os-icon-plus"></i></span></span>
+          <?php echo $gif_html; ?>
         </a>
       <?php } ?>
     </div>

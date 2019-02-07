@@ -1,5 +1,7 @@
 <?php
 
+
+
 // title // excerpt // author_avatar // author_name // date // like // comments // views // cooking_time // categories // cuisines // share // read_more // rating
 function osetin_get_hidden_elements_array(){
   global $osetin_current_page_id;
@@ -85,10 +87,45 @@ function output_recipe_media($post_id = false, $image_size = 'osetin-full-width'
       global $post;
       $post_id = $post->ID;
     }
-    $html.= '<div class="single-main-media-image-w active osetin-lightbox-trigger fader-activator" 
-      data-lightbox-caption="'.esc_attr(get_the_title($post_id)).'" 
-      data-lightbox-img-src="'.osetin_output_post_thumbnail_url('osetin-full-width', false, $post_id).'">
-      <span class="image-fader lighter"><span class="hover-icon-w"><i class="os-icon os-icon-plus"></i></span></span><img src="'.osetin_output_post_thumbnail_url($image_size, false, $post_id).'" alt="'.esc_attr(get_the_title($post_id)).'"/></div>';
+
+
+    $img_src = osetin_output_post_thumbnail_url($image_size, false, $post_id);
+    $gif_img_attr = '';
+
+    if(pathinfo($img_src, PATHINFO_EXTENSION) == 'gif' && osetin_get_field('is_gif_media')){
+      $img_src = osetin_output_post_thumbnail_url('full', false, $post_id);
+      $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'sun').'</span></span>';
+
+      $extra_img_class = 'gif-media freezeframe-responsive';
+      $extra_wrapper_class = 'gif-media-w';
+      $is_gif = true;
+      if(osetin_get_field('disable_lazy_load_gif') != true){
+        if(osetin_get_field('preview_image_for_lazy_gif')){
+          $preview_img_src = wp_get_attachment_image_src(osetin_get_field('preview_image_for_lazy_gif'), $image_size);
+        }else{
+          $preview_img_src = wp_get_attachment_image_src(get_post_thumbnail_id(), $image_size);
+        }
+        if(!empty($preview_img_src[0])){
+          $gif_img_attr = ' data-gif="'.$img_src.'" data-playon="hover" data-wait="true" ';
+          $img_src = $preview_img_src[0];
+          $extra_img_class = 'gif-media-lazy';
+          $extra_wrapper_class = 'gif-media-lazy-w';
+        }
+      }
+    }else{
+      $is_gif = false;
+      $extra_img_class = '';
+      $extra_wrapper_class = ' osetin-lightbox-trigger';
+      $gif_html = '';
+    }
+
+    if($img_src){
+      $html.= '<div class="single-main-media-image-w active fader-activator '.$extra_wrapper_class.'" 
+        data-lightbox-caption="'.esc_attr(get_the_title($post_id)).'" 
+        data-lightbox-img-src="'.osetin_output_post_thumbnail_url('osetin-full-width', false, $post_id).'">
+        <span class="image-fader lighter"><span class="hover-icon-w"><i class="os-icon os-icon-plus"></i></span></span>
+        <img class="'.$extra_img_class.'" src="'.$img_src.'" alt="'.esc_attr(get_the_title($post_id)).'" '.$gif_img_attr.'/>'.$gif_html.'</div>';
+    }
   }
   return $html;
 }
@@ -152,8 +189,32 @@ function osetin_generate_recipe_rich_snippet(){
       $google_meta['nutrition']['@type'] = 'NutritionInformation';
       while ( osetin_have_rows('nutritions', $recipe_post_id) ) {
         the_row();
+        // check if nutrition is matched/assigned to a predefined list of google scheme nutritions
         if(get_sub_field('google_rich_meta_field')){
           $google_meta['nutrition'][get_sub_field('google_rich_meta_field')] = get_sub_field('nutrition_value');
+        }else{
+          // try to automatically find a mathcing nutrition name
+          $default_nutritions = array(
+            "calories" => "calories",
+            "protein" => "proteinContent",
+            "fat" => "fatContent",
+            "carbohydrates" => "carbohydrateContent",
+            "carbs" => "carbohydrateContent",
+            "saturated fat" => "saturatedFatContent",
+            "sat_fat" => "saturatedFatContent",
+            "trans_fat" => "transFatContent",
+            "cholesterol" => "cholesterolContent",
+            "fiber" => "fiberContent",
+            "sodium" => "sodiumContent",
+            "sugar" => "sugarContent");
+
+          $temp_nutrition_name = get_sub_field('nutrition_name');
+          if($temp_nutrition_name){
+            $cleaned_nutrition_name = strtolower(str_replace(' ', '_', $temp_nutrition_name));
+            if(isset($default_nutritions[$cleaned_nutrition_name])){
+              $google_meta['nutrition'][$default_nutritions[$cleaned_nutrition_name]] = get_sub_field('nutrition_value');
+            }
+          }
         }
       }
     }
@@ -178,7 +239,10 @@ function osetin_generate_recipe_rich_snippet(){
         $ingredient_amount = get_sub_field('ingredient_amount');
         if($searchable_ingredients){
           $ingredient_obj = get_sub_field('ingredient_obj');
-          $ingredient = $ingredient_obj->name;
+          $ingredient = '';
+          if(isset($ingredient_obj->name)){
+            $ingredient = $ingredient_obj->name;
+          }
           if($ingredient_amount) $ingredient.= ': '.$ingredient_amount;
         }else{
           $ingredient_name = get_sub_field('ingredient_name');
@@ -1210,6 +1274,46 @@ function osetin_is_bbpress(){
   return (function_exists('is_bbpress') && is_bbpress());
 }
 
+function get_user_meal_plans_permalink(){
+  $args = array(
+            'post_type' => 'page',
+            'fields' => 'ids',
+            'nopaging' => true,
+            'posts_per_page' => 1,
+            'meta_key' => '_wp_page_template',
+            'meta_value' => 'page-user-meal-plans.php'
+        );
+  $meal_plans_page = get_posts( $args );
+  if($meal_plans_page && isset($meal_plans_page[0]))
+    return get_permalink($meal_plans_page[0]);
+  return false;
+}
+
+function osetin_post_share_box(){
+  $sharing_url = osetin_get_current_url();
+  $img_to_pin = has_post_thumbnail() ? wp_get_attachment_url( get_post_thumbnail_id() ) : "";
+  $osetin_current_title = is_front_page() ? get_bloginfo('description') : wp_title('', false);
+
+  $facebook_share_link = 'http://www.facebook.com/sharer.php?u='.urlencode($sharing_url);
+  $pinterest_share_link = '//www.pinterest.com/pin/create/button/?url='.$sharing_url.'&amp;media='.$img_to_pin.'&amp;description='.$osetin_current_title;
+  ?>
+  <div class="post-share-box">
+    <div class="psb-close"><i class="os-icon os-icon-thin-close-round"></i></div>
+    <h3 class="post-share-header"><?php esc_html_e('Share it on your social network:', 'osetin'); ?></h3>
+    <div class="psb-links">
+      <a href="<?php echo esc_url($facebook_share_link); ?>" target="_blank" class="psb-link psb-facebook"><i class="os-icon os-icon-facebook"></i></a>
+      <a href="<?php echo 'http://twitter.com/share?url='.$sharing_url.'&amp;text='.urlencode($osetin_current_title); ?>" target="_blank" class="psb-link psb-twitter"><i class="os-icon os-icon-twitter"></i></a>
+      <a href="<?php echo esc_url($pinterest_share_link); ?>" target="_blank" class="psb-link psb-pinterest"><i class="os-icon os-icon-pinterest"></i></a>
+      <a href="<?php echo 'mailto:?Subject='.$osetin_current_title.'&amp;Body=%20'.$sharing_url ?>" target="_blank" class="psb-link psb-mail"><i class="os-icon os-icon-basic-mail-send"></i></a>
+    </div>
+    <div class="psb-url">
+      <div class="psb-url-heading"><?php esc_html_e('Or you can just copy and share this url', 'osetin'); ?></div>
+      <input type="text" class="psb-url-input" value="<?php echo esc_url($sharing_url); ?>">
+    </div>
+  </div>
+  <?php
+}
+
 function osetin_output_breadcrumbs(){
   if(osetin_is_bbpress()){
     bbp_breadcrumb();
@@ -1223,6 +1327,10 @@ function osetin_output_breadcrumbs(){
       }elseif(is_archive()){
         echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
         echo '<li>'.get_the_archive_title().'</li>';
+      }elseif((get_post_type() == 'osetin_meal_plan') && get_user_meal_plans_permalink()){
+        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
+        echo '<li><a href="'.get_user_meal_plans_permalink().'">'.esc_html__('My Meal Plans', 'osetin').'</a></li>';
+        echo '<li>'.get_the_title().'</li>';
       }else{
         echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
         $categories = get_the_category();
@@ -1236,6 +1344,33 @@ function osetin_output_breadcrumbs(){
   }
 }
 
+
+
+function osetin_get_post_sharing_icons(){
+  $sharing_url = get_the_permalink();
+  $img_to_pin = has_post_thumbnail() ? wp_get_attachment_url( get_post_thumbnail_id() ) : "";
+  $osetin_current_title = is_front_page() ? get_bloginfo('name') : wp_title('', false);
+  $blog_name = get_bloginfo('name');
+  $osetin_current_description = is_front_page() ? get_bloginfo('description') : get_the_excerpt();
+
+  $facebook_share_link = 'http://www.facebook.com/sharer.php?u='.urlencode($sharing_url);
+  $pinterest_share_link = '//www.pinterest.com/pin/create/button/?url='.$sharing_url.'&amp;media='.$img_to_pin.'&amp;description='.$osetin_current_title;
+  $google_share_link = 'https://plus.google.com/share?url='.$sharing_url;
+  $yummly_share_link = 'http://www.yummly.com/urb/verify?url='.$sharing_url.'&title='.$osetin_current_title.'&yumtype=button';
+  ?>
+  <div class="split-share">
+  <a href="<?php echo 'mailto:?Subject='.$osetin_current_title.'&amp;Body=%20'.$sharing_url ?>" target="_blank" class="archive-item-share-link aisl-mail"><i class="os-icon os-icon-mail"></i></a>
+  <a href="#" class="archive-item-share-link aisl-print"><i class="os-icon os-icon-printer"></i></a>
+  <a href="#" target="_blank" class="archive-item-share-link aisl-font"><i class="os-icon os-icon-font"></i></a>
+  </div>
+  <span><?php _e('Share', 'osetin'); ?></span>
+  <a href="<?php echo esc_url($facebook_share_link); ?>" target="_blank" class="archive-item-share-link aisl-facebook"><i class="os-icon os-icon-social-facebook"></i></a>
+  <a href="<?php echo esc_url($yummly_share_link); ?>" target="_blank" class="archive-item-share-link aisl-linkedin"><img src="<?php echo get_template_directory_uri().'/assets/img/yum-small.png' ?>"/></a>
+  <a href="<?php echo 'http://twitter.com/share?url='.$sharing_url.'&amp;text='.urlencode($osetin_current_title); ?>" target="_blank" class="archive-item-share-link aisl-twitter"><i class="os-icon os-icon-social-twitter"></i></a>
+  <a href="<?php echo esc_url($pinterest_share_link); ?>" data-pin-custom="true" target="_blank" class="archive-item-share-link aisl-pinterest"><i class="os-icon os-icon-social-pinterest"></i></a>
+  <a href="<?php echo esc_url($google_share_link); ?>" target="_blank" class="archive-item-share-link aisl-googleplus"><i class="os-icon os-icon-social-googleplus"></i></a>  
+  <?php
+}
 
 function osetin_social_share_icons($location = 'footer', $background_color_css = ''){
   // if social icons are set to appear in footer or header - output them

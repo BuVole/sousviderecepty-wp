@@ -25,6 +25,8 @@ get_header(); ?>
   $quick_description = osetin_get_field('quick_description');
   $details_position = osetin_get_settings_field('recipe_details_position', 'split');
   $reviews_info = osetin_recipe_rating_average_and_total(get_the_ID()); 
+  $previous_post = get_previous_post();
+  $next_post = get_next_post();
 
   if($layout_type_for_recipe == 'big_image_titled'){
     $custom_image_for_header = osetin_get_field('custom_image_for_header', false, false, true);
@@ -61,15 +63,15 @@ get_header(); ?>
   <?php } ?>
   <div class="recipe-floating-box">
     <div class="cooking-mode-btn-w">
-      <a href="#" class="cooking-mode-toggler cooking-mode-btn"><i class="os-icon os-icon-paper"></i> <span><?php esc_html_e('Start Reading Mode', 'osetin'); ?></span></a>
+      <a href="#" class="cooking-mode-toggler cooking-mode-btn"><i class="os-icon os-icon-ui-34"></i> <span><?php esc_html_e('Start Reading Mode', 'osetin'); ?></span></a>
     </div>
     <div class="print-share-recipe-btn-w">
       <a href="#" class="print-recipe-btn">
-        <i class="os-icon os-icon-printer"></i> 
+        <i class="os-icon os-icon-tech-11"></i> 
         <span><?php esc_html_e('Print', 'osetin'); ?></span>
       </a>
       <a href="#" class="share-recipe-btn">
-        <i class="os-icon os-icon-share"></i> 
+        <i class="os-icon os-icon-ui-35"></i> 
         <span><?php esc_html_e('Share', 'osetin'); ?></span>
       </a>
     </div>
@@ -89,6 +91,9 @@ get_header(); ?>
     <div class="thumbs-votes-w">
       <?php osetin_generate_votes(); ?>
     </div>
+    <?php if(class_exists('osetinMealPlanner')){
+      echo '<div class="add-to-meal-plan-btn-w">'. do_shortcode('[os_add_to_meal_plan]') . '</div>';
+      } ?>
   </div>
     <?php if($layout_type_for_recipe == 'big_image'){ ?>
       <div class="os-container single-big-media">
@@ -103,7 +108,7 @@ get_header(); ?>
         <ul>
           <li class="single-meta-share">
             <a href="#" class="trigger-share-recipe-lightbox">
-              <i class="os-icon os-icon-thin-share-alt"></i>
+              <i class="os-icon os-icon-ui-35"></i>
               <span><?php esc_html_e('Share', 'osetin'); ?></span>
             </a>
           </li>
@@ -145,7 +150,7 @@ get_header(); ?>
               <ul>
               <li class="single-meta-share">
                 <a href="#" class="post-control-share">
-                  <i class="os-icon os-icon-thin-share-alt"></i>
+                  <i class="os-icon os-icon-ui-35"></i>
                   <span><?php esc_html_e('Share', 'osetin'); ?></span>
                 </a>
               </li>
@@ -161,38 +166,28 @@ get_header(); ?>
               </ul>
             </div>
           <?php } ?>
-
-          <?php 
-          $sharing_url = osetin_get_current_url();
-          $img_to_pin = has_post_thumbnail() ? wp_get_attachment_url( get_post_thumbnail_id() ) : "";
-          $osetin_current_title = is_front_page() ? get_bloginfo('description') : wp_title('', false);
-
-          $facebook_share_link = 'http://www.facebook.com/sharer.php?u='.urlencode($sharing_url);
-          $pinterest_share_link = '//www.pinterest.com/pin/create/button/?url='.$sharing_url.'&amp;media='.$img_to_pin.'&amp;description='.$osetin_current_title;
-          ?>
-          <div class="post-share-box">
-            <div class="psb-close"><i class="os-icon os-icon-thin-close-round"></i></div>
-            <h3 class="post-share-header"><?php esc_html_e('Share it on your social network:', 'osetin'); ?></h3>
-            <div class="psb-links">
-              <a href="<?php echo esc_url($facebook_share_link); ?>" target="_blank" class="psb-link psb-facebook"><i class="os-icon os-icon-facebook"></i></a>
-              <a href="<?php echo 'http://twitter.com/share?url='.$sharing_url.'&amp;text='.urlencode($osetin_current_title); ?>" target="_blank" class="psb-link psb-twitter"><i class="os-icon os-icon-twitter"></i></a>
-              <a href="<?php echo esc_url($pinterest_share_link); ?>" target="_blank" class="psb-link psb-pinterest"><i class="os-icon os-icon-pinterest"></i></a>
-              <a href="<?php echo 'mailto:?Subject='.$osetin_current_title.'&amp;Body=%20'.$sharing_url ?>" target="_blank" class="psb-link psb-mail"><i class="os-icon os-icon-basic-mail-send"></i></a>
-            </div>
-            <div class="psb-url">
-              <div class="psb-url-heading"><?php esc_html_e('Or you can just copy and share this url', 'osetin'); ?></div>
-              <input type="text" class="psb-url-input" value="<?php echo esc_url($sharing_url); ?>">
-            </div>
-          </div>
+          <?php osetin_post_share_box(); ?>
           <div class="single-recipe-ingredients-nutritions">
             <?php 
             // check if ingredients exist
             if( osetin_have_rows('ingredients') ){ ?>
               <?php $searchable_ingredients = osetin_get_field('searchable_ingredients'); ?>
+              <?php $show_ingredients_on_mobile = osetin_get_field('ingredients_open_on_mobile', 'option'); ?>
 
-              <div class="single-ingredients">
+              <div class="single-ingredients <?php echo ($show_ingredients_on_mobile) ? 'visible-on-mobile' : 'hidden-on-mobile'; ?>">
                 <div class="close-btn"><i class="os-icon os-icon-plus"></i></div>
                 <h3><i class="os-icon os-icon-thin-paper-holes-text"></i> <?php esc_html_e('Ingredients', 'osetin'); ?></h3>
+  
+                <?php if(osetin_get_field('recipe_serves')){ ?>
+                  <div class="ingredient-serves">
+                    <div class="ingredient-serves-label"><?php esc_html_e('Adjust Servings:', 'osetin'); ?></div>
+                    <div class="servings-adjuster-control">
+                      <div class="ingredient-serves-decr"><i class="os-icon os-icon-basic2-273_remove_delete_minus"></i></div>
+                      <input class="ingredient-serves-num" type="text" data-initial-service-num="<?php echo get_field( 'recipe_serves' ); ?>" data-current-serves-num="<?php echo get_field( 'recipe_serves' ); ?>" value="<?php echo get_field( 'recipe_serves' );?>" />
+                      <div class="ingredient-serves-incr"><i class="os-icon os-icon-basic2-272_add_new_plus"></i></div>
+                    </div>
+                  </div>
+                <?php } ?>
                 <table class="ingredients-table">
                   <?php
                   // loop through the rows of ingredients
@@ -209,17 +204,35 @@ get_header(); ?>
                           <span class="ingredient-mark-icon"><i class="os-icon os-icon-circle-o"></i></span>
                         </td>
                         <td>
-                          <span class="ingredient-amount"><?php the_sub_field('ingredient_amount'); ?></span> 
-                          <?php if($searchable_ingredients){ ?>
+                          <span class="ingredient-amount" data-initial-amount="<?php the_sub_field('ingredient_amount'); ?>"><?php the_sub_field('ingredient_amount'); ?></span> 
+                          <?php 
+                          if($searchable_ingredients){ ?>
                             <?php 
                             $ingredient_obj = get_sub_field('ingredient_obj');
-                            if($ingredient_obj){ ?>
-                              <span class="ingredient-name"><a href="<?php echo get_term_link($ingredient_obj); ?>" target="_blank"><?php echo $ingredient_obj->name; ?></a></span>
+                            $ingredient_link_html = get_sub_field('ingredient_name');
+
+                            if($ingredient_obj){
+                              $ingredient_link_html = '<a href="'.get_term_link($ingredient_obj).'" target="_blank">'.$ingredient_obj->name.'</a>';
+                            }
+                            if(get_sub_field('custom_link')){
+                              $ingredient_link_html = '<a href="'.get_sub_field('custom_link').'" target="_blank">'.$ingredient_obj->name.'</a>';
+                            }
+                            if($ingredient_obj || $ingredient_link_html){ ?>
+                              <span class="ingredient-name"><?php echo $ingredient_link_html; ?></span>
                             <?php } ?>
-                          <?php }else{ ?>
-                            <span class="ingredient-name"><?php the_sub_field('ingredient_name'); ?></span>
-                          <?php } ?>
-                          <?php if(get_sub_field('ingredient_note')){ 
+                            <?php 
+                          }else{ ?>
+                            <?php 
+                            if(get_sub_field('custom_link')){
+                              echo '<span class="ingredient-name"><a href="'.get_sub_field('custom_link').'" target="_blank">'.get_sub_field('ingredient_name').'</a></span>';
+                            }else{
+                              echo '<span class="ingredient-name">'.get_sub_field('ingredient_name').'</span>';
+                            } ?>
+                            <?php 
+                          } ?>
+
+                          <?php 
+                          if(get_sub_field('ingredient_note')){ 
                             echo '<span class="ingredient-info-icon"><i class="os-icon os-icon-info-round"></i><span class="ingredient-info-popup">'.esc_attr(get_sub_field('ingredient_note')).'</span></span>';
                           } ?>
                         </td>
@@ -236,8 +249,9 @@ get_header(); ?>
             <?php 
             // check if ingredients exist
             if( osetin_have_rows('nutritions') ){ ?>
+              <?php $show_nutritions_on_mobile = osetin_get_field('nutritions_open_on_mobile', 'option'); ?>
 
-              <div class="single-nutritions">
+              <div class="single-nutritions <?php echo ($show_nutritions_on_mobile) ? 'visible-on-mobile' : 'hidden-on-mobile'; ?>">
                 <div class="close-btn"><i class="os-icon os-icon-plus"></i></div>
                 <h3><i class="os-icon os-icon-thin-info"></i> <?php esc_html_e('Nutritional information', 'osetin'); ?></h3>
                 <div class="single-nutritions-list">
@@ -348,7 +362,7 @@ get_header(); ?>
 
 
 
-        <div class="single-content">
+        <div class="single-content" data-font-change-count="0">
           <div class="cooking-mode-close-btn-w">
             <a href="#" class="cooking-mode-toggler cooking-mode-close-btn"><i class="os-icon os-icon-thin-close-round"></i></a>
           </div>
@@ -402,7 +416,11 @@ get_header(); ?>
 
           <h2 class="bordered-title"><i class="os-icon os-icon-thin-paper-list"></i> <span><?php esc_html_e('Directions', 'osetin'); ?></span></h2>
           <div class="single-content-self">
+            <div class="single-sharing-box">
+              <?php osetin_get_post_sharing_icons(); ?>
+            </div>
             <?php the_content(); ?>
+            <?php // echo do_shortcode('[os_add_to_meal_plan]'); ?>
             <?php wp_link_pages(array('before' => '<div class="content-link-pages">', 'after' => '</div>', 'link_before' => '<span>', 'link_after' => '</span>')); ?>
           </div>
 
@@ -596,6 +614,7 @@ get_header(); ?>
                 }else{
                   echo '<div class="recipe-review-form-w" data-post-id="'.get_the_ID().'">';
                   echo '<h3 class="form-header"><i class="os-icon os-icon-thin-comment"></i> '.__('Write your own review', 'osetin').'</h3>';
+                  include_once(ABSPATH.'wp-admin/includes/plugin.php');
                   acf_form(array(
                     'post_id'   => 'new_post',
                     'post_title'  => false,
@@ -618,7 +637,6 @@ get_header(); ?>
         <?php } ?>
         <div class="single-post-navigation">
           <?php
-          $previous_post = get_previous_post();
           if ( is_a( $previous_post , 'WP_Post' ) ) { ?>
             <a href="<?php echo get_permalink( $previous_post->ID ); ?>">
               <figure>
@@ -629,7 +647,6 @@ get_header(); ?>
             </a>
           <?php } ?>
           <?php
-          $next_post = get_next_post();
           if ( is_a( $next_post , 'WP_Post' ) ) { ?>
             <a href="<?php echo get_permalink( $next_post->ID ); ?>">
               <figure>
@@ -643,13 +660,15 @@ get_header(); ?>
       </div>
     </div>
     
-    <?php 
+    <?php
+
       $osetin_current_post_id = get_the_ID();
       $related_recipes_args = array( 
         'paged' => 1, 
         'posts_per_page' => 5, 
         'post_type' => 'osetin_recipe', 
         'post_status' => 'publish',
+        'ignore_sticky_posts' => 1,
         'post_password' => '',
         'meta_query' => array(
           array( 
@@ -660,6 +679,42 @@ get_header(); ?>
           ),
         )
       );
+
+      $specific_related_posts = osetin_get_field('show_selected_posts_as_relative', false, false, true);
+      if($specific_related_posts){
+        // specific related posts were selected, show those
+        $related_recipes_args['post__in'] = $specific_related_posts;
+      }else{
+        $related_recipes_selecting_by = osetin_get_field('related_recipes_selecting_by', 'option', 'random');
+        switch ($related_recipes_selecting_by) {
+          case 'category':
+            $current_post_categories = wp_get_post_categories($osetin_current_post_id, array('fields' => 'all'));
+            // post has categories
+            if($current_post_categories){
+              $category_ids = array();
+              foreach($current_post_categories as $individual_category){
+                $category_ids[] = $individual_category->term_id;
+              }
+              $related_recipes_args['category__in'] = $category_ids;
+            }
+            break;
+          case 'tag':
+            $current_post_tags = wp_get_post_tags($osetin_current_post_id);
+            // post has tags
+            if($current_post_tags){
+              $tag_ids = array();
+              foreach($current_post_tags as $individual_tag){
+                $tag_ids[] = $individual_tag->term_id;
+              }
+              $related_recipes_args['tag__in'] = $tag_ids;
+            }
+            break;
+          default:
+            $related_recipes_args['orderby'] = 'rand';
+            break;
+        }
+        $related_recipes_args['post__not_in'] = array($osetin_current_post_id);
+      }
       $osetin_related_recipes_query = new WP_Query( $related_recipes_args );
 
       $related_recipes_bg = osetin_get_field('related_posts_background_image', 'option');
@@ -667,7 +722,30 @@ get_header(); ?>
         $related_recipes_bg = get_template_directory_uri().'/assets/img/patterns/flowers_light.jpg';
       }
     ?>
-
+    <?php
+    if ( is_a( $previous_post , 'WP_Post' ) ) { ?>
+      <div class="floating-prev-post">
+        <a href="<?php echo get_permalink( $previous_post->ID ); ?>">
+          <figure>
+            <?php echo osetin_get_post_thumbnail($previous_post->ID, 'osetin-medium-square-thumbnail'); ?>
+            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-left"></i> <span><?php esc_html_e('previous', 'osetin'); ?></span></span></div>
+          </figure>
+          <span><?php echo get_the_title($previous_post->ID); ?></span>
+        </a>
+      </div>
+    <?php } ?>
+    <?php
+    if ( is_a( $next_post , 'WP_Post' ) ) { ?>
+      <div class="floating-next-post">
+        <a href="<?php echo get_permalink( $next_post->ID ); ?>">
+          <figure>
+            <?php echo osetin_get_post_thumbnail($next_post->ID, 'osetin-medium-square-thumbnail'); ?>
+            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-right"></i> <span><?php esc_html_e('next', 'osetin'); ?></span></span></div>
+          </figure>
+          <span><?php echo get_the_title($next_post->ID); ?></span>
+        </a>
+      </div>
+    <?php } ?>
     <div class="os-container">
       <div class="related-recipes-w" style="<?php echo osetin_get_css_prop('background-image', $related_recipes_bg, false, 'background-repeat: repeat;'); ?>">
         <div class="related-recipes-heading">

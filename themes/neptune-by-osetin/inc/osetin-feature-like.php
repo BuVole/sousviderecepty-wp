@@ -19,9 +19,9 @@ function osetin_vote_build_button($post_id, $extra_class = ''){
   <a href="#" class="<?php echo esc_attr($extra_class); ?> osetin-vote-trigger <?php echo ($vote_data['has_voted']) ? 'osetin-vote-has-voted' : 'osetin-vote-not-voted'; ?>" data-has-voted-label="<?php _e('Liked', 'moon'); ?>" data-not-voted-label="<?php _e('Like', 'moon'); ?>" data-post-id="<?php echo esc_attr($post_id); ?>" data-vote-action="<?php echo ($vote_data['has_voted']) ? 'unvote' : 'vote'; ?>" data-votes-count="<?php echo esc_attr($vote_data['count']); ?>">
     <span class="slide-button-i">
       <?php if($vote_data['has_voted']){ ?>
-        <i class="os-icon os-icon-thin-heart"></i>
+        <i class="os-icon os-icon-ui-03"></i>
       <?php }else{ ?>
-        <i class="os-icon os-icon-thin-heart"></i>
+        <i class="os-icon os-icon-ui-03"></i>
       <?php } ?>
       <span class="slide-button-label osetin-vote-action-label">
         <?php echo ($vote_data['has_voted']) ? esc_html__("Liked", "osetin") : esc_html__("Like", "osetin"); ?>

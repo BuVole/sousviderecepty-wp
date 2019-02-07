@@ -17,11 +17,15 @@
   </div>
 
   <?php  
-  if(has_post_thumbnail()){
-    $page_bg_image_url = wp_get_attachment_url( get_post_thumbnail_id() ); ?>
+  if(osetin_is_imaged_header(get_the_ID())){
+    if(osetin_is_bbpress()){
+      $page_bg_image_url = get_template_directory_uri().'/assets/img/patterns/flowers_light.jpg';
+    }else{
+      $page_bg_image_url = wp_get_attachment_url( get_post_thumbnail_id() );
+    } ?>
     <div class="os-container">
       <div class="page-intro-header with-background" style="<?php echo osetin_get_css_prop('background-image', $page_bg_image_url, false, 'background-repeat: repeat; background-position: top left; '); ?>">
-        <h2><?php the_title(); ?></h2>
+        <h2><?php echo osetin_get_the_title(get_the_ID()); ?></h2>
       </div>
     </div>
     <?php
@@ -33,10 +37,9 @@
     <div class="page-w <?php if ( osetin_is_active_sidebar( 'sidebar-index' ) ) echo 'with-sidebar sidebar-location-right'; ?>">
       <div class="page-content">
         <article id="page-<?php the_ID(); ?>" <?php post_class(); ?>>
-
           <?php 
-          if(!has_post_thumbnail()){
-            echo '<h1 class="page-title">'.get_the_title().'</h1>';
+          if(osetin_is_regular_header(get_the_ID())){
+            echo '<h1 class="page-title">'.osetin_get_the_title(get_the_ID()).'</h1>';
           }
           ?>
           <?php $sub_title = osetin_get_field('sub_title');

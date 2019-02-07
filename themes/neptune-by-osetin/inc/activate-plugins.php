@@ -64,6 +64,19 @@ function neptune_by_osetin_register_required_plugins() {
             'external_url'       => '', // If set, overrides default API URL and points to an external URL.
         ),
 
+        // Activating Meal Planner
+        array(
+            'name'               => 'Osetin Meal Planner', // The plugin name.
+            'slug'               => 'osetin-meal-planner', // The plugin slug (typically the folder name).
+            'source'             => get_template_directory() . '/inc/plugins/osetin-meal-planner.zip', // The plugin source.
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+            'version'            => '1.1', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
+            'force_activation'   => false, // If true, plugin is activated upon theme activation and cannot be deactivated until theme switch.
+            'force_deactivation' => false, // If true, plugin is deactivated upon theme switch, useful for theme-specific plugins.
+            'external_url'       => '', // If set, overrides default API URL and points to an external URL.
+        ),
+
+
         // Activating UserPro
         array(
             'name'               => 'UserPro', // The plugin name.
@@ -76,7 +89,7 @@ function neptune_by_osetin_register_required_plugins() {
             'external_url'       => '', // If set, overrides default API URL and points to an external URL.
         ),
 
-        // Activating ACF
+        // Activating Userpro Bookmarks
         array(
             'name'               => 'WordPress User Bookmarks plugin for UserPro', // The plugin name.
             'slug'               => 'userpro-bookmarks', // The plugin slug (typically the folder name).
@@ -86,6 +99,46 @@ function neptune_by_osetin_register_required_plugins() {
             'force_activation'   => false, // If true, plugin is activated upon theme activation and cannot be deactivated until theme switch.
             'force_deactivation' => false, // If true, plugin is deactivated upon theme switch, useful for theme-specific plugins.
             'external_url'       => '', // If set, overrides default API URL and points to an external URL.
+        ),
+        array(
+            'name'               => 'Mailchimp for WordPress', // The plugin name.
+            'slug'               => 'mailchimp-for-wp', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'WooCommerce', // The plugin name.
+            'slug'               => 'woocommerce', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'Contact Form 7', // The plugin name.
+            'slug'               => 'contact-form-7', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'Instagram Feed', // The plugin name.
+            'slug'               => 'instagram-feed', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'Top 10 – Popular posts plugin for WordPress', // The plugin name.
+            'slug'               => 'top-10', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'Widget CSS Classes', // The plugin name.
+            'slug'               => 'widget-css-classes', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'bbPress', // The plugin name.
+            'slug'               => 'bbpress', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
+        ),
+        array(
+            'name'               => 'One Click Demo Import', // The plugin name.
+            'slug'               => 'one-click-demo-import', // The plugin slug (typically the folder name).
+            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
         ),
         
 
@@ -108,7 +161,7 @@ function neptune_by_osetin_register_required_plugins() {
     'dismissable'  => false,                    // If false, a user cannot dismiss the nag message.
     'dismiss_msg'  => '',                      // If 'dismissable' is false, this message will be output at top of nag.
     'is_automatic' => true,                   // Automatically activate plugins after installation or not.
-    'message'      => '',                      // Message to output right before the plugins table.
+    'message'      => '<div class="activate-plugins-message"><h3>Attention!</h3><p>Most of these plugins are optional, and only needed if you want to replicate a full live demo that you saw when you purchased our theme. The only required plugins are <strong>Osetin Helper</strong> and <strong>Advanced Custom Fields Pro</strong>. For example <strong>UserPro</strong> plugin is optional, and will give you user related features (e.g. registration, login). <strong>WooCommerce</strong> will give your ability to sell items. If you try to import demo data without installing all the plugins that we use on our demo - you will see <strong>"Failed import..."</strong> errors, if you know that you are not going to use those features (for example WooCommerce plugin), you can just ignore those messages.</p></div>',                      // Message to output right before the plugins table.
     );
 
     tgmpa( $plugins, $config );
