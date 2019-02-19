@@ -14,3 +14,4 @@
 /object-cache-memcache\.php
 /object-cache-memcached\.php
 /wflogs/
+!/wflogs/.htaccess
