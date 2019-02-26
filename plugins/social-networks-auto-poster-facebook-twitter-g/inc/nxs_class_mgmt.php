@@ -127,25 +127,25 @@ if (!class_exists('nxs_adminMgmt')){
             add_meta_box( $this->page.'_query', __( 'Social Networks Autoposter (SNAP) Query', 'social-networks-auto-poster-facebook-twitter-g' ), array( $this, 'metabox_query' ), $this->page, 'normal' );                        
             $this->showPage_side();  $this->showPage($this->pluginName.': '. __( 'SNAP Query', 'social-networks-auto-poster-facebook-twitter-g' ));             
         }        
-        public function showPage_reposter() { $post = null; 
-            
-            if (!empty($_GET['action'])&& $_GET['action']=='edit' && !empty($_GET['item']) ) {  $post = get_post(intval($_GET['item'])); 
+        public function showPage_reposter() {  if (!empty($_GET['item'])) $post = get_post(intval($_GET['item'])); else $post = null;
+          
+            if (!empty($_GET['action'])&& $_GET['action']=='edit' && !empty($_GET['item']) && !empty($post) ) {  
               if (!empty($_POST['nxs_snap_reposter_update'])) nxs_Filters::save_filter($post->ID); ?> 
               <form method="post" id="nxs_form_rep"> <input name="pid" value="<?php echo $post->ID; ?>" type="hidden" /> <input name="action" value="nxs_snap_aj" type="hidden" /> <input id="nxs_resetStats" name="resetStats" value="0" type="hidden" />
                 <input name="nxsact" value="saveRpst" type="hidden" /> <?php nxs_Filters::showEdit($this->page);
             }
-            elseif (!empty($_GET['action'])&& $_GET['action']=='delete' && !empty($_GET['item']) ) {
+            elseif (!empty($_GET['action'])&& $_GET['action']=='delete' && !empty($_GET['item']) && !empty($post) ) {
                wp_delete_post(intval($_GET['item'])); ?> <script type="text/javascript">window.location = "<?php echo nxs_get_admin_url('admin.php?page=nxssnap-reposter'); ?>"</script>  <?php 
             } elseif (!empty($_POST['action'])&& $_POST['action']=='delete' && !empty($_POST['nxs_filter']) ) {
                foreach ($_POST['nxs_filter'] as $rr) wp_delete_post($rr);                
                ?> <script type="text/javascript">window.location = "<?php echo nxs_get_admin_url('admin.php?page=nxssnap-reposter'); ?>"</script>  <?php 
             } else {            
               add_meta_box( $this->page.'_reposter', __( 'Social Networks Autoposter (SNAP) Auto-Reposter', 'social-networks-auto-poster-facebook-twitter-g' ), array( $this, 'metabox_reposter' ), $this->page, 'normal' );                        
-            }
+            }            
+            $this->showPage_side(); $this->showPage($this->pluginName.': '. __( 'Auto-Reposter Configuration', 'social-networks-auto-poster-facebook-twitter-g') , $post);                     
             
-            $this->showPage_side(); $this->showPage($this->pluginName.': '. __( 'Auto-Reposter Configuration', 'social-networks-auto-poster-facebook-twitter-g') , $post);         
-            
-            if (!empty($post)) echo "</form>"; 
+            if (!empty($post)) echo "</form>";  
+          
         }        
         public function showPage_settings() { 
             add_meta_box( $this->page.'_settings', __( 'Social Networks Autoposter (SNAP) Settings', 'social-networks-auto-poster-facebook-twitter-g' ), array( $this, 'metabox_settings' ), $this->page, 'normal' );                        
@@ -181,7 +181,7 @@ if (!class_exists('nxs_adminMgmt')){
                 <p><?php _e('Here you can configure automatic repost of the existing posts to your social network accounts.', 'social-networks-auto-poster-facebook-twitter-g'); ?> <a href="http://nxs.fyi/rpst" target="_blank"><?php _e('Instructions', 'social-networks-auto-poster-facebook-twitter-g'); ?></a></p> 
              </div>
              <div style="padding-top: 8px; padding-bottom: 8px;"> <a id="nxsFltAddButton" href="#" class="NXSButton"><?php _e( 'Add new Reposter Action', 'social-networks-auto-poster-facebook-twitter-g' ); ?></a> </div>
-             <form id="movies-filter" method="get"> <input type="hidden" name="page" value="<?php echo $_REQUEST['page'] ?>" /><?php $itemsTable->display(); ?></form>        
+             <form method="get"> <input type="hidden" name="page" value="nxssnap-reposter" /><?php $itemsTable->display(); ?></form>        
             </div> <div id="nxs_spFltPopup"><span class="nxspButton bClose"><span>X</span></span><div id="nxs_spFltPopupU" style="min-height: 300px;"><?php nxs_rpstPopupCode(); ?></div></div><?php 
             
         }
@@ -207,7 +207,7 @@ if (!class_exists('nxs_adminMgmt')){
           </div>
           <div id="nsx_tab2" class="nsx_tab_content"> 
             <div class="wrap">             
-              <form id="movies-filter" method="get"> <input type="hidden" name="page" value="<?php echo $_REQUEST['page'] ?>" /><?php $itemsTable->display() ?></form>        
+              <form method="get"> <input type="hidden" name="page" value="nxssnap-post" /><?php $itemsTable->display() ?></form>        
             </div>        
           </div>
         </div> </div> <?php         

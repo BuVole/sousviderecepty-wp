@@ -116,7 +116,7 @@ if (!class_exists('nxs_Http')){ class nxs_Http { private $headers = '';
         curl_setopt( $handle, CURLOPT_USERAGENT, $r['user-agent'] );
         curl_setopt( $handle, CURLOPT_FOLLOWLOCATION, false );
     
-        switch ( $r['body'] ) {
+        switch ( $r['method'] ) {
             case 'HEAD': curl_setopt( $handle, CURLOPT_NOBODY, true ); break;
             case 'POST': curl_setopt( $handle, CURLOPT_POST, true ); curl_setopt( $handle, CURLOPT_POSTFIELDS, $r['body'] ); break;
             case 'PUT': curl_setopt( $handle, CURLOPT_CUSTOMREQUEST, 'PUT' ); curl_setopt( $handle, CURLOPT_POSTFIELDS, $r['body'] ); break;

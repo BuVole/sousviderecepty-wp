@@ -20,7 +20,7 @@ if (!class_exists("nxs_class_SNAP_YT")) { class nxs_class_SNAP_YT {
       //## Format
       if (!empty($message['pText'])) $msg = $message['pText']; else $msg = nxs_doFormatMsg($options['msgFormat'], $message); 
             
-      $nt = new nxsAPI_GP(); if(!empty($options['ck'])) $nt->ck = $options['ck'];  $nt->debug = false; $loginError = $nt->connect($email, $pass, 'YT');   
+      $nt = new nxsAPI_GP(); if(!empty($options['ck'])) $nt->ck = $options['ck']; $loginError = $nt->connect($email, $pass, 'YT');   
       if (!$loginError){          
          $result = $nt -> postYT($msg, $options['ytPageID'], $message['videoURL'], $options['ytGPPageID']); 
       } else {  $badOut['Error'] = "Login/Connection Error: ". print_r($loginError, true); return $badOut; }             

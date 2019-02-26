@@ -1,9 +1,15 @@
 <?php
 //## Main Function to Post 
-if (!function_exists("nxs_snapPublishTo")) { function nxs_snapPublishTo($postIDorObj, $aj=false) {  global $nxs_SNAP, $nxs_snapAvNts, $blog_id, $nxs_tpWMPU; $uid=0; //  echo " | nxs_doSMAS2 | "; prr($postArr);
+if (!function_exists("nxs_snapPublishTo")) { function nxs_snapPublishTo($postIDorObj, $aj=false) {  global $nxs_SNAP, $nxs_snapAvNts, $blog_id, $nxs_tpWMPU; $uid=0; 
   if (!isset($nxs_SNAP)) return;
   if (!empty($_POST['nxs_snapPostOptions'])) { $NXS_POSTX = $_POST['nxs_snapPostOptions'];  $NXS_POST = array(); $NXS_POST = NXS_parseQueryStr($NXS_POSTX); } else $NXS_POST = $_POST;
-  if(is_object($postIDorObj)) { $postObj = $postIDorObj; $postID = $postObj->ID; } else { $postID = $postIDorObj; $postObj = get_post($postID); } unset($postIDorObj); $isPost = isset($NXS_POST["snapEdIT"]);  
+  if(is_object($postIDorObj)) { $postObj = $postIDorObj; $postID = $postObj->ID; } else { $postID = $postIDorObj; $postObj = get_post($postID); } unset($postIDorObj); $isPost = isset($NXS_POST["snapEdIT"]); 
+  
+  
+  global $wp;
+  if (stripos($wp->request,'wp-json/wp/v2/posts/')!==false) {  $tp = get_option('_nxs_tp'); if (empty($tp)) $tp = array(); $tp[] = $postID; update_option( '_nxs_tp', $tp, false ); 
+      nxs_LogIt('I', 'Guttenberg', '','', 'Pending Autopost from Guttenberg.', 'Waiting for Metadata ('.print_r($tp, true).') - Post ID:('.$postID.') - Current Post status - '.$postObj->post_status, 'snap', $uid ); return; 
+  }
   
   $postUser = $postObj->post_author; $isItUserWhoCan = (!user_can($postUser, 'manage_options' ) && user_can($postUser, 'haveown_snap_accss')); //if ($isItUserWhoCan) $uid = $postUser;  
   if ($isItUserWhoCan) { $nxs_SNAP = new nxs_SNAP($postUser); $networks = $nxs_SNAP->nxs_acctsU; $uid = $postUser; global $nxs_uid; $nxs_uid = $uid; } else { $networks = $nxs_SNAP->nxs_accts; }
@@ -108,10 +114,10 @@ if (!function_exists("nxs_getNextPostTime")){ function nxs_getNextPostTime($d,$h
 //## New Scheduled Engine Functions
 //## Main Cron Engine Function.
 if (!function_exists("nxs_checkQuery")){ function nxs_checkQuery(){ set_time_limit(0); $arrOut = array(); nxs_cron_check(); 
-    if (empty($_SERVER["HTTP_USER_AGENT"])) $_SERVER["HTTP_USER_AGENT"] = '?'; $tmCorr = get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ;  $isDebug = !empty($_GET['dbg']); //$isDebug = true;
+    if (empty($_SERVER["HTTP_USER_AGENT"])) $_SERVER["HTTP_USER_AGENT"] = '?'; $tmCorr = get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ;  $isDebug = current_user_can('administrator') && !empty($_GET['dbg']);  //$isDebug = true;
     $tm = microtime(); $tma = explode(' ',$tm); $tm = number_format((float)$tma[0]+(float)$tma[1], 8, '.', ''); $currTime = $tm+$tmCorr;  $tmL = get_option('nxs_last_nxs_cron'); update_option('nxs_last_nxs_cron', $tm, false); $tmL2=$tmL+19; $tmL3=$tmL+600;
     //## Log Cron Request
-    if (isset($_GET['nxs-cronrun'])) { $contCron = get_option('nxs_contCron'); if ($isDebug) echo $_GET['nxs-cronrun'],'('.$contCron.')'; //## Manual/Forced cron request.
+    if (isset($_GET['nxs-cronrun'])) { $_GET['nxs-cronrun'] = sanitize_text_field($_GET['nxs-cronrun']); $contCron = get_option('nxs_contCron'); if ($isDebug) echo $_GET['nxs-cronrun'],'('.$contCron.')'; //## Manual/Forced cron request.
         nxs_addToLogN('L','NXS Cron Request (Forced)','',number_format(($tm-$tmL), 2,'.','').'s after the previous one. ', 'CNT: '.$_GET['nxs-cronrun'].'('.$contCron.')'.print_r($_SERVER, true));
     } else { //## Cron request from WP itself
       if ($tm<$tmL2) { nxs_addToLogN('W', '**WARNING. Unhealthy Cron Request**', ' [<a target="_blank" href="http://nxs.fyi/uhcr">More info</a>] ', 'Too close ('.number_format(($tm-$tmL), 2,'.','').'s) to the previous one. ', 'Now - '.date_i18n('H:i:s',$currTime).' | Previous - '.date_i18n('H:i:s',$tmL+$tmCorr).  '| Cron called from '.(!empty($_SERVER["REMOTE_ADDR"])?$_SERVER["REMOTE_ADDR"]:'Unknown IP').' ('.nsTrnc((!empty($_SERVER["HTTP_USER_AGENT"])?$_SERVER["HTTP_USER_AGENT"]:'Unknown UA'), 70).')', 'cron');  /* return; */ }   
@@ -158,11 +164,11 @@ if (!function_exists("nxs_checkQuery")){ function nxs_checkQuery(){ set_time_lim
             if (empty($rpstrOpts['rpstOn'])) { $wpdb->delete( $wpdb->prefix . "nxs_query", array( 'postid' => $row['postid'] ) );  nxs_LogIt('DBG', 'Ghosted Reposter [Deleted]', 'RP','','Reposter ID:'.$row['postid'].' ', '-=[ '.print_r($rpstrOpts, true).' ]=-'); break; }            
             //## 
             if ($rpstrOpts['rpstNxTime']>$currTime) { 
-                echo "Post ID: ".$row['postid']." - No TIme Yet:".$rpstrOpts['rpstNxTime']." > ".$currTime." | ". date_i18n('Y-m-d H:i:s',$rpstrOpts['rpstNxTime']). ' > '. date_i18n('Y-m-d H:i:s',$currTime)."<br/>"; 
+                if ($isDebug) echo "Post ID: ".$row['postid']." - No TIme Yet:".$rpstrOpts['rpstNxTime']." > ".$currTime." | ". date_i18n('Y-m-d H:i:s',$rpstrOpts['rpstNxTime']). ' > '. date_i18n('Y-m-d H:i:s',$currTime)."<br/>"; 
                 nxs_recountQueryTimes();  break; 
             }
             //## Time to Post
-            nxs_LogIt('I', 'Reposter [Time to Post]', 'RPSTR','', 'Reposter ID:'.$row['postid'].' ', '-=[ '.print_r($rpstrOpts, true).' ]=--=[ '.print_r($fltrOpts, true).' ]=-'); echo 'Reposter [Time to Post] '. 'Reposter ID:'.$row['postid'].' ';
+            nxs_LogIt('I', 'Reposter [Time to Post]', 'RPSTR','', 'Reposter ID:'.$row['postid'].' ', '-=[ '.print_r($rpstrOpts, true).' ]=--=[ '.print_r($fltrOpts, true).' ]=-'); if ($isDebug) echo 'Reposter [Time to Post] '. 'Reposter ID:'.$row['postid'].' ';
             
             if (!empty($fltrOpts)) { $fltrOpts['posts_per_page'] = '1'; 
             
@@ -170,14 +176,14 @@ if (!function_exists("nxs_checkQuery")){ function nxs_checkQuery(){ set_time_lim
                   //## Check Days
                   if (isset($rpstrOpts['rpstBtwDays']) && count($rpstrOpts['rpstBtwDays'])>0 ) $rpstBtwDays = $rpstrOpts['rpstBtwDays']; else $rpstBtwDays = array();            
                   if (is_array($rpstBtwDays) && count($rpstBtwDays)>0) { $currDay = (int)date_i18n('w'); if (!(in_array($currDay, $rpstBtwDays))) { // echo "D :( ";
-                    nxs_LogIt('I', 'Reposter: Skipped - Excluded Day - '.date_i18n('D'), 'Reposter ID:'.$row['postid'].' (Post ID: '.$ids[0].')', '', '-=[ - ]=-', print_r($rpstrOpts, true)); continue;  
+                    nxs_LogIt('I', 'Reposter: Skipped - Excluded Day - '.date_i18n('D'), 'Reposter ID:'.$row['postid'].' (Post ID: '.$ids[0].')', '', '-=[ - ]=-', print_r($rpstrOpts, true)); break;  
                   }}
                   //## Check Hours
                   if (isset($rpstrOpts['rpstBtwHrsF']) && (int)$rpstrOpts['rpstBtwHrsF']>0) $rpstBtwHrsF = (int)$rpstrOpts['rpstBtwHrsF']; else $rpstBtwHrsF = 0;
                   if (isset($rpstrOpts['rpstBtwHrsT']) && (int)$rpstrOpts['rpstBtwHrsT']>0) $rpstBtwHrsT = (int)$rpstrOpts['rpstBtwHrsT'];
                   if ($rpstBtwHrsT>0) { $currHour = (int)date_i18n('H', $currTime);  //echo "H ".$currHour." ?";
                   if ( !( ($rpstBtwHrsF<$rpstBtwHrsT && $currHour<$rpstBtwHrsT && $currHour>=$rpstBtwHrsF) || ($rpstBtwHrsF>$rpstBtwHrsT && $currHour<$rpstBtwHrsF && $currHour>=$rpstBtwHrsT) )) {  //echo "H :( ";
-                    nxs_LogIt('I', 'Reposter: Skipped - Excluded Hour - '.$currHour, 'Reposter ID:'.$row['postid'].' (Post ID: '.$ids[0].')', '', '-=[ - ]=-', print_r($rpstrOpts, true)); continue;  
+                    nxs_LogIt('I', 'Reposter: Skipped - Excluded Hour - '.$currHour, 'Reposter ID:'.$row['postid'].' (Post ID: '.$ids[0].')', '', '-=[ - ]=-', print_r($rpstrOpts, true)); break;  
                   }}
                 }
              
@@ -199,7 +205,7 @@ if (!function_exists("nxs_checkQuery")){ function nxs_checkQuery(){ set_time_lim
                       nxs_LogIt('INF', 'Reposter Finished: Set to repeat '.$n.' times', 'RP','','Reposter ID:'.$row['postid'].' ', '-=[ '.print_r($rpstrOpts, true).' ]=-'); nxs_Filters::save_meta($row['postid'], 'nxs_rpstr', $rpstrOpts );  break;
                     }}                    
                 } else { 
-                    echo "END of the LINE!";
+                    if ($isDebug) echo "END of the LINE!";
                     //## Turn Reposting off
                     if ($rpstrOpts['rpstStop']=='O') { $rpstrOpts['rpstOn'] = 'F'; $wpdb->delete( $wpdb->prefix . "nxs_query", array( 'postid' => $row['postid'] ) ); nxs_LogIt('INF', 'Reposter Finished: End of the line', 'RP','','Reposter ID:'.$row['postid'].' ', '-=[ '.print_r($rpstrOpts, true).' ]=-'); nxs_Filters::save_meta($row['postid'], 'nxs_rpstr', $rpstrOpts );  break; }
                     //## Loop it - restart from the beginning

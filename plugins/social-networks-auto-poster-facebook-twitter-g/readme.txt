@@ -4,8 +4,8 @@ Contributors: NextScripts, okapy
 Donate link: https://www.nextscripts.com/social-networks-auto-poster-for-wordpress
 Tags: automation, autopost, auto-post, auto post, socialnetworks, socialnetwork, social networks, social network, facebook, Flipboard, google, google+, Flickr, twitter, google plus, pinterest, google my business, 500px, tumblr, blogger, blogspot, linkedin, reddit, reddit.com, plugin, links, Post, posts, api, automatic, seo, scoop.it, integration, bookmark, bookmarks, admin, images, image, social, sharing, share, repost, re-post, wordpress.com, Diigo, vBulletin, Plurk, forums, vKontakte, open graph, LiveJournal, SETT, YouTube, Telegram, Instagram, xing, medium, yo, Weibo, mailchimp, line, Odnoklassniki, ok.ru
 Requires at least: 3.4
-Tested up to: 4.9.5
-Stable tag: 4.2.8
+Tested up to: 5.0.3
+Stable tag: 4.3.3
 License: GPLv2 or later
 
 Automatically publishes blogposts to profiles/pages/groups on Facebook, Twitter, Instagram, Google+, Pinterest, LinkedIn, Blogger, Tumblr ... 22 more
@@ -14,7 +14,7 @@ Automatically publishes blogposts to profiles/pages/groups on Facebook, Twitter,
 
 **This plugin automatically publishes posts from your blog to your Social Media accounts** such as Facebook, Twitter, Google+(Google Plus), Blogger, Tumblr, Flickr, LinkedIn, ok.ru, LiveJournal, DreamWidth, Flipboard, Instagram, Telegram, Line, Diigo, Instapaper, Pinterest, Plurk, VK.com (VKontakte), YouTube, Scoop.It, Wordpress, XING etc. The whole process is completely automated. Just write a new post and either entire post or it's nicely formatted announcement with backlink will be published to all your configured social networks. You can reach the most audience and tell all your friends, readers and followers about your new post. Plugin works with profiles, business pages, community pages, groups, etc. Messages are 100% customizable and adopted for each network requirements.
 
-* **Version 4.0** - 100% Re-written. New engine. New interface. Existing Posts Auto-Reposter.
+* **Version 4.3** - fully compatible with WordPress 5 and Guttenberg.
 
 = Supported Networks =
 
@@ -63,7 +63,7 @@ Please see <a href="https://www.nextscripts.com/installation-of-social-networks-
 
 * <a href="https://www.nextscripts.com/snap-features/message-formatting-tags/">Message Formatting Tags</a>
 * <a href="https://www.nextscripts.com/snap-features/filters/">Filters</a>. Filters allow you to post only specified categories, tags, post types, etc... to each Social Network account.
-* <a href="https://www.nextscripts.com/snap-features/reposter/">Re-Poster</a>. Automatically psot your already existing posts to your social media accounts.
+* <a href="https://www.nextscripts.com/snap-features/reposter/">Re-Poster</a>. Automatically post your already existing posts to your social media accounts.
 * Tags/Categories could be posted as Hashtags
 * Auto-import comments from Facebook as WordPress Comments
 * Auto-import replies and mentions from and Twitter as WordPress Comments
@@ -183,6 +183,21 @@ Please see more <a href="https://www.nextscripts.com/faq/">Frequently asked ques
 = Details = 
 
 == Changelog ==
+
+= 4.3.3 [02/08/2019] =
+
+* Bug Fix - fix for "in_array() expects parameter 2 to be array" error
+* Bug Fix - [Security] Several security fixes. 
+
+= 4.3.2 [02/07/2019] =
+
+* New - Wordpress 5.0/Guttenberg support.
+* New - PHP 7.3 support.
+* Improvement - [LinkedIn] Support for new LinkedIn Groups 
+* Bug Fix - [Blogger] fix for "Incorrect OAuth URL"
+* Bug Fix - [Blogger] fix for "Incorrect password"
+* Bug Fix - [vk.com] fix for "page not found"
+* Bug Fix - [Rebrandly] configuration were not saved.
 
 = 4.2.8 [11/02/2018] =
 
