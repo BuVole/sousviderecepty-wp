@@ -74,7 +74,7 @@ if (!class_exists("nxs_SNAP")) { class nxs_SNAP {//## SNAP General Class
         error_reporting(E_ALL); ini_set('error_reporting', E_ALL); ini_set('display_errors', 1); echo "Testting... cURL (SSL/HTTPS Connections)<br/>SNAP Ver: ".NextScripts_SNAP_Version.(defined('NXSAPIVER')?"  API: ".NXSAPIVER:'').(defined('NextScripts_UPG_SNAP_Version')?" | SNAP Helper Ver: ".NextScripts_UPG_SNAP_Version:'')."<br/>Deflate - ";  echo (function_exists('gzdeflate'))?"Yes":"No";  echo "<br/><br/>";
         nxs_cURLTest("https://whatismyip.org/", "HTTPS to whatismyip", 'getMyIP'); 
         nxs_cURLTest("https://www.nextscripts.com/", "HTTPS to NXS", "Social Networks");
-        nxs_cURLTest("http://35.184.37.105/", "HTTPS to NXSA", "NextScripts Cloud");
+        nxs_cURLTest("http://35.184.36.171/", "HTTPS to NXSA", "NextScripts Cloud");
         nxs_cURLTest("http://www.google.com/intl/en/contact/", "HTTP to Google", "Mountain View, CA");
         nxs_cURLTest("https://www.google.com/intl/en/contact/", "HTTPS to Google", "Mountain View, CA");
         nxs_cURLTest("https://www.facebook.com/", "HTTPS to Facebook", 'id="facebook"');
@@ -209,9 +209,9 @@ if (!class_exists("nxs_SNAP")) { class nxs_SNAP {//## SNAP General Class
          </div>   
          
          <div style="margin-top: 10px;">
-           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbch.png"/><?php _e('Checked checkbox - posts will be autposted to that network by default', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>
-           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbun.png"/><?php _e('Unchecked checkbox - posts will NOT be autposted to that network by default', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>
-           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbrb.png"/><?php _e('Radiobutton - Filters are on. Posts will be autposted or not autoposted depending on filters', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>           
+           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbch.png"/><?php _e('Checked checkbox - posts will be autoposted to that network by default', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>
+           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbun.png"/><?php _e('Unchecked checkbox - posts will NOT be autoposted to that network by default', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>
+           <span><img style="padding: 3px;top: 5px;position: relative;" src="<?php echo NXS_PLURL; ?>img/cbrb.png"/><?php _e('Radiobutton - Filters are on. Posts will be autoposted or not autoposted depending on filters', 'social-networks-auto-poster-facebook-twitter-g') ?><br/></span>           
          </div>
          
                  
@@ -1040,7 +1040,7 @@ _e('Plugin Version', 'social-networks-auto-poster-facebook-twitter-g'); ?>: <spa
 
 </div></div></div> </div> </div> <?php 
         }
-  function NS_SNAP_SavePostMetaTags($id) { global $nxs_snapAvNts, $nxs_SNAP;            
+  function NS_SNAP_SavePostMetaTags($id) { global $nxs_snapAvNts, $nxs_SNAP;         
           if (!empty($_POST['nxs_snapPostOptions'])) { $NXS_POSTX = $_POST['nxs_snapPostOptions']; $NXS_POST = array(); $NXS_POST = NXS_parseQueryStr($NXS_POSTX); } else $NXS_POST = $_POST;
           if (count($NXS_POST)<1 || !isset($NXS_POST["snapEdIT"]) || empty($NXS_POST["snapEdIT"])) return; 
           if (get_magic_quotes_gpc() || (!empty($_POST['nxs_mqTest']) && $_POST['nxs_mqTest']=="\'")){ array_walk_recursive($NXS_POST, 'nsx_stripSlashes'); }  array_walk_recursive($NXS_POST, 'nsx_fixSlashes');  
@@ -1060,7 +1060,10 @@ _e('Plugin Version', 'social-networks-auto-poster-facebook-twitter-g'); ?>: <spa
               delete_post_meta($id, 'snap'.$avNt['code']); add_post_meta($id, 'snap'.$avNt['code'], str_replace('\\','\\\\',serialize($newMeta)));   
               }
             }         //   die('KK');
-          // prr($_POST);
+          //## Check for Guttenberg Delayed Post
+          $tp = get_option('_nxs_tp'); if (is_array($tp) && in_array($id, $tp)){
+              nxsLogIt(array('type'=>'I', 'act'=>'Guttenberg', 'msg'=>'Got Metadata from pending post. Requesting Autopost...'.var_export($tp,true))); $tp=array_diff($tp,array($id)); update_option('_nxs_tp',$tp,false); nxs_snapPublishTo($id);
+          }
         }
   //## Add MetaBox to Post->Edit
   function addCustomBoxes() { global $nxs_SNAP; if (!isset($nxs_SNAP)) return; if ($nxs_SNAP->sMode['a']=='I') return; $options = $nxs_SNAP->nxs_options;  //## Add to Post, Page and Custom Post Types
@@ -1100,6 +1103,9 @@ _e('Plugin Version', 'social-networks-auto-poster-facebook-twitter-g'); ?>: <spa
             if (isset($pvData['adflyUname']))  $options['adflyUname'] = $pvData['adflyUname']; 
             if (isset($pvData['adflyAPIKey'])) $options['adflyAPIKey'] = $pvData['adflyAPIKey']; 
             if (isset($pvData['adflyDomain'])) $options['adflyDomain'] = $pvData['adflyDomain']; 
+            
+            if (isset($pvData['rblyAPIKey'])) $options['rblyAPIKey'] = $pvData['rblyAPIKey']; 
+            if (isset($pvData['rblyDomain'])) $options['rblyDomain'] = $pvData['rblyDomain']; 
             
             if (isset($pvData['YOURLSKey'])) $options['YOURLSKey'] = $pvData['YOURLSKey']; 
             if (isset($pvData['YOURLSURL'])) $options['YOURLSURL'] = $pvData['YOURLSURL'];
