@@ -392,7 +392,7 @@ class NXS_tmhOAuth {
     $this->create_nonce();
     $this->create_timestamp();
 
-    $this->sign($method, $url, $params, $useauth);
+    $this->sign($method, $url, $params, $useauth); 
     return $this->curlit();
   }
 
