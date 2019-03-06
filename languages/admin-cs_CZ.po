@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 5.1.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2019-02-10 17:33:59+0000\n"
+"PO-Revision-Date: 2019-03-06 05:53:28+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -290,17 +290,9 @@ msgstr "<a href=\"%s\">Aktualizujte WordPress</a>."
 msgid "<a href=\"%s\">Learn more about updating PHP</a>."
 msgstr "<a href=\"%s\">Více informací o aktualizaci PHP</a>(anglicky)."
 
-#: wp-admin/includes/class-wp-plugin-install-list-table.php:637
-msgid "This plugin doesn&#8217;t work with your versions of WordPress and PHP. "
-msgstr "Tento plugin nepodporuje vámi používané verze WordPressu a PHP."
-
 #: wp-admin/includes/class-wp-plugin-install-list-table.php:661
-msgid "This plugin doesn&#8217;t work with your version of WordPress. "
+msgid "This plugin doesn&#8217;t work with your version of WordPress."
 msgstr "Tento plugin nepodporuje tuto verzi WordPressu."
-
-#: wp-admin/includes/class-wp-plugin-install-list-table.php:670
-msgid "This plugin doesn&#8217;t work with your version of PHP. "
-msgstr "Tento plugin nepodporuje vaši verzi PHP."
 
 #: wp-admin/includes/misc.php:1674
 msgid "Copy this section to clipboard"
@@ -314,6 +306,14 @@ msgstr "Síť webů"
 #: wp-admin/includes/class-wp-plugin-install-list-table.php:641
 msgid "<a href=\"%1$s\">Please update WordPress</a>, and then <a href=\"%2$s\">learn more about updating PHP</a>."
 msgstr "<a href=\"%1$s\">Aktualizujte WordPress</a> a <a href=\"%2$s\">zjistěte více  o aktualizaci PHP</a>."
+
+#: wp-admin/includes/class-wp-plugin-install-list-table.php:637
+msgid "This plugin doesn&#8217;t work with your versions of WordPress and PHP."
+msgstr "Tento plugin nepodporuje aktuálně používanou verzi WordPressu a PHP."
+
+#: wp-admin/includes/class-wp-plugin-install-list-table.php:670
+msgid "This plugin doesn&#8217;t work with your version of PHP."
+msgstr "Tento plugin nepodporuje aktuálně používanou verzi PHP."
 
 #. translators: %s: default category
 #: wp-admin/edit-tags.php:588
