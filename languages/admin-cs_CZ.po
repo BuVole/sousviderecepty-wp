@@ -22,68 +22,68 @@ msgctxt "default GMT offset or timezone string"
 msgid "0"
 msgstr "Europe/Prague"
 
-#: wp-admin/about.php:117
+#: wp-admin/about.php:146
 msgid "Miscellaneous improvements include updates to values for the <code>WP_DEBUG_LOG</code> constant, new test config file constant in the test suite, new plugin action hooks, short-circuit filters for <code>wp_unique_post_slug()</code> and <code>WP_User_Query</code> and <code>count_users()</code>, a new <code>human_readable_duration</code> function, improved taxonomy metabox sanitization, limited <code>LIKE</code> support for meta keys when using <code>WP_Meta_Query</code>, a new “doing it wrong” notice when registering REST API endpoints, and more!"
 msgstr "Různé vylepšení zahrnují aktualizaci hodnot pro konstantu <code>WP_DEBUG_LOG</code>, novou konstantu testovacího konfiguračního souboru pro testovací sadu, nové „action hooks“ pro pluginy, krátko-obvodové filtry pro <code>wp_unique_post_slug()</code>, <code>WP_User_Query</code> a <code>count_users()</code>, novou funkci <code>human_readable_duration</code>, vylepšení sanitace metaboxu taxonomie, omezenou podporu <code>LIKE</code> pro meta klíče při používání <code>WP_Meta_Query</code>, nové upozornění při špatném registrování REST API endpointů, a mnohé další."
 
-#: wp-admin/about.php:104
+#: wp-admin/about.php:133
 msgid "New JS Build Processes"
 msgstr "Nový proces sestavení JS"
 
-#: wp-admin/about.php:106
+#: wp-admin/about.php:135
 msgid "WordPress 5.1 features a new JavaScript build option, following the large reorganization of code started in the 5.0 release."
 msgstr "WordPress 5.1 představuje nové možnosti JavaScript sestavení, následující velkou reorganizaci kódu, která započala ve WP 5.0."
 
-#: wp-admin/about.php:115
+#: wp-admin/about.php:144
 msgid "Other Developer Goodness"
 msgstr "Další novinky pro vývojáře"
 
-#: wp-admin/about.php:98
+#: wp-admin/about.php:127
 msgid "The Cron API has been updated with new functions to assist with returning data and includes new filters for modifying cron storage. Other changes in behavior affect cron spawning on servers running FastCGI and PHP-FPM versions 7.0.16 and above."
 msgstr "Cron API bylo aktualizováno o nové funkce, které pomohou při vracení dat a obsahují nové filtry pro modifikaci cron úložiště. Další změny v chování ovlivňují spouštění cronu na serverech s FastCGI a PHP-FPM minimální verze 7.0.16."
 
-#: wp-admin/about.php:96
+#: wp-admin/about.php:125
 msgid "Cron API"
 msgstr "Cron API"
 
-#: wp-admin/about.php:92 wp-admin/about.php:100 wp-admin/about.php:108
-#: wp-admin/about.php:119
+#: wp-admin/about.php:121 wp-admin/about.php:129 wp-admin/about.php:137
+#: wp-admin/about.php:148
 msgid "<a href=\"%s\">Read more.</a>"
 msgstr "<a href=\"%s\">Více informací</a> (anglicky)"
 
-#: wp-admin/about.php:88
+#: wp-admin/about.php:117
 msgid "Multisite Metadata"
 msgstr "Metadata sítě webů"
 
-#: wp-admin/about.php:90
+#: wp-admin/about.php:119
 msgid "5.1 introduces a new database table to store metadata associated with sites and allows for the storage of arbitrary site data relevant in a multisite / network context."
 msgstr "WP 5.1 zavádí novou databázovou tabulku pro ukládání metadat spojených s weby a umožňuje ukládat libovolná data webu relevantně v kontextu se sítí webů."
 
-#: wp-admin/about.php:75
+#: wp-admin/about.php:104
 msgid "Introduced in WordPress 5.0, the new block editor continues to improve. Most significantly, WordPress 5.1 includes solid performance improvements within the editor. The editor should feel a little quicker to start, and typing should feel smoother. Nevertheless, expect more performance improvements in the next releases."
 msgstr "Nový blokový editor, představený ve WordPressu 5.0, se dále zlepšuje. Nejdůležitější změnou ve WordPressu 5.1 je výrazné zlepšení výkonu editoru. Editor by se měl trochu rychleji načítat a psaní by mělo být plynulejší. V následujících vydáních se dočkáte ještě dalších optimalizací."
 
-#: wp-admin/about.php:62
+#: wp-admin/about.php:91
 msgid "WordPress has detected your site is running an outdated version of PHP. You will see this notice on your dashboard with instructions for contacting your host."
 msgstr "Používáte zastaralou verzi PHP. Toto oznámení uvidíte na nástěnce spolu s instrukcemi pro kontaktování vašeho webhostingu."
 
-#: wp-admin/about.php:56
+#: wp-admin/about.php:85
 msgid "When installing new plugins, WordPress&#8217;s Site Health features will check whether a plugin requires a version of PHP incompatible with your site. If so, WordPress will prevent you from installing that plugin."
 msgstr "Během instalace nových pluginů, funkce Zdraví webu ověří jestli web používá minimální pluginem požadovanou verzi PHP. Pokud tomu tak nebude, WordPress odmítne takovýto plugin nainstalovat."
 
-#: wp-admin/about.php:71
+#: wp-admin/about.php:100
 msgid "Editor Performance"
 msgstr "Vylepšení editoru"
 
-#: wp-admin/about.php:54
+#: wp-admin/about.php:83
 msgid "With security and speed in mind, this release introduces WordPress&#8217;s first <a href=\"%s\">Site Health</a> features. WordPress will start showing notices to administrators of sites that run long-outdated versions of PHP, which is the programming language that powers WordPress."
 msgstr "S důrazem na rychlost a bezpečnost webu tato verze WordPressu představuje první funkci <a href=\"%s\">Zdraví webu</a>. WordPress začne upozorňovat administrátory webů o používaní zastaralé verze PHP, což je programovací jazyk, který pohání celý WordPress."
 
-#: wp-admin/about.php:50
+#: wp-admin/about.php:79
 msgid "Site Health"
 msgstr "Zdraví webu"
 
-#: wp-admin/about.php:44
+#: wp-admin/about.php:73
 msgid "You&#8217;ve successfully upgraded to WordPress 5.1! Following WordPress 5.0&#8212;a major release which introduced the new block editor&#8212;5.1 focuses on polish, in particular by improving overall performance of the editor. In addition, this release paves the way for a better, faster, and more secure WordPress with some essential tools for site administrators and developers."
 msgstr "Úspěšně jste aktualizovali WordPress na verzi 5.1! Další hlavní verzi po WordPressu 5.0 &#5211; představil nový blokový editor &#8211; verze 5.1 se zaměřuje na doladění, především na zrychlení editoru. Navíc tato verze představuje nový způsob pro lepší, rychlejší a bezpečnější WordPress díky důležitým nástrojům  pro administrátory a vývojáře."
 
@@ -91,7 +91,7 @@ msgstr "Úspěšně jste aktualizovali WordPress na verzi 5.1! Další hlavní v
 msgid "Thank you for updating to the latest version!"
 msgstr "Děkujeme Vám, že jste aktualizovali na nejnovější verzi."
 
-#: wp-admin/about.php:37
+#: wp-admin/about.php:66
 msgid "A Little Better Every Day"
 msgstr "Zase o trochu lepší"
 
@@ -198,11 +198,11 @@ msgstr "Instalace nemůže pokračovat, protože <a href=\"%1$s\">WordPress %2$s
 msgid "You cannot install because <a href=\"%1$s\">WordPress %2$s</a> requires PHP version %3$s or higher. You are running version %4$s."
 msgstr "Instalace nemůže pokračovat, protože <a href=\"%1$s\">WordPress %2$s</a> vyžaduje alespoň PHP %3$s a na vašem serveru je používána starší verze PHP %4$s."
 
-#: wp-admin/includes/dashboard.php:1640 wp-admin/about.php:65
+#: wp-admin/includes/dashboard.php:1640 wp-admin/about.php:94
 msgid "Learn more about updating PHP"
 msgstr "Další informace o aktualizaci PHP"
 
-#: wp-admin/includes/dashboard.php:1709
+#: wp-admin/includes/dashboard.php:1710
 msgid "Set up your homepage"
 msgstr "Nastavit úvodní stránku"
 
@@ -274,7 +274,7 @@ msgstr "Nelze nainstalovat"
 
 #. translators: %s: WordPress version
 #: wp-admin/includes/update.php:267 wp-admin/install.php:243
-#: wp-admin/update-core.php:75 wp-admin/upgrade.php:85
+#: wp-admin/update-core.php:75 wp-admin/upgrade.php:85 wp-admin/about.php:58
 msgid "https://wordpress.org/support/wordpress-version/version-%s/"
 msgstr "https://wordpress.org/support/wordpress-version/version-%s/"
 
@@ -390,27 +390,27 @@ msgctxt "CSS Font Family for Editor Font"
 msgid "Noto Serif"
 msgstr "Noto Serif"
 
-#: wp-admin/about.php:141
+#: wp-admin/about.php:170
 msgid "Note to users of assistive technology: if you experience usability issues with the block editor, we recommend you continue to use the Classic Editor."
 msgstr "Poznámka pro uživatele asistenčních technologií: Pokud narazíte na problémy s použitelností editoru bloků, doporučujeme vám pokračovat v používání klasického editoru."
 
-#: wp-admin/about.php:140
+#: wp-admin/about.php:169
 msgid "The Classic Editor plugin restores the previous WordPress editor and the Edit Post screen. It lets you keep using plugins that extend it, add old-style meta boxes, or otherwise depend on the previous editor. To install, visit your plugins page and click the &#8220;Install Now&#8221; button next to &#8220;Classic Editor&#8221;. After the plugin finishes installing, click &#8220;Activate&#8221;. That’s it!"
 msgstr "Plugin Klasický editor obnoví předchozí výchozí editor WordPressu a stránku pro úpravy stránek a příspěvků. Umožní vám používat pluginy, které jej rozšiřují, přidávat staré metaboxy, a všechny ostatní věci, které jsou s tímto editorem spojené. Pro instalaci přejděte v administračním menu pod záložkou „Pluginy“ na „Instalace pluginů“ a u pluginu „Klasický editor“klikněte na „Instalovat“. Po dokončení instalace pluginu jej nezapomeňte aktivovat!"
 
-#: wp-admin/about.php:139
+#: wp-admin/about.php:168
 msgid "Prefer to stick with the familiar Classic Editor? No problem! Support for the Classic Editor plugin will remain in WordPress through 2021."
 msgstr "Chcete raději používat klasický editor? Žádný problém! Jeho podpora zůstane ve WordPressu do roku 2021."
 
-#: wp-admin/about.php:122
+#: wp-admin/about.php:151
 msgid "Learn how to get started"
 msgstr "Více informací"
 
-#: wp-admin/about.php:135
+#: wp-admin/about.php:164
 msgid "Keep it Classic"
 msgstr "Stará klasika"
 
-#: wp-admin/about.php:77
+#: wp-admin/about.php:106
 msgid "Build your first post"
 msgstr "Vytvořit první příspěvek"
 
@@ -523,7 +523,7 @@ msgstr "https://cs.wordpress.org/plugins/classic-editor/"
 msgid "Privacy Policy"
 msgstr "Zásady ochrany osobních údajů"
 
-#: wp-admin/about.php:144
+#: wp-admin/about.php:173
 msgid "Install the Classic Editor"
 msgstr "Instalovat Klasický editor"
 
@@ -999,80 +999,80 @@ msgid "Force Erase has failed."
 msgstr "Vynucený výmaz selhal."
 
 #. translators: %s: array index
-#: wp-admin/includes/ajax-actions.php:4536
+#: wp-admin/includes/ajax-actions.php:4538
 msgid "Exporter array at index %s does not include a friendly name."
 msgstr "Export pole v indexu %s nezahrnuje uživatelsky přívětivý název."
 
-#: wp-admin/includes/ajax-actions.php:4506
+#: wp-admin/includes/ajax-actions.php:4508
 msgid "An exporter has improperly used the registration filter."
 msgstr "Exportér použil nesprávně filtr registrace."
 
-#: wp-admin/includes/ajax-actions.php:4697
+#: wp-admin/includes/ajax-actions.php:4699
 msgid "Eraser index is out of range."
 msgstr "Index výmazu je mimo rozsah."
 
 #. translators: %s: array index
-#: wp-admin/includes/ajax-actions.php:4530
+#: wp-admin/includes/ajax-actions.php:4532
 msgid "Expected an array describing the exporter at index %s."
 msgstr "Bylo očekáváno pole popisující export v indexu %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4575
+#: wp-admin/includes/ajax-actions.php:4577
 msgid "Expected data array in response array from exporter: %s."
 msgstr "Bylo očekáváno pole dat v poli odpovědi od exportu: %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4569
+#: wp-admin/includes/ajax-actions.php:4571
 msgid "Expected data in response array from exporter: %s."
 msgstr "Byla očekávána data v poli odpovědi od exportu: %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4581
+#: wp-admin/includes/ajax-actions.php:4583
 msgid "Expected done (boolean) in response array from exporter: %s."
 msgstr "Bylo očekáváno done (Boolean) v poli odpovědi od exportu: %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4563
+#: wp-admin/includes/ajax-actions.php:4565
 msgid "Expected response as an array from exporter: %s."
 msgstr "Byla očekávána odezva jako pole od exportu: %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4548
+#: wp-admin/includes/ajax-actions.php:4550
 msgid "Exporter callback is not a valid callback: %s."
 msgstr "Zpětné volání exportu není platné zpětné volání: %s."
 
 #. translators: %s: exporter friendly name
-#: wp-admin/includes/ajax-actions.php:4542
+#: wp-admin/includes/ajax-actions.php:4544
 msgid "Exporter does not include a callback: %s."
 msgstr "Export nezahrnuje zpětné volání: %s."
 
-#: wp-admin/includes/ajax-actions.php:4512
+#: wp-admin/includes/ajax-actions.php:4514
 msgid "Exporter index cannot be negative."
 msgstr "Index exportu nemůže být záporný."
 
-#: wp-admin/includes/ajax-actions.php:4516
+#: wp-admin/includes/ajax-actions.php:4518
 msgid "Exporter index out of range."
 msgstr "Index exportu je mimo rozsah."
 
-#: wp-admin/includes/ajax-actions.php:4464
+#: wp-admin/includes/ajax-actions.php:4466
 msgid "Invalid request type."
 msgstr "Neplatný typ požadavku."
 
-#: wp-admin/includes/ajax-actions.php:4656
+#: wp-admin/includes/ajax-actions.php:4658
 msgid "Missing eraser index."
 msgstr "Chybí index výmazu."
 
-#: wp-admin/includes/ajax-actions.php:4473
+#: wp-admin/includes/ajax-actions.php:4475
 msgid "Missing exporter index."
 msgstr "Chybí index exportu."
 
-#: wp-admin/includes/ajax-actions.php:4478
-#: wp-admin/includes/ajax-actions.php:4662
+#: wp-admin/includes/ajax-actions.php:4480
+#: wp-admin/includes/ajax-actions.php:4664
 msgid "Missing page index."
 msgstr "Chybí index stránky."
 
-#: wp-admin/includes/ajax-actions.php:4446
-#: wp-admin/includes/ajax-actions.php:4626
+#: wp-admin/includes/ajax-actions.php:4448
+#: wp-admin/includes/ajax-actions.php:4628
 msgid "Missing request ID."
 msgstr "Chybí ID žádosti."
 
@@ -1219,7 +1219,7 @@ msgstr "Zprávu o exportu osobních údajů nelze odeslat emailem."
 msgid "Personal Data Export"
 msgstr "Export osobních údajů"
 
-#: wp-admin/includes/ajax-actions.php:4469
+#: wp-admin/includes/ajax-actions.php:4471
 msgid "A valid email address must be given."
 msgstr "Musí být uvedena platná emailová adresa."
 
@@ -1306,13 +1306,13 @@ msgstr "Odstranit žádost"
 msgid "Add Data Export Request"
 msgstr "Vytvoření žádosti o export osobních údajů"
 
-#: wp-admin/includes/ajax-actions.php:4451
-#: wp-admin/includes/ajax-actions.php:4632
-#: wp-admin/includes/ajax-actions.php:4646
+#: wp-admin/includes/ajax-actions.php:4453
+#: wp-admin/includes/ajax-actions.php:4634
+#: wp-admin/includes/ajax-actions.php:4648
 msgid "Invalid request ID."
 msgstr "Neplatné ID žádosti."
 
-#: wp-admin/includes/ajax-actions.php:4652
+#: wp-admin/includes/ajax-actions.php:4654
 msgid "Invalid email address in request."
 msgstr "Neplatná emailová adresa v žádosti."
 
@@ -1333,7 +1333,7 @@ msgstr[1] "%d žádosti byly smazány"
 msgstr[2] "%d žádostí bylo smazáno"
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4741
+#: wp-admin/includes/ajax-actions.php:4743
 msgid "Did not receive array from %1$s eraser (index %2$d)."
 msgstr "Neobdržel pole od %1$s nástroje pro výmaz (index %2$d)."
 
@@ -1342,51 +1342,51 @@ msgid "Downloading Data..."
 msgstr "Stahování dat..."
 
 #. translators: %d: array index
-#: wp-admin/includes/ajax-actions.php:4715
+#: wp-admin/includes/ajax-actions.php:4717
 msgid "Eraser array at index %d does not include a callback."
 msgstr "Pole výmazu v indexu %d neobsahuje zpětné volání."
 
 #. translators: %d: array index
-#: wp-admin/includes/ajax-actions.php:4725
+#: wp-admin/includes/ajax-actions.php:4727
 msgid "Eraser array at index %d does not include a friendly name."
 msgstr "Pole výmazu v indexu %d neobsahuje uživatelsky přívětivý název."
 
 #. translators: %d: array index
-#: wp-admin/includes/ajax-actions.php:4720
+#: wp-admin/includes/ajax-actions.php:4722
 msgid "Eraser callback at index %d is not a valid callback."
 msgstr "Zpětné volání výmazu v indexu %d není platné zpětné volání."
 
-#: wp-admin/includes/ajax-actions.php:4693
+#: wp-admin/includes/ajax-actions.php:4695
 msgid "Eraser index cannot be less than one."
 msgstr "Index výmazu nemůže být menší než jeden."
 
 #. translators: %d: array index
-#: wp-admin/includes/ajax-actions.php:4710
+#: wp-admin/includes/ajax-actions.php:4712
 msgid "Expected an array describing the eraser at index %d."
 msgstr "Bylo očekáváno pole popisující výmaz v indexu %d."
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4796
+#: wp-admin/includes/ajax-actions.php:4798
 msgid "Expected done flag in response array from %1$s eraser (index %2$d)."
 msgstr "Byl očekáván příznak done v poli odpovědi od %1$s výmazu (index %2$d)."
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4752
+#: wp-admin/includes/ajax-actions.php:4754
 msgid "Expected items_removed key in response array from %1$s eraser (index %2$d)."
 msgstr "Byl očekáván klíč items_removed v poli odezvy od %1$s výmazu (index %2$d)."
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4763
+#: wp-admin/includes/ajax-actions.php:4765
 msgid "Expected items_retained key in response array from %1$s eraser (index %2$d)."
 msgstr "Byl očekáván klíč items_retained v poli odezvy od %1$s výmazu (index %2$d)."
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4774
+#: wp-admin/includes/ajax-actions.php:4776
 msgid "Expected messages key in response array from %1$s eraser (index %2$d)."
 msgstr "Byl očekáván klíč zpráv v poli odezvy z %1$s výmazu (index %2$d)."
 
 #. translators: 1: eraser friendly name, 2: array index
-#: wp-admin/includes/ajax-actions.php:4785
+#: wp-admin/includes/ajax-actions.php:4787
 msgid "Expected messages key to reference an array in response array from %1$s eraser (index %2$d)."
 msgstr "Byl očekáván Klíč zpráv odkazující na pole v odezvě z %1$s výmazu (index %2$d)."
 
@@ -1394,8 +1394,8 @@ msgstr "Byl očekáván Klíč zpráv odkazující na pole v odezvě z %1$s vým
 msgid "Force Erase Personal Data"
 msgstr "Vynutit výmaz osobních údajů"
 
-#: wp-admin/includes/ajax-actions.php:4520
-#: wp-admin/includes/ajax-actions.php:4701
+#: wp-admin/includes/ajax-actions.php:4522
+#: wp-admin/includes/ajax-actions.php:4703
 msgid "Page index cannot be less than one."
 msgstr "Index stránky nemůže být menší než jedna."
 
@@ -1499,7 +1499,7 @@ msgstr "https://codex.wordpress.org/Giving_WordPress_Its_Own_Directory"
 msgid "Enter the address here if you <a href=\"%s\">want your site home page to be different from your WordPress installation directory</a>."
 msgstr "Pokud chcete mít <a href=\"%s\">odlišnou úvodní stránku webu než nabízí aktuálně umístěný adresář s instalovaným WordPressem</a>, tak sem můžete zadat požadovanou URL adresu."
 
-#: wp-admin/about.php:84
+#: wp-admin/about.php:113
 msgid "Developer Happiness"
 msgstr "Novinky pro vývojáře"
 
@@ -1970,7 +1970,7 @@ msgctxt "Active plugin installations"
 msgid "Less Than 10"
 msgstr "Méně než 10"
 
-#: wp-admin/includes/ajax-actions.php:2319
+#: wp-admin/includes/ajax-actions.php:2321
 msgid "Sorry, you are not allowed to attach files to this post."
 msgstr "Nemáte dostatečné oprávnění pro přiřazení souborů k tomuto příspěvku."
 
@@ -2144,7 +2144,7 @@ msgstr "Nová verze je dostupná. <button class=\"button-link\" type=\"button\">
 msgid "Sorry, you are not allowed to update this site."
 msgstr "Nemáte dostatečné oprávnění pro aktualizaci tohoto webu."
 
-#: wp-admin/includes/ajax-actions.php:3880 wp-admin/update.php:173
+#: wp-admin/includes/ajax-actions.php:3882 wp-admin/update.php:173
 #: wp-admin/update.php:194
 msgid "Sorry, you are not allowed to update themes for this site."
 msgstr "Nemáte dostatečné oprávnění pro aktualizaci šablon na tomto webu."
@@ -2335,7 +2335,7 @@ msgctxt "plugin"
 msgid "Active"
 msgstr "Aktivní"
 
-#: wp-admin/includes/ajax-actions.php:4300
+#: wp-admin/includes/ajax-actions.php:4302
 msgid "Plugin could not be deleted."
 msgstr "Plugin nelze smazat."
 
@@ -2344,28 +2344,28 @@ msgstr "Plugin nelze smazat."
 msgid "Sorry, you are not allowed to edit the links for this site."
 msgstr "Nemáte dostatečné oprávnění pro úpravy odkazů na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:4333
-#: wp-admin/includes/ajax-actions.php:4385 wp-admin/plugins.php:13
+#: wp-admin/includes/ajax-actions.php:4335
+#: wp-admin/includes/ajax-actions.php:4387 wp-admin/plugins.php:13
 msgid "Sorry, you are not allowed to manage plugins for this site."
 msgstr "Nemáte dostatečné oprávnění pro správu pluginů na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:4262 wp-admin/plugins.php:252
+#: wp-admin/includes/ajax-actions.php:4264 wp-admin/plugins.php:252
 msgid "Sorry, you are not allowed to delete plugins for this site."
 msgstr "Nemáte dostatečné oprávnění pro mazání pluginů na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:4157 wp-admin/update.php:25
+#: wp-admin/includes/ajax-actions.php:4159 wp-admin/update.php:25
 #: wp-admin/update.php:53 wp-admin/update.php:75
 msgid "Sorry, you are not allowed to update plugins for this site."
 msgstr "Nemáte dostatečné oprávnění pro aktualizaci pluginů na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:4044 wp-admin/update.php:102
+#: wp-admin/includes/ajax-actions.php:4046 wp-admin/update.php:102
 #: wp-admin/update.php:144 wp-admin/plugin-install.php:19
 msgid "Sorry, you are not allowed to install plugins on this site."
 msgstr "Nemáte dostatečné oprávnění pro instalaci pluginů na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:4033
-#: wp-admin/includes/ajax-actions.php:4142
-#: wp-admin/includes/ajax-actions.php:4249
+#: wp-admin/includes/ajax-actions.php:4035
+#: wp-admin/includes/ajax-actions.php:4144
+#: wp-admin/includes/ajax-actions.php:4251
 msgid "No plugin specified."
 msgstr "Plugin nebyl vybrán."
 
@@ -2377,26 +2377,26 @@ msgstr "(Soukromý příspěvek)"
 msgid "Sorry, you are not allowed to manage privacy on this site."
 msgstr "Nemáte dostatečné oprávnění pro správu soukromí na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:3743
-#: wp-admin/includes/ajax-actions.php:3866
-#: wp-admin/includes/ajax-actions.php:3961
+#: wp-admin/includes/ajax-actions.php:3745
+#: wp-admin/includes/ajax-actions.php:3868
+#: wp-admin/includes/ajax-actions.php:3963
 msgid "No theme specified."
 msgstr "Šablona nebyla vybrána."
 
-#: wp-admin/includes/ajax-actions.php:3973
+#: wp-admin/includes/ajax-actions.php:3975
 msgid "Sorry, you are not allowed to delete themes on this site."
 msgstr "Nemáte dostatečné oprávnění pro mazání šablon na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:3756 wp-admin/update.php:222
+#: wp-admin/includes/ajax-actions.php:3758 wp-admin/update.php:222
 #: wp-admin/update.php:261 wp-admin/theme-install.php:16
 msgid "Sorry, you are not allowed to install themes on this site."
 msgstr "Nemáte dostatečné oprávnění pro instalaci šablon na tomto webu."
 
-#: wp-admin/includes/ajax-actions.php:3940
+#: wp-admin/includes/ajax-actions.php:3942
 msgid "Update failed."
 msgstr "Aktualizace selhala."
 
-#: wp-admin/includes/ajax-actions.php:4009
+#: wp-admin/includes/ajax-actions.php:4011
 msgid "Theme could not be deleted."
 msgstr "Šablonu nelze smazat."
 
@@ -2899,7 +2899,7 @@ msgid "(Currently set to: %s)"
 msgstr "(Aktuálně umístěno: %s)"
 
 #. translators: %s: WordPress version number
-#: wp-admin/about.php:179
+#: wp-admin/about.php:208
 msgid "<strong>Version %s</strong> addressed one security issue."
 msgstr "<strong>WordPress %s</strong> opravuje bezpečnostní problém."
 
@@ -2915,15 +2915,15 @@ msgstr "Profilový obrázek si můžete změnit na webu <a href=\"%s\">Gravatar<
 msgid "Profile Picture"
 msgstr "Profilový obrázek"
 
-#: wp-admin/about.php:170
+#: wp-admin/about.php:199
 msgid "Maintenance Releases"
 msgstr "Opravné verze"
 
-#: wp-admin/about.php:173
+#: wp-admin/about.php:202
 msgid "Security Releases"
 msgstr "Bezpečnostní verze"
 
-#: wp-admin/about.php:176
+#: wp-admin/about.php:38 wp-admin/about.php:205
 msgid "Maintenance and Security Releases"
 msgstr "Opravné a bezpečnostní verze"
 
@@ -3355,7 +3355,7 @@ msgstr[1] "Čeká na schválení <span class=\"count\">(%s)</span>"
 msgstr[2] "Čeká na schválení <span class=\"count\">(%s)</span>"
 
 #. translators: %s: the new user
-#: wp-admin/includes/ajax-actions.php:1588
+#: wp-admin/includes/ajax-actions.php:1590
 msgid "User %s added"
 msgstr "Byl vytvořen uživatel %s"
 
@@ -3555,7 +3555,7 @@ msgstr[0] "%s komentář"
 msgstr[1] "%s komentáře"
 msgstr[2] "%s komentářů"
 
-#: wp-admin/includes/ajax-actions.php:3603
+#: wp-admin/includes/ajax-actions.php:3605
 msgid "Image could not be processed."
 msgstr "Obrázek nemohl být zpracován."
 
@@ -3630,7 +3630,7 @@ msgstr "<a href=\"https://codex.wordpress.org/Revision_Management\" target=\"_bl
 msgid "You can also embed media from many popular websites including Twitter, YouTube, Flickr and others by pasting the media URL on its own line into the content of your post/page. Please refer to the Codex to <a href=\"https://codex.wordpress.org/Embeds\">learn more about embeds</a>."
 msgstr "Můžete také vložit média z mnoha oblíbených webů jako jsou Twitter, YouTube, Flickr atd., vložením URL adresy média na svůj vlastní řádek obsahu vašeho příspěvku/stránky. Další <a href=\"https://codex.wordpress.org/Embeds\">informace o vkládání naleznete v manuálu</a> (anglicky)."
 
-#: wp-admin/includes/dashboard.php:1737
+#: wp-admin/includes/dashboard.php:1738
 msgid "https://codex.wordpress.org/First_Steps_With_WordPress"
 msgstr "https://codex.wordpress.org/First_Steps_With_WordPress"
 
@@ -4130,12 +4130,12 @@ msgstr ""
 msgid "Y/m/d g:i:s a"
 msgstr "j. n. Y @ G:i:s"
 
-#: wp-admin/includes/ajax-actions.php:3799
-#: wp-admin/includes/ajax-actions.php:3929
-#: wp-admin/includes/ajax-actions.php:3991
-#: wp-admin/includes/ajax-actions.php:4091
-#: wp-admin/includes/ajax-actions.php:4217
-#: wp-admin/includes/ajax-actions.php:4284
+#: wp-admin/includes/ajax-actions.php:3801
+#: wp-admin/includes/ajax-actions.php:3931
+#: wp-admin/includes/ajax-actions.php:3993
+#: wp-admin/includes/ajax-actions.php:4093
+#: wp-admin/includes/ajax-actions.php:4219
+#: wp-admin/includes/ajax-actions.php:4286
 msgid "Unable to connect to the filesystem. Please confirm your credentials."
 msgstr "Nelze se připojit k souborovému systému. Potvrďte své přihlašovací údaje."
 
@@ -4251,15 +4251,15 @@ msgid "Filter by category"
 msgstr "Filtrovat podle rubriky"
 
 #. translators: %s: User's display name.
-#: wp-admin/includes/ajax-actions.php:3579
+#: wp-admin/includes/ajax-actions.php:3581
 msgid "%s has been logged out."
 msgstr "Uživatel (%s) byl úspěšně odhlášen."
 
-#: wp-admin/includes/ajax-actions.php:3575
+#: wp-admin/includes/ajax-actions.php:3577
 msgid "You are now logged out everywhere else."
 msgstr "Ostatní aktivní relace byly úspěšně odhlášeny."
 
-#: wp-admin/includes/ajax-actions.php:3566
+#: wp-admin/includes/ajax-actions.php:3568
 msgid "Could not log out user sessions. Please try again."
 msgstr "Aktivní relace se nepodařilo odhlásit. Zkuste to prosím znovu."
 
@@ -4279,7 +4279,7 @@ msgstr "Uživatelské nastavení záhlaví můžete nyní snadno provádět v r�
 msgid "<strong>Post editor</strong> &mdash; Enter the text for your post. There are two modes of editing: Visual and Text. Choose the mode by clicking on the appropriate tab."
 msgstr "<strong>Editor</strong> &mdash; Zadejte text vašeho příspěvku. Existují dva způsoby úprav: editor a HTML. Vyberte si požadovaný režim pomocí jedné ze záložek."
 
-#: wp-admin/includes/ajax-actions.php:3454
+#: wp-admin/includes/ajax-actions.php:3456
 msgid "This preview is unavailable in the editor."
 msgstr "Tento náhled není v editoru k dispozici."
 
@@ -4472,7 +4472,7 @@ msgid "Reviews"
 msgstr "Recenze"
 
 #. translators: %s: URL which cannot be embedded, between code tags
-#: wp-admin/includes/ajax-actions.php:3423
+#: wp-admin/includes/ajax-actions.php:3425
 msgid "%s failed to embed."
 msgstr "selhalo vložení %s."
 
@@ -4603,15 +4603,15 @@ msgstr "https://make.wordpress.org/"
 msgid "Thank you for creating with <a href=\"%s\">WordPress</a>."
 msgstr "Děkujeme, že používáte <a href=\"%s\">WordPress</a>."
 
-#: wp-admin/includes/ajax-actions.php:2052
+#: wp-admin/includes/ajax-actions.php:2054
 msgid "Type"
 msgstr "Typ obsahu"
 
-#: wp-admin/includes/dashboard.php:1727
+#: wp-admin/includes/dashboard.php:1728
 msgid "Manage widgets"
 msgstr "Rozmístit widgety"
 
-#: wp-admin/includes/dashboard.php:1729
+#: wp-admin/includes/dashboard.php:1730
 msgid "Manage menus"
 msgstr "Vytvořit menu"
 
@@ -4698,7 +4698,7 @@ msgstr "Limit: %s MB"
 #. translators: %s: number of comments in moderation
 #. translators: %s: number of comments moderated
 #: wp-admin/includes/ajax-actions.php:463
-#: wp-admin/includes/ajax-actions.php:1293 wp-admin/includes/dashboard.php:294
+#: wp-admin/includes/ajax-actions.php:1295 wp-admin/includes/dashboard.php:294
 msgctxt "comments"
 msgid "%s in moderation"
 msgid_plural "%s in moderation"
@@ -5648,7 +5648,7 @@ msgid "The backup of this post in your browser is different from the version bel
 msgstr "Záloha tohoto příspěvku ve vašem prohlížeči se liší od níže uvedené verze."
 
 #. translators: 1: Post creation date, 2: Post creation time
-#: wp-admin/includes/ajax-actions.php:1469
+#: wp-admin/includes/ajax-actions.php:1471
 msgid "Draft created on %1$s at %2$s"
 msgstr "Koncept byl vytvořen (%1$s @ %2$s)"
 
@@ -5722,7 +5722,7 @@ msgstr "Váš webhosting nepodporuje rotaci obrázků."
 msgid "If you are looking to use the link manager, please install the <a href=\"%s\">Link Manager</a> plugin."
 msgstr "Pokud chcete používat správce odkazů, nainstalujte si plugin <a href=\"%s\">Link Manager</a>."
 
-#: wp-admin/includes/dashboard.php:1722
+#: wp-admin/includes/dashboard.php:1723
 msgid "Manage <a href=\"%1$s\">widgets</a> or <a href=\"%2$s\">menus</a>"
 msgstr "Rozmístit <a href=\"%1$s\">widgety</a> nebo vytvořit <a href=\"%2$s\">menu</a>"
 
@@ -5773,7 +5773,7 @@ msgctxt "column name"
 msgid "Uploaded to"
 msgstr "Přiřazeno"
 
-#: wp-admin/includes/ajax-actions.php:2345 wp-admin/custom-background.php:485
+#: wp-admin/includes/ajax-actions.php:2347 wp-admin/custom-background.php:485
 #: wp-admin/custom-header.php:886
 msgid "The uploaded file is not a valid image. Please try again."
 msgstr "Nahraný soubor bohužel není platný obrázek. Zkuste to prosím znovu."
@@ -5798,15 +5798,15 @@ msgstr "V samostatné sekci s názvem Text v záhlaví si můžete vybrat, jestl
 msgid "You can choose whether or not your site will be crawled by robots, ping services, and spiders. If you want those services to ignore your site, click the checkbox next to &#8220;Discourage search engines from indexing this site&#8221; and click the Save Changes button at the bottom of the screen. Note that your privacy is not complete; your site is still visible on the web."
 msgstr "Různým vyhledávačům, automatickým robotům a dalším odkazovacím službám můžete povolit nebo zakázat prohledávání a indexování obsahu webu. Pokud jim chcete z nějakého důvodu (třeba jen dočasně) omezit přístup, tak stačí zvolit možnost &#8222;Zakázat prohledávání a indexování obsahu webu&#8220; a nezapomenout ještě dole na stránce kliknout na tlačítko &#8222;Uložit změny&#8220;. Celý web bude pro všechny návštěvníky stále dostupný, ale zatím ho pomocí veřejně dostupných vyhledávačů nikdo nenajde."
 
-#: wp-admin/includes/dashboard.php:1715
+#: wp-admin/includes/dashboard.php:1716
 msgid "More Actions"
 msgstr "Další možnosti"
 
-#: wp-admin/includes/dashboard.php:1735
+#: wp-admin/includes/dashboard.php:1736
 msgid "Turn comments on or off"
 msgstr "Povolit či zakázat komentáře"
 
-#: wp-admin/includes/dashboard.php:1737
+#: wp-admin/includes/dashboard.php:1738
 msgid "Learn more about getting started"
 msgstr "Podrobnější informace pro začátečníky"
 
@@ -5843,43 +5843,43 @@ msgstr "Zvolte prosím nejdříve nějakou možnost."
 msgid "$image needs to be an WP_Image_Editor object"
 msgstr "Proměnná $image musí být objektem třídy WP_Image_Editor"
 
-#: wp-admin/includes/dashboard.php:1711
+#: wp-admin/includes/dashboard.php:1712
 msgid "View your site"
 msgstr "Zobrazit web"
 
-#: wp-admin/includes/dashboard.php:1687
+#: wp-admin/includes/dashboard.php:1688
 msgid "Get Started"
 msgstr "Začínáme"
 
-#: wp-admin/includes/dashboard.php:1682
+#: wp-admin/includes/dashboard.php:1683
 msgid "Welcome to WordPress!"
 msgstr "Vítejte ve WordPressu!"
 
-#: wp-admin/includes/dashboard.php:1700 wp-admin/includes/dashboard.php:1703
+#: wp-admin/includes/dashboard.php:1701 wp-admin/includes/dashboard.php:1704
 msgid "Edit your front page"
 msgstr "Upravit úvodní stránku"
 
-#: wp-admin/includes/dashboard.php:1683
+#: wp-admin/includes/dashboard.php:1684
 msgid "We&#8217;ve assembled some links to get you started:"
 msgstr "Pro začátek zde naleznete několik odkazů, které byste mohli potřebovat:"
 
-#: wp-admin/includes/dashboard.php:1693
+#: wp-admin/includes/dashboard.php:1694
 msgid "or, <a href=\"%s\">change your theme completely</a>"
 msgstr "Můžete také snadno <a href=\"%s\">změnit používanou šablonu</a>"
 
-#: wp-admin/includes/dashboard.php:1701 wp-admin/includes/dashboard.php:1704
+#: wp-admin/includes/dashboard.php:1702 wp-admin/includes/dashboard.php:1705
 msgid "Add additional pages"
 msgstr "Vytvořit další stránku"
 
-#: wp-admin/includes/dashboard.php:1705
+#: wp-admin/includes/dashboard.php:1706
 msgid "Add a blog post"
 msgstr "Vytvořit nový příspěvek"
 
-#: wp-admin/includes/dashboard.php:1707
+#: wp-admin/includes/dashboard.php:1708
 msgid "Write your first blog post"
 msgstr "Vytvořit první příspěvek"
 
-#: wp-admin/includes/dashboard.php:1708
+#: wp-admin/includes/dashboard.php:1709
 msgid "Add an About page"
 msgstr "Vytvořit novou stránku"
 
@@ -5946,7 +5946,7 @@ msgstr "Pokud chcete nainstalovat plugin, který jste stáhli jinde, klikněte v
 msgid "Welcome to WordPress %1$s. You will be redirected to the About WordPress screen. If not, click <a href=\"%2$s\">here</a>."
 msgstr "Vítejte ve WordPressu %1$s. Během chvíle budete přesměrováni na stránku &#8222;O WordPressu&#8220;. Pokud se tak nestane, klikněte <a href=\"%2$s\">zde</a>."
 
-#: wp-admin/includes/user.php:1082 wp-admin/includes/dashboard.php:1697
+#: wp-admin/includes/user.php:1082 wp-admin/includes/dashboard.php:1698
 msgid "Next Steps"
 msgstr "Další kroky"
 
@@ -6647,9 +6647,10 @@ msgstr "Avatar je obrázek, který si může každý sám nastavit, a to obvykle
 msgid "Show Toolbar when viewing site"
 msgstr "Zobrazovat navigační lištu při prohlížení webu"
 
+#. translators: 1: WordPress version number, 2: plural number of bugs.
 #. translators: 1: WordPress version number, 2: plural number of bugs. More
 #. than one security issue.
-#: wp-admin/about.php:196
+#: wp-admin/about.php:43 wp-admin/about.php:225
 msgid "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bugs."
 msgstr[0] "<strong>WordPress %1$s</strong> opravuje několik bezpečnostních problémů a %2$s další chybu."
@@ -6658,7 +6659,7 @@ msgstr[2] "<strong>WordPress %1$s</strong> opravuje několik bezpečnostních pr
 
 #. translators: 1: WordPress version number, 2: plural number of bugs. Singular
 #. security issue.
-#: wp-admin/about.php:190
+#: wp-admin/about.php:219
 msgid "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bugs."
 msgstr[0] "<strong>WordPress %1$s</strong> opravuje bezpečnostní problém a %2$s další chybu."
@@ -6666,15 +6667,16 @@ msgstr[1] "<strong>WordPress %1$s</strong> opravuje bezpečnostní problém a %2
 msgstr[2] "<strong>WordPress %1$s</strong> opravuje bezpečnostní problém a %2$s dalších chyb."
 
 #. translators: 1: WordPress version number, 2: plural number of bugs.
-#: wp-admin/about.php:184
+#: wp-admin/about.php:213
 msgid "<strong>Version %1$s</strong> addressed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed %2$s bugs."
 msgstr[0] "<strong>WordPress %1$s</strong> opravuje %2$s chybu."
 msgstr[1] "<strong>WordPress %1$s</strong> opravuje %2$s chyby."
 msgstr[2] "<strong>WordPress %1$s</strong> opravuje %2$s chyb."
 
+#. translators: %s: HelpHub URL
 #. translators: %s: Codex URL
-#: wp-admin/about.php:202
+#: wp-admin/about.php:55 wp-admin/about.php:231
 msgid "For more information, see <a href=\"%s\">the release notes</a>."
 msgstr "Podrobnější informace naleznete na oficiální <a href=\"%s\">stránce o této verzi</a> (anglicky)."
 
@@ -6687,19 +6689,19 @@ msgid "What&#8217;s New"
 msgstr "Novinky"
 
 #. translators: %s: WordPress version number
-#: wp-admin/about.php:181
+#: wp-admin/about.php:210
 msgid "<strong>Version %s</strong> addressed some security issues."
 msgstr "<strong>WordPress %s</strong> opravuje několik bezpečnostních problémů."
 
-#: wp-admin/about.php:175
+#: wp-admin/about.php:204
 msgid "Maintenance and Security Release"
 msgstr "Opravná a bezpečnostní verze"
 
-#: wp-admin/about.php:172
+#: wp-admin/about.php:201
 msgid "Security Release"
 msgstr "Bezpečnostní verze"
 
-#: wp-admin/about.php:169
+#: wp-admin/about.php:198
 msgid "Maintenance Release"
 msgstr "Opravná verze"
 
@@ -6711,7 +6713,7 @@ msgstr "Tato stránka umožňuje výběr struktury trvalých odkazů. Můžete s
 msgid "Welcome to WordPress %1$s. <a href=\"%2$s\">Learn more</a>."
 msgstr "Vítejte ve WordPressu %1$s. <a href=\"%2$s\">Podrobnější informace</a>."
 
-#: wp-admin/about.php:156
+#: wp-admin/about.php:185
 msgid "Return to Updates"
 msgstr "Zpět na přehled aktualizací"
 
@@ -6983,11 +6985,11 @@ msgstr "Protože však používáte víceuživatelskou verzi WordPressu, můžet
 msgid "Welcome to WordPress %s"
 msgstr "Vítejte ve WordPressu %s"
 
-#: wp-admin/about.php:156
+#: wp-admin/about.php:185
 msgid "Return to Dashboard &rarr; Updates"
 msgstr "Zpět na přehled aktualizací"
 
-#: wp-admin/about.php:159
+#: wp-admin/about.php:188
 msgid "Go to Dashboard &rarr; Home"
 msgstr "Přejít na úvodní stránku administrace &rarr; Nástěnka"
 
@@ -6995,7 +6997,7 @@ msgstr "Přejít na úvodní stránku administrace &rarr; Nástěnka"
 msgid "WordPress is created by a worldwide team of passionate individuals."
 msgstr "WordPress je vytvářen skupinou nadšených dobrovolníků z celého světa."
 
-#: wp-admin/includes/dashboard.php:1688 wp-admin/includes/dashboard.php:1690
+#: wp-admin/includes/dashboard.php:1689 wp-admin/includes/dashboard.php:1691
 msgid "Customize Your Site"
 msgstr "Přizpůsobit vzhled webu"
 
@@ -7122,8 +7124,8 @@ msgstr "<strong>CHYBA:</strong> Během připojování k serveru došlo k nečeka
 msgid "ERROR: you are replying to a comment on a draft post."
 msgstr "CHYBA: Pokoušíte se odpovídat na komentář u zatím nepublikovaného konceptu."
 
-#: wp-admin/includes/ajax-actions.php:1224
-#: wp-admin/includes/ajax-actions.php:1322
+#: wp-admin/includes/ajax-actions.php:1226
+#: wp-admin/includes/ajax-actions.php:1324
 msgid "ERROR: please type a comment."
 msgstr "CHYBA: Zadejte prosím nějaký text komentáře."
 
@@ -7200,6 +7202,25 @@ msgstr "Zobrazit"
 msgid "Deactivate"
 msgstr "Deaktivovat"
 
+#. translators: %s: plugin version number
+#. translators: %s: theme author
+#. translators: %s: Theme author name
+#: wp-admin/includes/class-wp-themes-list-table.php:225
+#: wp-admin/includes/theme.php:719
+#: wp-admin/includes/class-wp-plugins-list-table.php:810
+#: wp-admin/includes/class-wp-plugin-install-list-table.php:502
+#: wp-admin/includes/class-wp-theme-install-list-table.php:355
+#: wp-admin/includes/class-wp-theme-install-list-table.php:487
+#: wp-admin/themes.php:301 wp-admin/themes.php:440 wp-admin/themes.php:495
+#: wp-admin/theme-install.php:273 wp-admin/theme-install.php:328
+msgid "By %s"
+msgstr "Autor: %s"
+
+#: wp-admin/includes/class-wp-users-list-table.php:415
+#: wp-admin/user-edit.php:419
+msgid "Super Admin"
+msgstr "Správa webů"
+
 #. translators: %s: plugin name
 #: wp-admin/includes/class-wp-links-list-table.php:88
 #: wp-admin/includes/class-wp-links-list-table.php:323
@@ -7219,25 +7240,6 @@ msgstr "Deaktivovat"
 #: wp-admin/edit-tag-form.php:278
 msgid "Delete"
 msgstr "Smazat"
-
-#. translators: %s: plugin version number
-#. translators: %s: theme author
-#. translators: %s: Theme author name
-#: wp-admin/includes/class-wp-themes-list-table.php:225
-#: wp-admin/includes/theme.php:719
-#: wp-admin/includes/class-wp-plugins-list-table.php:810
-#: wp-admin/includes/class-wp-plugin-install-list-table.php:502
-#: wp-admin/includes/class-wp-theme-install-list-table.php:355
-#: wp-admin/includes/class-wp-theme-install-list-table.php:487
-#: wp-admin/themes.php:301 wp-admin/themes.php:440 wp-admin/themes.php:495
-#: wp-admin/theme-install.php:273 wp-admin/theme-install.php:328
-msgid "By %s"
-msgstr "Autor: %s"
-
-#: wp-admin/includes/class-wp-users-list-table.php:415
-#: wp-admin/user-edit.php:419
-msgid "Super Admin"
-msgstr "Správa webů"
 
 #. translators: %s: plugin name
 #: wp-admin/includes/theme.php:763
@@ -7338,8 +7340,8 @@ msgstr[2] "Dostupné aktualizace <span class=\"count\">(%s)</span>"
 #: wp-admin/credits.php:25
 #: wp-admin/includes/class-wp-plugins-list-table.php:802
 #: wp-admin/includes/update.php:210 wp-admin/includes/update.php:240
-#: wp-admin/includes/ajax-actions.php:4167
-#: wp-admin/includes/ajax-actions.php:4210 wp-admin/freedoms.php:35
+#: wp-admin/includes/ajax-actions.php:4169
+#: wp-admin/includes/ajax-actions.php:4212 wp-admin/freedoms.php:35
 #: wp-admin/about.php:28
 msgid "Version %s"
 msgstr "Verze: %s"
@@ -7617,7 +7619,7 @@ msgstr "%1$s z celkem %2$s"
 msgid "%s Page Template"
 msgstr "%s - šablona stránky"
 
-#: wp-admin/includes/ajax-actions.php:4271 wp-admin/plugins.php:480
+#: wp-admin/includes/ajax-actions.php:4273 wp-admin/plugins.php:480
 msgid "You cannot delete a plugin while it is active on the main site."
 msgstr "Nemůžete smazat plugin, který je aktivován na hlavním webu sítě."
 
@@ -7739,8 +7741,8 @@ msgid "Update package not available."
 msgstr "Aktualizační balíček není k dispozici."
 
 #: wp-admin/includes/class-plugin-upgrader.php:54
-#: wp-admin/includes/ajax-actions.php:4201
-#: wp-admin/includes/ajax-actions.php:4228
+#: wp-admin/includes/ajax-actions.php:4203
+#: wp-admin/includes/ajax-actions.php:4230
 msgid "Plugin update failed."
 msgstr "Aktualizace pluginu se nezdařila."
 
@@ -8487,7 +8489,7 @@ msgstr "Položka menu byla úspěšně smazána."
 msgid "Try again"
 msgstr "Zkuste to znovu"
 
-#: wp-admin/includes/ajax-actions.php:1510
+#: wp-admin/includes/ajax-actions.php:1512
 msgid "Please provide a custom field name."
 msgstr "Zadejte prosím nějaký název uživatelského pole."
 
@@ -8811,7 +8813,7 @@ msgstr[0] "Aktivované automaticky <span class=\"count\">(%s)</span>"
 msgstr[1] "Aktivované automaticky <span class=\"count\">(%s)</span>"
 msgstr[2] "Aktivované automaticky <span class=\"count\">(%s)</span>"
 
-#: wp-admin/about.php:159
+#: wp-admin/about.php:188
 msgid "Go to Dashboard"
 msgstr "Přejít na úvodní stránku administrace sítě webů &rarr; Nástěnka"
 
@@ -9352,7 +9354,7 @@ msgstr "Žádný takový soubor neexistuje! Zkontrolujte raději ještě jednou 
 msgid "Files of this type are not editable."
 msgstr "Soubory v tomto formátu nelze upravovat."
 
-#: wp-admin/includes/ajax-actions.php:4432 wp-admin/theme-editor.php:186
+#: wp-admin/includes/ajax-actions.php:4434 wp-admin/theme-editor.php:186
 #: wp-admin/plugin-editor.php:183
 msgid "File edited successfully."
 msgstr "Soubor byl úspěšně změněn."
@@ -11780,13 +11782,13 @@ msgstr "Změna adresáře: %s"
 #. last edit.
 #. translators: 1: Name of most recent post author, 2: Post edited date, 3:
 #. Post edited time
-#: wp-admin/includes/ajax-actions.php:2594 wp-admin/edit-form-advanced.php:577
+#: wp-admin/includes/ajax-actions.php:2596 wp-admin/edit-form-advanced.php:577
 msgid "Last edited by %1$s on %2$s at %3$s"
 msgstr "Poslední úpravy: %1$s (%2$s @ %3$s)"
 
 #. translators: 1: date of last edit, 2: time of last edit.
 #. translators: 1: Post edited date, 2: Post edited time
-#: wp-admin/includes/ajax-actions.php:2597 wp-admin/edit-form-advanced.php:580
+#: wp-admin/includes/ajax-actions.php:2599 wp-admin/edit-form-advanced.php:580
 msgid "Last edited on %1$s at %2$s"
 msgstr "Poslední úpravy: %1$s @ %2$s"
 
@@ -11929,7 +11931,7 @@ msgstr "Komentář %d neexistuje"
 msgid "You did not enter a category name."
 msgstr "Nezadali jste název rubriky."
 
-#: wp-admin/includes/ajax-actions.php:1220
+#: wp-admin/includes/ajax-actions.php:1222
 msgid "Sorry, you must be logged in to reply to a comment."
 msgstr "Omlouváme se, ale pro vložení odpovědi na komentář se musíte nejdříve přihlásit."
 
@@ -11938,17 +11940,17 @@ msgstr "Omlouváme se, ale pro vložení odpovědi na komentář se musíte nejd
 msgid "g:i:s a"
 msgstr "G:i"
 
-#: wp-admin/includes/ajax-actions.php:1884
+#: wp-admin/includes/ajax-actions.php:1886
 msgid "Someone"
 msgstr "Někdo"
 
 #. translators: %s: user who is currently editing the page
-#: wp-admin/includes/ajax-actions.php:1890
+#: wp-admin/includes/ajax-actions.php:1892
 msgid "Saving is disabled: %s is currently editing this page."
 msgstr "Ukládání je zablokováno: %s právě teď upravuje tuto stránku."
 
 #. translators: %s: user who is currently editing the post
-#: wp-admin/includes/ajax-actions.php:1887
+#: wp-admin/includes/ajax-actions.php:1889
 msgid "Saving is disabled: %s is currently editing this post."
 msgstr "Ukládání je zablokováno: %s právě teď upravuje tento příspěvek."
 
@@ -11981,14 +11983,14 @@ msgstr "Chystáte se přesunout následující komentář do koše:"
 msgid "You are about to delete the following comment:"
 msgstr "Chystáte se smazat následující komentář:"
 
-#: wp-admin/includes/ajax-actions.php:1484
-#: wp-admin/includes/ajax-actions.php:1490
+#: wp-admin/includes/ajax-actions.php:1486
+#: wp-admin/includes/ajax-actions.php:1492
 msgid "Please provide a custom field value."
 msgstr "Zadejte prosím nějakou hodnotu uživatelského pole."
 
 #: wp-admin/includes/edit-tag-messages.php:18
-#: wp-admin/includes/ajax-actions.php:2004
-#: wp-admin/includes/ajax-actions.php:2010
+#: wp-admin/includes/ajax-actions.php:2006
+#: wp-admin/includes/ajax-actions.php:2012
 msgid "Item not updated."
 msgstr "Položka nebyla aktualizována."
 
