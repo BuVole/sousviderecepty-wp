@@ -497,7 +497,7 @@ msgid "<a href=\"https://codex.wordpress.org/Network_Admin_Settings_Screen\">Doc
 msgstr "<a href=\"https://codex.wordpress.org/Network_Admin_Settings_Screen\" target=\"_blank\">Manuál pro nastavení sítě webů</a> (anglicky)"
 
 #. translators: 1: site url, 2: server error message
-#: wp-admin/network/upgrade.php:96
+#: wp-admin/network/upgrade.php:97
 msgid "Warning! Problem updating %1$s. Your server may not be able to connect to sites running on it. Error message: %2$s"
 msgstr "Varování! Nastala chyba při aktualizaci %1$s. Váš server se nemusí připojit k tomuto webu. Chybová zpráva: %2$s"
 
@@ -632,11 +632,11 @@ msgid "Only use this screen once you have updated to a new version of WordPress 
 msgstr "Tuto stránku použijte, jen pokud jste aktualizovali na novou verzi WordPressu přes „Aktualizace/ Dostupné aktualizace“ (přes navigační menu nebo navigační lištu administrace). Klikněte na tlačítko „Aktualizovat síť webů“, to vás provede všemi weby v síti, vždy po pěti, a ujistěte se, že byly provedeny všechny aktualizace databází."
 
 #: wp-admin/network/upgrade.php:15 wp-admin/network/upgrade.php:42
-#: wp-admin/network/upgrade.php:141 wp-admin/network/menu.php:34
+#: wp-admin/network/upgrade.php:142 wp-admin/network/menu.php:34
 msgid "Upgrade Network"
 msgstr "Aktualizovat síť webů"
 
-#: wp-admin/network/upgrade.php:137
+#: wp-admin/network/upgrade.php:138
 msgid "WordPress has been updated! Before we send you on your way, we need to individually upgrade the sites in your network."
 msgstr "WordPress byl aktualizován! Než budete pokračovat, je třeba aktualizovat jednotlivé weby ve vaší síti webů."
 
@@ -1098,7 +1098,7 @@ msgstr "Pokud chcete zakázat registrace webů na určité domény. Na každý �
 msgid "If you want to limit site registrations to certain domains. One domain per line."
 msgstr "Pokud chcete omezit registrace webů na určité domény. Na každý řádek napište jen jednu doménu."
 
-#: wp-admin/network/upgrade.php:121
+#: wp-admin/network/upgrade.php:122
 msgid "If your browser doesn&#8217;t start loading the next page automatically, click this link:"
 msgstr "Pokud prohlížeč nenačte další stránku automaticky, klikněte na tento odkaz:"
 
@@ -1190,7 +1190,7 @@ msgstr "Autor prvního komentáře na novém webu."
 msgid "The URL for the first comment on a new site."
 msgstr "URL adresa prvního komentáře na novém webu."
 
-#: wp-admin/network/upgrade.php:72
+#: wp-admin/network/upgrade.php:73
 msgid "All done!"
 msgstr "Hotovo!"
 
@@ -1242,7 +1242,7 @@ msgstr "Adresa webu je buď neplatná nebo chybí."
 msgid "Network Admin Email"
 msgstr "Email administrátora sítě webů"
 
-#: wp-admin/network/upgrade.php:121
+#: wp-admin/network/upgrade.php:122
 msgid "Next Sites"
 msgstr "Další web"
 

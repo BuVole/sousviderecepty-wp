@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 5.1.x - Development package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2019-03-06 05:56:27+0000\n"
+"PO-Revision-Date: 2019-03-22 10:05:13+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -36,7 +36,11 @@ msgstr " "
 msgid "number_format_decimal_point"
 msgstr ","
 
-#: wp-includes/ms-site.php:73
+#: wp-includes/functions.php:6884
+msgid "Update PHP"
+msgstr "Aktualizovat PHP"
+
+#: wp-includes/ms-site.php:67
 msgid "Could not retrieve site data."
 msgstr "Získání dat webu se nezdařilo."
 
@@ -50,7 +54,7 @@ msgid "REST API routes must be registered on the %s action."
 msgstr "Trasy rozhraní REST API musí být registrovány v akci %s."
 
 #. translators: used to join last two items in a list with more than 2 times
-#: wp-includes/formatting.php:4907
+#: wp-includes/formatting.php:4909
 msgid "%1$s, and %2$s"
 msgstr "%1$s a %2$s"
 
@@ -71,69 +75,69 @@ msgid "Your comment is awaiting moderation. This is a preview, your comment will
 msgstr "Váš komentář čeká na schválení. Toto je náhled, váš komentář bude viditelný až po schválení."
 
 #. translators: %s: database table name
-#: wp-includes/ms-site.php:1301
+#: wp-includes/ms-site.php:1315
 msgid "The %s table is not installed. Please run the network database upgrade."
 msgstr "Tabulka %s není nainstalována. Spusťte upgrade databáze sítě webů."
 
-#: wp-includes/ms-site.php:788
+#: wp-includes/ms-site.php:802
 msgid "The site appears to be already uninitialized."
 msgstr "Odstranění webu již pravděpodobně proběhlo."
 
 #. translators: %d: site ID
-#: wp-includes/ms-site.php:670
+#: wp-includes/ms-site.php:684
 msgid "Site %d"
 msgstr "Web %d"
 
-#: wp-includes/ms-site.php:657
+#: wp-includes/ms-site.php:671
 msgid "The site appears to be already initialized."
 msgstr "Inicializace webu již pravděpodobně proběhla."
 
-#: wp-includes/ms-site.php:653 wp-includes/ms-site.php:784
+#: wp-includes/ms-site.php:667 wp-includes/ms-site.php:798
 msgid "Site with the ID does not exist."
 msgstr "Web s tímto ID neexisuje."
 
-#: wp-includes/ms-site.php:597
+#: wp-includes/ms-site.php:611
 msgid "Both registration and last updated dates must be valid dates."
 msgstr "Data registrace i poslední aktualizace musí být platná."
 
-#: wp-includes/ms-site.php:586
+#: wp-includes/ms-site.php:600
 msgid "Both registration and last updated dates must be provided."
 msgstr "Musí být poskytnuta data registrace i poslední aktualizace."
 
-#: wp-includes/ms-site.php:579
+#: wp-includes/ms-site.php:593
 msgid "Site network ID must be provided."
 msgstr "ID sítě webů musí být uvedeno."
 
-#: wp-includes/ms-site.php:574
+#: wp-includes/ms-site.php:588
 msgid "Site path must not be empty."
 msgstr "Cesta webu nesmí být prázdná."
 
-#: wp-includes/ms-site.php:569
+#: wp-includes/ms-site.php:583
 msgid "Site domain must not be empty."
 msgstr "Doména webu nesmí být prázdná."
 
-#: wp-includes/ms-site.php:244
+#: wp-includes/ms-site.php:254
 msgid "Could not delete site from the database."
 msgstr "Web se nepodařilo smazat z databáze."
 
-#: wp-includes/ms-site.php:155
+#: wp-includes/ms-site.php:165
 msgid "Could not update site in the database."
 msgstr "Web se v databázi nepodařilo aktualizovat."
 
-#: wp-includes/ms-site.php:141 wp-includes/ms-site.php:194
+#: wp-includes/ms-site.php:151 wp-includes/ms-site.php:204
 msgid "Site does not exist."
 msgstr "Web neexistuje."
 
-#: wp-includes/ms-site.php:136 wp-includes/ms-site.php:189
-#: wp-includes/ms-site.php:648 wp-includes/ms-site.php:779
+#: wp-includes/ms-site.php:146 wp-includes/ms-site.php:199
+#: wp-includes/ms-site.php:662 wp-includes/ms-site.php:793
 msgid "Site ID must not be empty."
 msgstr "ID webu nesmí být prázdné."
 
-#: wp-includes/ms-site.php:67
+#: wp-includes/ms-site.php:61
 msgid "Could not insert site into the database."
 msgstr "Web se nepodařilo přidat do databáze."
 
-#: wp-includes/ms-functions.php:2087
+#: wp-includes/ms-functions.php:2089
 msgid "Unable to submit this form, please try again."
 msgstr "Formulář se nepodařilo odeslat, zkuste to prosím později."
 
@@ -143,7 +147,7 @@ msgid "Formats"
 msgstr "Formáty"
 
 #. translators: used to join items in a list with more than 2 items
-#: wp-includes/formatting.php:4905
+#: wp-includes/formatting.php:4907
 msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
@@ -202,7 +206,7 @@ msgstr "Jestli je taxonomie veřejně dotazovatelná."
 msgid "Whether a taxonomy is intended for use publicly either via the admin interface or by front-end users."
 msgstr "Jestli je taxonomie určena k veřejnému použití, a to buď prostřednictvím administrace nebo běžné návštěvníky webu."
 
-#: wp-login.php:337 wp-login.php:360 wp-includes/user.php:2221
+#: wp-login.php:337 wp-login.php:360 wp-includes/user.php:2222
 msgid "<strong>ERROR</strong>: There is no account with that username or email address."
 msgstr "<strong>CHYBA</strong>: Účet s tímto přihlašovacím jménem, nebo emailem neexistuje."
 
@@ -2397,7 +2401,7 @@ msgstr "Kopírovat text příspěvku"
 
 #: wp-includes/js/dist/editor.js:30647
 msgid "Attempt Recovery"
-msgstr "Pokus o obnovení"
+msgstr "Pokusit se o obnovení"
 
 #: wp-includes/js/dist/editor.js:23613
 msgid "(Click to focus this heading)"
@@ -2706,6 +2710,7 @@ msgstr "Vlastní velikost písma"
 #. translators: accessibility text
 #: wp-includes/widgets/class-wp-widget-custom-html.php:310
 #: wp-includes/customize/class-wp-customize-nav-menu-locations-control.php:59
+#: wp-includes/functions.php:6886
 #: wp-includes/class-wp-customize-manager.php:4270
 #: wp-includes/class-wp-customize-manager.php:5572
 #: wp-includes/class-wp-customize-manager.php:5593
@@ -3160,16 +3165,16 @@ msgstr "Žádné archivy k zobrazení. "
 msgid "The offset number requested is larger than or equal to the number of available revisions."
 msgstr "Požadované číslo posunu je větší nebo rovno počtu dostupných revizí."
 
-#: wp-includes/user.php:3516
+#: wp-includes/user.php:3517
 msgid "Unable to send personal data export confirmation email."
 msgstr "Nepodařilo se odeslat potvrzovací email pro export osobních údajů."
 
-#: wp-includes/user.php:3407
+#: wp-includes/user.php:3408
 msgid "Invalid user request."
 msgstr "Neplatný uživatelský požadavek."
 
 #. translators: 1: Site name. 2: Name of the confirmed action.
-#: wp-includes/user.php:3091
+#: wp-includes/user.php:3092
 msgid "[%1$s] Action Confirmed: %2$s"
 msgstr "[%1$s] Potvrzení akce: %2$s"
 
@@ -3204,25 +3209,25 @@ msgstr "Vyčerpali jste kvótu. Před nahráváním musíte vymazat některé so
 msgid "Not enough space to upload. %s KB needed."
 msgstr "Nemáte dostatek místa pro nahrávání. Je vyžadování %s KB."
 
-#: wp-includes/user.php:3282
+#: wp-includes/user.php:3283
 msgid "The site administrator has been notified. You will receive an email confirmation when they erase your data."
 msgstr "Administrátor webu byl informován. O provedení výmazu vašich osobních údajů budete informováni emailem."
 
-#: wp-includes/user.php:3281
+#: wp-includes/user.php:3282
 msgid "Thanks for confirming your erasure request."
 msgstr "Děkujeme za potvrzení žádosti o výmaz."
 
-#: wp-includes/user.php:3279
+#: wp-includes/user.php:3280
 msgid "The site administrator has been notified. You will receive a link to download your export via email when they fulfill your request."
 msgstr "Administrátor webu byl informován. Po potvrzení žádosti administrátorem vám bude na email zaslán odkaz pro stažení."
 
-#: wp-includes/user.php:3278
+#: wp-includes/user.php:3279
 msgid "Thanks for confirming your export request."
 msgstr "Děkujeme za potvrzení žádosti o export."
 
 #. translators: Do not translate SITENAME, SITEURL, PRIVACY_POLICY_URL; those
 #. are placeholders.
-#: wp-includes/user.php:3206
+#: wp-includes/user.php:3207
 msgid ""
 "Howdy,\n"
 "\n"
@@ -3249,7 +3254,7 @@ msgstr ""
 "###SITEURL###"
 
 #. translators: Do not translate SITENAME, SITEURL; those are placeholders.
-#: wp-includes/user.php:3193
+#: wp-includes/user.php:3194
 msgid ""
 "Howdy,\n"
 "\n"
@@ -3272,13 +3277,13 @@ msgstr ""
 "###SITEURL###"
 
 #. translators: %s: Site name.
-#: wp-includes/user.php:3166
+#: wp-includes/user.php:3167
 msgid "[%s] Erasure Request Fulfilled"
 msgstr "[%s] Žádost o výmaz byla splněna"
 
 #. translators: Do not translate SITENAME, USER_EMAIL, DESCRIPTION, MANAGE_URL,
 #. SITEURL; those are placeholders.
-#: wp-includes/user.php:3037
+#: wp-includes/user.php:3038
 msgid ""
 "Howdy,\n"
 "\n"
@@ -3312,11 +3317,11 @@ msgstr ""
 
 #. translators: Privacy data request subject. 1: Site name, 2: Name of the
 #. action
-#: wp-includes/user.php:3487
+#: wp-includes/user.php:3488
 msgid "[%1$s] Confirm Action: %2$s"
 msgstr "[%1$s] Potvrzení akce: %2$s"
 
-#: wp-includes/user.php:3373
+#: wp-includes/user.php:3374
 msgid "Erase Personal Data"
 msgstr "Výmaz osobních údajů"
 
@@ -3324,51 +3329,51 @@ msgstr "Výmaz osobních údajů"
 msgid "Save my name, email, and website in this browser for the next time I comment."
 msgstr "Uložit do prohlížeče jméno, email a webovou stránku pro budoucí komentáře."
 
-#: wp-includes/user.php:2909
+#: wp-includes/user.php:2910
 msgid "User Description"
 msgstr "Popis uživatele"
 
-#: wp-includes/user.php:2908
+#: wp-includes/user.php:2909
 msgid "User Last Name"
 msgstr "Příjmení uživatele"
 
-#: wp-includes/user.php:2907
+#: wp-includes/user.php:2908
 msgid "User First Name"
 msgstr "Jméno uživatele"
 
-#: wp-includes/user.php:2906
+#: wp-includes/user.php:2907
 msgid "User Nickname"
 msgstr "Přezdívka uživatele"
 
-#: wp-includes/user.php:2905
+#: wp-includes/user.php:2906
 msgid "User Display Name"
 msgstr "Veřejně zobrazované jméno uživatele"
 
-#: wp-includes/user.php:2904
+#: wp-includes/user.php:2905
 msgid "User Registration Date"
 msgstr "Datum registrace uživatele"
 
-#: wp-includes/user.php:2903
+#: wp-includes/user.php:2904
 msgid "User URL"
 msgstr "URL adresa uživatele"
 
-#: wp-includes/user.php:2902
+#: wp-includes/user.php:2903
 msgid "User Email"
 msgstr "Email uživatele"
 
-#: wp-includes/user.php:2901
+#: wp-includes/user.php:2902
 msgid "User Nice Name"
 msgstr "Nice Name uživatele"
 
-#: wp-includes/user.php:2900
+#: wp-includes/user.php:2901
 msgid "User Login Name"
 msgstr "Přihlašovací jméno uživatele"
 
-#: wp-includes/user.php:2899
+#: wp-includes/user.php:2900
 msgid "User ID"
 msgstr "ID uživatele"
 
-#: wp-includes/user.php:2867
+#: wp-includes/user.php:2868
 msgid "WordPress User"
 msgstr "Uživatel WordPressu"
 
@@ -3388,32 +3393,32 @@ msgstr "Žádný soubor exportu osobních údajů nebyl vygenerován."
 msgid "User action confirmed."
 msgstr "Uživatelská akce byla potvrzena."
 
-#: wp-includes/user.php:3573
+#: wp-includes/user.php:3574
 msgid "This link has expired."
 msgstr "Platnost odkazu vypršela."
 
-#: wp-login.php:855 wp-includes/user.php:3569
+#: wp-login.php:855 wp-includes/user.php:3570
 msgid "Invalid request."
 msgstr "Neplatná žádost."
 
 #. translators: %s: action name
-#: wp-includes/user.php:3377
+#: wp-includes/user.php:3378
 msgid "Confirm the \"%s\" action"
 msgstr "Potvrďte akci „%s“"
 
-#: wp-includes/user.php:3370
+#: wp-includes/user.php:3371
 msgid "Export Personal Data"
 msgstr "Export osobních údajů"
 
-#: wp-includes/user.php:3339
+#: wp-includes/user.php:3340
 msgid "A request for this email address already exists."
 msgstr "Žádost pro tuto emailovou adresu již existuje."
 
-#: wp-includes/user.php:3321
+#: wp-includes/user.php:3322
 msgid "Invalid action name."
 msgstr "Neplatný název akce."
 
-#: wp-includes/user.php:3274
+#: wp-includes/user.php:3275
 msgid "The site administrator has been notified and will fulfill your request as soon as possible."
 msgstr "Administrátor webu byl informován a bude se vaši žádosti věnovat co nejdříve."
 
@@ -3436,25 +3441,25 @@ msgid "[deleted]"
 msgstr "[smazáno]"
 
 #. translators: %d: Comment ID
-#: wp-includes/comment.php:3501
+#: wp-includes/comment.php:3503
 msgid "Comment %d contains personal data but could not be anonymized."
 msgstr "Komentář %d obsahuje osobní údaje, které nemohly být anonymizovány."
 
-#: wp-includes/user.php:3273
+#: wp-includes/user.php:3274
 msgid "Action has been confirmed."
 msgstr "Akce byla potvrzena."
 
-#: wp-includes/user.php:3611
+#: wp-includes/user.php:3612
 msgid "The confirmation email has expired."
 msgstr "Platnost potvrzujícího emailu vypršela."
 
-#: wp-includes/user.php:3593
+#: wp-includes/user.php:3594
 msgid "Invalid action"
 msgstr "Neplatná akce"
 
 #. translators: Do not translate DESCRIPTION, CONFIRM_URL, SITENAME, SITEURL:
 #. those are placeholders.
-#: wp-includes/user.php:3436
+#: wp-includes/user.php:3437
 msgid ""
 "Howdy,\n"
 "\n"
@@ -3539,39 +3544,39 @@ msgctxt "request status"
 msgid "Pending"
 msgstr "Nevyřízeno"
 
-#: wp-includes/comment.php:3357
+#: wp-includes/comment.php:3359
 msgid "Comment URL"
 msgstr "URL adresa komentáře"
 
-#: wp-includes/comment.php:3356
+#: wp-includes/comment.php:3358
 msgid "Comment Content"
 msgstr "Obsah komentáře"
 
-#: wp-includes/comment.php:3355
+#: wp-includes/comment.php:3357
 msgid "Comment Date"
 msgstr "Datum komentáře"
 
-#: wp-includes/comment.php:3354
+#: wp-includes/comment.php:3356
 msgid "Comment Author User Agent"
 msgstr "User agent autora komentáře"
 
-#: wp-includes/comment.php:3353
+#: wp-includes/comment.php:3355
 msgid "Comment Author IP"
 msgstr "IP adresa autora komentáře"
 
-#: wp-includes/comment.php:3352
+#: wp-includes/comment.php:3354
 msgid "Comment Author URL"
 msgstr "URL adresa autora komentáře"
 
-#: wp-includes/comment.php:3351
+#: wp-includes/comment.php:3353
 msgid "Comment Author Email"
 msgstr "Email autora komentáře"
 
-#: wp-includes/comment.php:3350
+#: wp-includes/comment.php:3352
 msgid "Comment Author"
 msgstr "Autor komentáře"
 
-#: wp-includes/comment.php:3315 wp-includes/comment.php:3424
+#: wp-includes/comment.php:3317 wp-includes/comment.php:3426
 msgid "WordPress Comments"
 msgstr "Komentáře WordPressu"
 
@@ -3859,17 +3864,17 @@ msgid "Use the Custom HTML widget to add arbitrary HTML code to your widget area
 msgstr "Pro přidání libovolného HTML kódu do oblasti pro widgety použijte widget s názvem HTML."
 
 #. translators: %s: New email address
-#: wp-includes/user.php:2837
+#: wp-includes/user.php:2838
 msgid "Your email address has not been updated yet. Please check your inbox at %s for a confirmation email."
 msgstr "Vaše emailová adresa zatím nebyla aktualizována. Zkontrolujte si doručené zprávy na adrese %s, jestli vám nepřišel email s potvrzením."
 
-#: wp-includes/user.php:2815
+#: wp-includes/user.php:2816
 msgid "[%s] New Email Address"
 msgstr "[%s] Nová emailová adresa"
 
 #. translators: Do not translate USERNAME, ADMIN_URL, EMAIL, SITENAME, SITEURL:
 #. those are placeholders.
-#: wp-includes/user.php:2768
+#: wp-includes/user.php:2769
 msgid ""
 "Howdy ###USERNAME###,\n"
 "\n"
@@ -3904,7 +3909,7 @@ msgstr ""
 "Tým ###SITENAME###\n"
 "###SITEURL###"
 
-#: wp-includes/user.php:2748
+#: wp-includes/user.php:2749
 msgid "<strong>ERROR</strong>: The email address is already used."
 msgstr "<strong>CHYBA</strong>: Tato emailová adresa už byla použita."
 
@@ -4297,13 +4302,13 @@ msgstr "Web: %1$s (IP adresa: %2$s, %3$s)"
 
 #. translators: Network admin email change notification email subject. %s:
 #. Network title
-#: wp-includes/ms-functions.php:2778
+#: wp-includes/ms-functions.php:2781
 msgid "[%s] Notice of Network Admin Email Change"
 msgstr "[%s] Upozornění na změnu emailu administrátora sítě webů"
 
 #. translators: Do not translate OLD_EMAIL, NEW_EMAIL, SITENAME, SITEURL: those
 #. are placeholders.
-#: wp-includes/ms-functions.php:2761
+#: wp-includes/ms-functions.php:2764
 msgid ""
 "Hi,\n"
 "\n"
@@ -4329,13 +4334,13 @@ msgstr ""
 "Web ###SITENAME###\n"
 "###SITEURL###"
 
-#: wp-includes/ms-functions.php:2719
+#: wp-includes/ms-functions.php:2722
 msgid "[%s] New Network Admin Email Address"
 msgstr "[%s] Nový email správce sítě webů"
 
 #. translators: Do not translate USERNAME, ADMIN_URL, EMAIL, SITENAME, SITEURL:
 #. those are placeholders.
-#: wp-includes/ms-functions.php:2671
+#: wp-includes/ms-functions.php:2674
 msgid ""
 "Howdy ###USERNAME###,\n"
 "\n"
@@ -5521,14 +5526,14 @@ msgstr "Autor: %s"
 
 #. translators: New user notification email subject. 1: Network name, 2: New
 #. user login
-#: wp-includes/ms-functions.php:1083
+#: wp-includes/ms-functions.php:1084
 msgctxt "New user notification email subject"
 msgid "[%1$s] Activate %2$s"
 msgstr "[%1$s] Aktivace %2$s"
 
 #. translators: New site notification email subject. 1: Network name, 2: New
 #. site URL
-#: wp-includes/ms-functions.php:975
+#: wp-includes/ms-functions.php:976
 msgctxt "New site notification email subject"
 msgid "[%1$s] Activate %2$s"
 msgstr "[%1$s] Aktivace %2$s"
@@ -5546,7 +5551,7 @@ msgid "Invalid slug."
 msgstr "Neplatný název v URL."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:647
-#: wp-includes/rest-api.php:1200 wp-includes/user.php:3317
+#: wp-includes/rest-api.php:1200 wp-includes/user.php:3318
 msgid "Invalid email address."
 msgstr "Neplatná emailová adresa."
 
@@ -6694,7 +6699,7 @@ msgstr "Nelze vytvořit již existující komentář."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:403
 #: wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:420
-#: wp-includes/comment.php:3250
+#: wp-includes/comment.php:3252
 msgid "Sorry, you must be logged in to comment."
 msgstr "Pro přidání komentáře se musíte nejdříve přihlásit."
 
@@ -7565,12 +7570,12 @@ msgstr "Heslo bylo změněno pro uživatele: %s"
 msgid "Image crop area preview. Requires mouse interaction."
 msgstr "Náhled oblasti oříznutí obrázku. Vyžaduje interakci s myší."
 
-#: wp-includes/formatting.php:4665
+#: wp-includes/formatting.php:4667
 msgid "https://codex.wordpress.org/Using_Permalinks#Choosing_your_permalink_structure"
 msgstr "https://codex.wordpress.org/Using_Permalinks#Choosing_your_permalink_structure"
 
 #. translators: %s: Codex URL
-#: wp-includes/formatting.php:4664
+#: wp-includes/formatting.php:4666
 msgid "A structure tag is required when using custom permalinks. <a href=\"%s\">Learn more</a>"
 msgstr "Značka struktury je vyžadována při použití vlastních trvalých odkazů. <a href=\"%s\">Více informací</a> (anglicky)"
 
@@ -7681,7 +7686,7 @@ msgid "Your session has expired. Please log in to continue where you left off."
 msgstr "Platnost relace vypršela. Přihlaste se, abyste mohli pokračovat, kde jste přestali."
 
 #. translators: 1: display name, 2: user_login
-#: wp-includes/user.php:1193
+#: wp-includes/user.php:1194
 msgctxt "user dropdown"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
@@ -7883,7 +7888,7 @@ msgstr "Klikněte společně s Shiftem pro úpravu tohoto prvku."
 msgid "Comment Submission Failure"
 msgstr "Chyba komentáře při odesílání"
 
-#: wp-includes/user.php:2452
+#: wp-includes/user.php:2453
 msgid "<strong>ERROR</strong>: Sorry, that username is not allowed."
 msgstr "<strong>CHYBA</strong>: Toto uživatelské jméno není povoleno."
 
@@ -7903,11 +7908,11 @@ msgctxt "menu"
 msgid "(Currently set to: %s)"
 msgstr "(Aktuální umístění: %s)"
 
-#: wp-includes/ms-load.php:492
+#: wp-includes/ms-load.php:493
 msgid "https://codex.wordpress.org/Debugging_a_WordPress_Network"
 msgstr "https://codex.wordpress.org/Debugging_a_WordPress_Network"
 
-#: wp-includes/ms-load.php:491
+#: wp-includes/ms-load.php:492
 msgid "Read the <a href=\"%s\" target=\"_blank\">bug report</a> page. Some of the guidelines there may help you figure out what went wrong."
 msgstr "Prozkoumejte prosím pozorně následující návod: <a href=\"%s\" target=\"_blank\">Odstraňování problémů při provozování sítě webů ve WordPressu</a> (anglicky). Následně byste měli být schopni identifikovat příčinu stávajícího problému a nalézt jeho řešení."
 
@@ -8038,7 +8043,7 @@ msgctxt "decline months names: on or off"
 msgid "off"
 msgstr "on"
 
-#: wp-includes/embed.php:1079
+#: wp-includes/embed.php:1080
 msgid "Sharing options"
 msgstr "Možnosti sdílení obsahu"
 
@@ -8094,7 +8099,7 @@ msgid "Oops! That embed can&#8217;t be found."
 msgstr "Omlouváme se, ale sdílený obsah nebyl nalezen."
 
 #. translators: %s: Name of current post
-#: wp-includes/embed.php:883 wp-includes/post-template.php:278
+#: wp-includes/embed.php:884 wp-includes/post-template.php:278
 msgid "Continue reading %s"
 msgstr "Pokračování textu %s"
 
@@ -8182,11 +8187,11 @@ msgstr "Databáze nebyla nalezena"
 msgid "The tag cloud will not be displayed since there are no taxonomies that support the tag cloud widget."
 msgstr "Štítky nebudou zobrazeny, protože nejsou dostupné žádné taxonomie, které podporují widget štítky."
 
-#: wp-includes/user.php:2287
+#: wp-includes/user.php:2288
 msgid "Could not save password reset key to database."
 msgstr "Resetovací klíč hesla se nepodařilo uložit do databáze."
 
-#: wp-includes/user.php:1593
+#: wp-includes/user.php:1594
 msgid "Nicename may not be longer than 50 characters."
 msgstr "Nicename nesmí být delší než 50 znaků."
 
@@ -8318,17 +8323,17 @@ msgstr "Archivy příspěvků"
 msgid "Post Type Archive"
 msgstr "Archiv typu obsahu"
 
-#: wp-includes/ms-functions.php:621
+#: wp-includes/ms-functions.php:622
 msgid "Site names can only contain lowercase letters (a-z) and numbers."
 msgstr "Názvy webů mohou obsahovat pouze malá písmena (a-z) a číslice."
 
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1140
-#: wp-includes/user.php:1583 wp-includes/ms-functions.php:469
-#: wp-includes/ms-functions.php:476
+#: wp-includes/user.php:1584 wp-includes/ms-functions.php:470
+#: wp-includes/ms-functions.php:477
 msgid "Sorry, that username is not allowed."
 msgstr "Zvolené uživatelské jméno bohužel není povoleno."
 
-#: wp-includes/ms-functions.php:453
+#: wp-includes/ms-functions.php:454
 msgid "Usernames can only contain lowercase letters (a-z) and numbers."
 msgstr "Uživatelská jména mohou obsahovat pouze malá písmena (a-z) a číslice."
 
@@ -8470,31 +8475,31 @@ msgstr "Příspěvky publikované %s"
 msgid "Use the %s filter instead."
 msgstr "Použijte místo toho filtr %s."
 
-#: wp-includes/embed.php:1106
+#: wp-includes/embed.php:1107
 msgid "Close sharing dialog"
 msgstr "Zavřít okno pro sdílení"
 
-#: wp-includes/embed.php:1101
+#: wp-includes/embed.php:1102
 msgid "Copy and paste this code into your site to embed"
 msgstr "Pro vložení obsahu, zkopírujte a vložte tento kód na váš web"
 
-#: wp-includes/embed.php:1094
+#: wp-includes/embed.php:1095
 msgid "Copy and paste this URL into your WordPress site to embed"
 msgstr "Pro vložení na váš web používající WordPress, zkopírujte a vložte tuto adresu URL"
 
-#: wp-includes/embed.php:1087
+#: wp-includes/embed.php:1088
 msgid "HTML Embed"
 msgstr "Vložit do HTML"
 
-#: wp-includes/embed.php:1084
+#: wp-includes/embed.php:1085
 msgid "WordPress Embed"
 msgstr "WordPress vložení"
 
-#: wp-includes/embed.php:1062
+#: wp-includes/embed.php:1063
 msgid "Open sharing dialog"
 msgstr "Otevřít okno pro sdílení"
 
-#: wp-includes/embed.php:1038
+#: wp-includes/embed.php:1039
 msgid "%s <span class=\"screen-reader-text\">Comment</span>"
 msgid_plural "%s <span class=\"screen-reader-text\">Comments</span>"
 msgstr[0] "%s <span class=\"screen-reader-text\">komentář</span>"
@@ -8573,7 +8578,7 @@ msgstr "Změnit zobrazení sekce: %s"
 #. Asian characters), enter 'characters_excluding_spaces' or
 #. 'characters_including_spaces'. Otherwise, enter 'words'. Do not translate
 #. into your own language.
-#: wp-includes/script-loader.php:2091 wp-includes/formatting.php:3751
+#: wp-includes/script-loader.php:2091 wp-includes/formatting.php:3753
 #: wp-includes/js/dist/editor.js:29052
 msgctxt "Word count type. Do not translate!"
 msgid "words"
@@ -8712,7 +8717,7 @@ msgstr "Chyba databáze WordPressu:"
 msgid "To set your password, visit the following address:"
 msgstr "Možnost vytvoření hesla získáte kliknutím na následující odkaz:"
 
-#: wp-includes/user.php:1566 wp-includes/ms-functions.php:490
+#: wp-includes/user.php:1567 wp-includes/ms-functions.php:491
 msgid "Username may not be longer than 60 characters."
 msgstr "Uživatelské jméno nesmí obsahovat více než 60 znaků."
 
@@ -8786,13 +8791,13 @@ msgid "Add or remove menu items"
 msgstr "Přidat nebo odstranit položky menu"
 
 #. translators: User email change notification email subject. %s: Site name
-#: wp-includes/user.php:2034
+#: wp-includes/user.php:2035
 msgid "[%s] Notice of Email Change"
 msgstr "[%s] Upozornění na změnu emailu"
 
 #. translators: Do not translate USERNAME, ADMIN_EMAIL, NEW_EMAIL, EMAIL,
 #. SITENAME, SITEURL: those are placeholders.
-#: wp-includes/user.php:2016
+#: wp-includes/user.php:2017
 msgid ""
 "Hi ###USERNAME###,\n"
 "\n"
@@ -8821,13 +8826,13 @@ msgstr ""
 "###SITEURL###"
 
 #. translators: User password change notification email subject. %s: Site name
-#: wp-includes/user.php:1977
+#: wp-includes/user.php:1978
 msgid "[%s] Notice of Password Change"
 msgstr "[%s] Upozornění na změnu hesla"
 
 #. translators: Do not translate USERNAME, ADMIN_EMAIL, EMAIL, SITENAME,
 #. SITEURL: those are placeholders.
-#: wp-includes/user.php:1959
+#: wp-includes/user.php:1960
 msgid ""
 "Hi ###USERNAME###,\n"
 "\n"
@@ -9330,7 +9335,7 @@ msgstr "Pokud chcete mediální soubory libovolně seřadit, tak je stačí snad
 
 #. translators: Do not translate USERNAME, SITE_NAME, BLOG_URL, PASSWORD: those
 #. are placeholders.
-#: wp-includes/ms-functions.php:1545
+#: wp-includes/ms-functions.php:1547
 msgid ""
 "Howdy USERNAME,\n"
 "\n"
@@ -9366,7 +9371,7 @@ msgstr ""
 
 #. translators: Do not translate USERNAME, PASSWORD, LOGINLINK, SITE_NAME:
 #. those are placeholders.
-#: wp-includes/ms-functions.php:2276
+#: wp-includes/ms-functions.php:2278
 msgid ""
 "Howdy USERNAME,\n"
 "\n"
@@ -9395,7 +9400,7 @@ msgstr ""
 "Administrátor @ SITE_NAME"
 
 #. translators: %s: table name
-#: wp-includes/ms-load.php:476
+#: wp-includes/ms-load.php:477
 msgid "<strong>Database tables are missing.</strong> This means that MySQL is not running, WordPress was not installed properly, or someone deleted %s. You really should look at your database now."
 msgstr "<strong>Databázová tabulka nebyla nalezena.</strong> V tomto případě patrně MySQL server nefunguje, WordPress nebyl správně nainstalován nebo někdo smazal tabulku %s. Měli byste raději co nejdříve zkontrolovat databázi."
 
@@ -9408,7 +9413,7 @@ msgid "Custom Link"
 msgstr "Uživatelský odkaz"
 
 #. translators: 1: site url, 2: table name, 3: database name
-#: wp-includes/ms-load.php:482
+#: wp-includes/ms-load.php:483
 msgid "<strong>Could not find site %1$s.</strong> Searched for table %2$s in database %3$s. Is that right?"
 msgstr "<strong>Síť webů na adrese %1$s se nepodařilo nalézt.</strong> Proběhl neúspěšný pokus o připojení k tabulce %2$s v databázi s názvem %3$s. Jsou tyto informace správné?"
 
@@ -10001,7 +10006,7 @@ msgstr "Widgety jsou nezávislé prvky webu s různým obsahem, jejichž grafick
 msgid "You are customizing %s"
 msgstr "Aktuální možnosti nastavení %s"
 
-#: wp-includes/comment.php:3299
+#: wp-includes/comment.php:3301
 msgid "<strong>ERROR</strong>: The comment could not be saved. Please try again later."
 msgstr "<strong>CHYBA</strong>: Komentář nemohl být bohužel uložen. Zkuste to prosím později."
 
@@ -10428,7 +10433,7 @@ msgstr "Formáty"
 msgid "Add alternate sources for maximum HTML5 playback:"
 msgstr "Přidat další formáty souborů pro přehrávání v prohlížečích, které podporují HTML5:"
 
-#: wp-includes/user.php:2193
+#: wp-includes/user.php:2194
 msgid "Hint: The password should be at least twelve characters long. To make it stronger, use upper and lower case letters, numbers, and symbols like ! \" ? $ % ^ &amp; )."
 msgstr "Nápověda: Zvolené heslo by mělo mít alespoň 12 znaků. Bezpečnější heslo získáte kombinací velkých a malých písmen, číslic a symbolů jako např. ! \" ? $ % ^ &amp; )."
 
@@ -11121,7 +11126,7 @@ msgstr "Neplatný"
 
 #. translators: Time difference between two dates, in years. %s: Number of
 #. years
-#: wp-includes/formatting.php:3652
+#: wp-includes/formatting.php:3654
 msgid "%s year"
 msgid_plural "%s years"
 msgstr[0] "%s rokem"
@@ -11130,7 +11135,7 @@ msgstr[2] "%s roky"
 
 #. translators: Time difference between two dates, in months. %s: Number of
 #. months
-#: wp-includes/formatting.php:3645
+#: wp-includes/formatting.php:3647
 msgid "%s month"
 msgid_plural "%s months"
 msgstr[0] "%s měsícem"
@@ -11139,7 +11144,7 @@ msgstr[2] "%s měsíci"
 
 #. translators: Time difference between two dates, in weeks. %s: Number of
 #. weeks
-#: wp-includes/formatting.php:3638
+#: wp-includes/formatting.php:3640
 msgid "%s week"
 msgid_plural "%s weeks"
 msgstr[0] "%s týdnem"
@@ -11193,7 +11198,7 @@ msgstr "Přihlašovací stránka (URL)"
 msgid "The web browser on your device cannot be used to upload files. You may be able to use the <a href=\"%s\">native app for your device</a> instead."
 msgstr "Internetový prohlížeč na aktuálně používaném zařízení bohužel neumožňuje nahrávat soubory standardním způsobem. Můžete ale použít nějakou vhodnou <a href=\"%s\">mobilní aplikaci</a>."
 
-#: wp-includes/user.php:2504
+#: wp-includes/user.php:2505
 msgid "<strong>ERROR</strong>: Couldn&#8217;t register you&hellip; please contact the <a href=\"mailto:%s\">webmaster</a> !"
 msgstr "<strong>CHYBA</strong>: Registrace se nezdařila&hellip; Kontaktujte prosím <a href=\"mailto:%s\">administrátora webu</a> !"
 
@@ -11277,8 +11282,8 @@ msgstr "Instalace WordPressu (URL)"
 #: wp-includes/class-wp-xmlrpc-server.php:2626
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:362
 #: wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:641
-#: wp-includes/user.php:1535 wp-includes/user.php:1888
-#: wp-includes/user.php:1894
+#: wp-includes/user.php:1536 wp-includes/user.php:1889
+#: wp-includes/user.php:1895
 msgid "Invalid user ID."
 msgstr "Neplatné ID uživatele."
 
@@ -11461,7 +11466,7 @@ msgstr "Nastavení galerie"
 msgid "Attachment Display Settings"
 msgstr "Nastavení zobrazení souboru"
 
-#: wp-includes/ms-functions.php:2147
+#: wp-includes/ms-functions.php:2149
 msgid "WordPress &rsaquo; Success"
 msgstr "WordPress &rsaquo; Registrace byla úspěšná"
 
@@ -11498,7 +11503,7 @@ msgstr "WordPress byl již pravděpodobně nainstalován. Pokud ho chcete přein
 msgid "Already Installed"
 msgstr "Instalace už proběhla"
 
-#: wp-includes/ms-functions.php:1059
+#: wp-includes/ms-functions.php:1060
 msgid ""
 "To activate your user, please click the following link:\n"
 "\n"
@@ -11512,7 +11517,7 @@ msgstr ""
 "\n"
 "Jakmile bude uživatel aktivován, dostanete *další email* s přihlašovacími údaji."
 
-#: wp-includes/ms-functions.php:1432
+#: wp-includes/ms-functions.php:1433
 msgid ""
 "New User: %1$s\n"
 "Remote IP address: %2$s\n"
@@ -11524,7 +11529,7 @@ msgstr ""
 "\n"
 "Zrušit notifikační emaily: %3$s"
 
-#: wp-includes/ms-functions.php:1379
+#: wp-includes/ms-functions.php:1380
 msgid ""
 "New Site: %1$s\n"
 "URL: %2$s\n"
@@ -11579,11 +11584,11 @@ msgstr "Stručný popis videa&hellip;"
 msgid "Update gallery"
 msgstr "Aktualizovat galerii"
 
-#: wp-includes/user.php:2446
+#: wp-includes/user.php:2447
 msgid "<strong>ERROR</strong>: This username is already registered. Please choose another one."
 msgstr "<strong>CHYBA</strong>: Zvolené uživatelské jméno je na tomto webu již registrováno, zadejte prosím nějaké jiné."
 
-#: wp-includes/ms-functions.php:480
+#: wp-includes/ms-functions.php:481
 msgid "Please enter a valid email address."
 msgstr "Zadejte prosím platnou emailovou adresu."
 
@@ -11631,7 +11636,7 @@ msgid "File doesn&#8217;t exist?"
 msgstr "Soubor patrně neexistuje?"
 
 #. translators: 1: first name, 2: last name
-#: wp-includes/user.php:1684
+#: wp-includes/user.php:1685
 msgctxt "Display name based on first name and last name"
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
@@ -11793,28 +11798,28 @@ msgstr "Přepnout směr textu v editoru"
 msgid "text direction"
 msgstr "směr textu"
 
-#: wp-includes/ms-functions.php:486
+#: wp-includes/ms-functions.php:487
 msgid "Username must be at least 4 characters."
 msgstr "Uživatelské jméno musí obsahovat alespoň 4 znaky."
 
-#: wp-includes/ms-functions.php:625
+#: wp-includes/ms-functions.php:626
 msgid "That name is not allowed."
 msgstr "Zvolená adresa webu není povolena."
 
-#: wp-includes/ms-functions.php:667
+#: wp-includes/ms-functions.php:668
 msgid "Please enter a site title."
 msgstr "Zadejte prosím název webu."
 
-#: wp-includes/ms-functions.php:460
+#: wp-includes/ms-functions.php:461
 msgid "Please enter a username."
 msgstr "Zadejte prosím uživatelské jméno."
 
-#: wp-includes/ms-functions.php:617
+#: wp-includes/ms-functions.php:618
 msgid "Please enter a site name."
 msgstr "Zadejte prosím adresu webu."
 
 #. translators: %s: minimum site name length
-#: wp-includes/ms-functions.php:639
+#: wp-includes/ms-functions.php:640
 msgid "Site name must be at least %s character."
 msgid_plural "Site name must be at least %s characters."
 msgstr[0] "Adresa webu musí obsahovat alespoň %s znak."
@@ -12171,7 +12176,7 @@ msgid "&#8221;"
 msgstr "&#8220;"
 
 #. translators: opening curly double quote
-#: wp-includes/formatting.php:98 wp-includes/formatting.php:5228
+#: wp-includes/formatting.php:98 wp-includes/formatting.php:5230
 msgctxt "opening curly double quote"
 msgid "&#8220;"
 msgstr "&#8222;"
@@ -12276,15 +12281,15 @@ msgstr "Soubor %s překročil maximální povolenou velikost nahrávaného soubo
 msgid "Feedback"
 msgstr "Zpětná vazba"
 
-#: wp-includes/comment.php:3258
+#: wp-includes/comment.php:3260
 msgid "<strong>ERROR</strong>: please fill the required fields (name, email)."
 msgstr "<strong>CHYBA</strong>: Doplňte prosím všechny požadované informace (jméno, email)."
 
-#: wp-includes/comment.php:3260
+#: wp-includes/comment.php:3262
 msgid "<strong>ERROR</strong>: please enter a valid email address."
 msgstr "<strong>CHYBA</strong>: Zadejte prosím platnou emailovou adresu."
 
-#: wp-includes/comment.php:3285
+#: wp-includes/comment.php:3287
 msgid "<strong>ERROR</strong>: please type a comment."
 msgstr "<strong>CHYBA</strong>: Zadejte prosím nějaký text komentáře."
 
@@ -12308,12 +12313,12 @@ msgstr "Fórum podpory (česky)"
 msgid "Documentation"
 msgstr "Manuál (anglicky)"
 
-#: wp-includes/general-template.php:3953 wp-includes/formatting.php:3740
+#: wp-includes/general-template.php:3953 wp-includes/formatting.php:3742
 msgid "&hellip;"
 msgstr "&hellip;"
 
 #: wp-includes/wp-db.php:1658 wp-includes/functions.php:4268
-#: wp-includes/ms-load.php:467
+#: wp-includes/ms-load.php:468
 msgid "Error establishing a database connection"
 msgstr "Během připojování k databázovému serveru došlo k chybě"
 
@@ -12354,7 +12359,7 @@ msgstr "Štítky"
 msgid "Scripts and styles should not be registered or enqueued until the %1$s, %2$s, or %3$s hooks."
 msgstr "Skripty a styly by neměly být registrovány nebo načítány jinak než s pomocí následujících možností pro napojení vlastních funkcí do WordPressu: %1$s, %2$s nebo %3$s."
 
-#: wp-includes/ms-functions.php:2147
+#: wp-includes/ms-functions.php:2149
 msgid "You have been added to this site. Please visit the <a href=\"%1$s\">homepage</a> or <a href=\"%2$s\">log in</a> using your username and password."
 msgstr "Byli jste úspěšně registrováni na tomto webu. Můžete navštívit <a href=\"%1$s\">úvodní stránku</a> nebo se rovnou <a href=\"%2$s\">přihlásit</a> pomocí svého uživatelského jména a hesla."
 
@@ -12375,7 +12380,7 @@ msgctxt "admin color scheme"
 msgid "Blue"
 msgstr "Modré"
 
-#: wp-includes/formatting.php:4646
+#: wp-includes/formatting.php:4648
 msgid "The timezone you have entered is not valid. Please select a valid timezone."
 msgstr "Zadané časové pásmo není platné. Vyberte prosím správné časové pásmo."
 
@@ -12502,7 +12507,7 @@ msgstr "Zadejte přímo cílovou URL adresu"
 msgid "Conditional query tags do not work before the query is run. Before then, they always return false."
 msgstr "Podmínkové funkce nefungují správně a vracejí pouze nepravdivý výsledek, dokud nedojde na základě aktuálně zobrazené URL adresy k samotnému dotazu do databáze na konkrétní obsah webu."
 
-#: wp-includes/ms-functions.php:1127
+#: wp-includes/ms-functions.php:1128
 msgid "The user is already active."
 msgstr "Uživatel už byl úspěšně aktivován."
 
@@ -12756,7 +12761,7 @@ msgstr "Vytvořit novou rubriku odkazů"
 msgid "New Link Category Name"
 msgstr "Název nové rubriky odkazů"
 
-#: wp-includes/user.php:2945
+#: wp-includes/user.php:2946
 msgid "User"
 msgstr "Uživatel"
 
@@ -12796,7 +12801,7 @@ msgid "F, Y"
 msgstr "F Y"
 
 #. translators: used to join items in a list with only 2 items
-#: wp-includes/formatting.php:4909
+#: wp-includes/formatting.php:4911
 msgid "%1$s and %2$s"
 msgstr "%1$s a %2$s"
 
@@ -12926,7 +12931,7 @@ msgstr "V koši nebyly nalezeny žádné bloky."
 msgid "<strong>Conflicting values for the constants VHOST and SUBDOMAIN_INSTALL.</strong> The value of SUBDOMAIN_INSTALL will be assumed to be your subdomain configuration setting."
 msgstr "<strong>Konstanty VHOST a SUBDOMAIN_INSTALL mají definované konfliktní hodnoty.</strong> Nadále už bude používána pro celou síť webů pouze konstanta SUBDOMAIN_INSTALL, která umožňuje nastavit pro vytváření webů subdomény."
 
-#: wp-includes/user.php:2443
+#: wp-includes/user.php:2444
 msgid "<strong>ERROR</strong>: This username is invalid because it uses illegal characters. Please enter a valid username."
 msgstr "<strong>CHYBA</strong>: Uživatelské jméno není platné, protože obsahuje nepovolené znaky. Zadejte prosím správné uživatelské jméno."
 
@@ -12988,19 +12993,19 @@ msgstr "Omlouváme se, ale musíte mít právo upravovat příspěvky, abyste si
 msgid "New user registration on your site %s:"
 msgstr "Registrace nového uživatele na webu %s:"
 
-#: wp-includes/ms-functions.php:702
+#: wp-includes/ms-functions.php:703
 msgid "That site is currently reserved but may be available in a couple days."
 msgstr "Zvolená adresa webu je v současné době rezervována. Pokud ale nebude během několika dní potvrzena, tak se automaticky uvolní pro novou registraci."
 
-#: wp-includes/ms-functions.php:684
+#: wp-includes/ms-functions.php:685
 msgid "Sorry, that site is reserved!"
 msgstr "Zvolená adresa webu je už bohužel rezervována!"
 
-#: wp-includes/ms-functions.php:644
+#: wp-includes/ms-functions.php:645
 msgid "Sorry, you may not use that site name."
 msgstr "Zvolenou adresu webu bohužel nemůžete použít."
 
-#: wp-includes/ms-functions.php:649
+#: wp-includes/ms-functions.php:650
 msgid "Sorry, site names must have letters too!"
 msgstr "Adresa webu musí obsahovat také nějaké písmeno!"
 
@@ -13012,21 +13017,21 @@ msgstr "Adresa webu musí obsahovat také nějaké písmeno!"
 msgid "Sorry, you are not allowed to access details about this site."
 msgstr "Nemáte dostatečné oprávnění pro zobrazení detailních informací o tomto webu."
 
-#: wp-includes/ms-functions.php:1129
+#: wp-includes/ms-functions.php:1130
 msgid "The site is already active."
 msgstr "Web už byl úspěšně aktivován."
 
 #. translators: New site notification email subject. 1: Network name, 2: New
 #. site name
-#: wp-includes/ms-functions.php:1601
+#: wp-includes/ms-functions.php:1603
 msgid "New %1$s Site: %2$s"
 msgstr "[%1$s] Registrace nového webu: %2$s"
 
-#: wp-includes/ms-functions.php:1401
+#: wp-includes/ms-functions.php:1402
 msgid "New Site Registration: %s"
 msgstr "Registrace nového webu: %s"
 
-#: wp-includes/ms-functions.php:943
+#: wp-includes/ms-functions.php:944
 msgid ""
 "To activate your blog, please click the following link:\n"
 "\n"
@@ -13048,8 +13053,8 @@ msgstr ""
 "\n"
 "%2$s"
 
-#: wp-includes/ms-functions.php:679 wp-includes/ms-functions.php:1307
-#: wp-includes/ms-site.php:614
+#: wp-includes/ms-functions.php:680 wp-includes/ms-functions.php:1308
+#: wp-includes/ms-site.php:628
 msgid "Sorry, that site already exists!"
 msgstr "Zvolená adresa webu už bohužel existuje!"
 
@@ -13065,15 +13070,15 @@ msgstr "Zvolený obsah už není nadále dostupný, protože byl tento web archi
 msgid "The given object ID is not that of a menu item."
 msgstr "Toto ID objektu není položkou menu."
 
-#: wp-includes/formatting.php:4587
+#: wp-includes/formatting.php:4589
 msgid "The Site address you entered did not appear to be a valid URL. Please enter a valid URL."
 msgstr "Zadaná URL adresa webu patrně není platná. Zadejte prosím správnou URL adresu."
 
-#: wp-includes/formatting.php:4574
+#: wp-includes/formatting.php:4576
 msgid "The WordPress address you entered did not appear to be a valid URL. Please enter a valid URL."
 msgstr "Zadaná URL adresa instalace WordPressu patrně není platná. Zadejte prosím správnou URL adresu."
 
-#: wp-includes/formatting.php:4464
+#: wp-includes/formatting.php:4466
 msgid "The email address entered did not appear to be a valid email address. Please enter a valid email address."
 msgstr "Zadaná emailová adresa patrně není platná. Zadejte prosím správnou emailovou adresu."
 
@@ -13081,7 +13086,7 @@ msgstr "Zadaná emailová adresa patrně není platná. Zadejte prosím správno
 msgid "A term with the name provided already exists with this parent."
 msgstr "Zvolený název položky již na této hierarchické úrovni existuje."
 
-#: wp-includes/ms-functions.php:2144
+#: wp-includes/ms-functions.php:2146
 msgid "An error occurred adding you to this site. Back to the <a href=\"%s\">homepage</a>."
 msgstr "Během ověřování registrace uživatele na tomto webu došlo k chybě. Můžete se vrátit na <a href=\"%s\">úvodní stránku</a>."
 
@@ -13106,7 +13111,7 @@ msgstr[0] "Dokončeno <span class=\"count\">(%s)</span>"
 msgstr[1] "Dokončeno <span class=\"count\">(%s)</span>"
 msgstr[2] "Dokončeno <span class=\"count\">(%s)</span>"
 
-#: wp-includes/ms-load.php:494
+#: wp-includes/ms-load.php:495
 msgid "If you&#8217;re still stuck with this message, then check that your database contains the following tables:"
 msgstr "Pokud se chyba stále zobrazuje, zkontrolujte prosím ještě databázi, zda obsahuje následující tabulky:"
 
@@ -13282,11 +13287,11 @@ msgstr "Nový pingback: \"%s\""
 msgid "New comment on your post \"%s\""
 msgstr "Nový komentář: \"%s\""
 
-#: wp-includes/ms-load.php:470
+#: wp-includes/ms-load.php:471
 msgid "If your site does not display, please contact the owner of this network."
 msgstr "Pokud se zvolený web nezobrazuje, kontaktujte prosím administrátora sítě webů."
 
-#: wp-includes/ms-load.php:471
+#: wp-includes/ms-load.php:472
 msgid "If you are the owner of this network please check that MySQL is running properly and all tables are error free."
 msgstr "Pokud jste administrátorem sítě webů, zkontrolujte prosím správnou funkčnost MySQL databáze a prohlédněte všechny související tabulky, zda neobsahují nějakou chybu."
 
@@ -13659,19 +13664,19 @@ msgstr "Získat nové heslo"
 msgid "Lost Password"
 msgstr "Zapomenuté heslo"
 
-#: wp-includes/user.php:2460 wp-includes/user.php:2736
+#: wp-includes/user.php:2461 wp-includes/user.php:2737
 msgid "<strong>ERROR</strong>: The email address isn&#8217;t correct."
 msgstr "<strong>CHYBA</strong>: Zadaná emailová adresa není správná."
 
-#: wp-includes/user.php:2458
+#: wp-includes/user.php:2459
 msgid "<strong>ERROR</strong>: Please type your email address."
 msgstr "<strong>CHYBA</strong>: Zadejte svoji emailovou adresu."
 
-#: wp-login.php:864 wp-includes/user.php:2316 wp-includes/user.php:2320
-#: wp-includes/user.php:2325 wp-includes/user.php:2351
-#: wp-includes/user.php:2360 wp-includes/user.php:2364
-#: wp-includes/user.php:2381 wp-includes/user.php:3577
-#: wp-includes/user.php:3589 wp-includes/user.php:3607
+#: wp-login.php:864 wp-includes/user.php:2317 wp-includes/user.php:2321
+#: wp-includes/user.php:2326 wp-includes/user.php:2352
+#: wp-includes/user.php:2361 wp-includes/user.php:2365
+#: wp-includes/user.php:2382 wp-includes/user.php:3578
+#: wp-includes/user.php:3590 wp-includes/user.php:3608
 msgid "Invalid key"
 msgstr "Neplatný klíč"
 
@@ -13684,7 +13689,7 @@ msgstr "Email nemohl být odeslán."
 msgid "[%s] Password Reset"
 msgstr "[%s] Vytvoření nového hesla"
 
-#: wp-includes/user.php:2261
+#: wp-includes/user.php:2262
 msgid "Password reset is not allowed for this user"
 msgstr "Nemáte dostatečné oprávnění pro vytvoření nového hesla"
 
@@ -13902,19 +13907,19 @@ msgstr "Uzavřít všechny otevřené značky"
 msgid "An error has occurred, which probably means the feed is down. Try again later."
 msgstr "Objevila se nečekaná chyba, což pravděpodobně znamená, že je RSS zdroj mimo provoz. Zkuste to prosím později."
 
-#: wp-includes/user.php:2155
+#: wp-includes/user.php:2156
 msgid "Jabber / Google Talk"
 msgstr "Jabber / Google Talk"
 
-#: wp-includes/user.php:2154
+#: wp-includes/user.php:2155
 msgid "Yahoo IM"
 msgstr "Yahoo IM"
 
-#: wp-includes/user.php:2153
+#: wp-includes/user.php:2154
 msgid "AIM"
 msgstr "AIM (AOL Instant Messenger)"
 
-#: wp-includes/user.php:1564
+#: wp-includes/user.php:1565
 msgid "Cannot create a user with an empty login name."
 msgstr "Nemůžete vytvořit nového uživatele, pokud nezadáte jeho uživatelské jméno."
 
@@ -14088,63 +14093,63 @@ msgstr "[%1$s] Trackback: \"%2$s\""
 msgid "[%1$s] Comment: \"%2$s\""
 msgstr "[%1$s] Komentář: \"%2$s\""
 
-#: wp-includes/ms-load.php:488
+#: wp-includes/ms-load.php:489
 msgid "What do I do now?"
 msgstr "Jak postupovat dále?"
 
 #. translators: %s: maximum allowed file size in kilobytes
 #: wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:826
-#: wp-includes/ms-functions.php:2056
+#: wp-includes/ms-functions.php:2058
 msgid "This file is too big. Files must be less than %s KB in size."
 msgstr "Soubor je příliš velký. Velikost souborů musí být menší než  %s KB."
 
 #. translators: New user notification email subject. 1: Network name, 2: New
 #. user login
-#: wp-includes/ms-functions.php:1692
+#: wp-includes/ms-functions.php:1694
 msgid "New %1$s User: %2$s"
 msgstr "[%1$s] Registrace nového uživatele: %2$s"
 
-#: wp-includes/ms-functions.php:1453
+#: wp-includes/ms-functions.php:1454
 msgid "New User Registration: %s"
 msgstr "Registrace nového uživatele: %s"
 
-#: wp-includes/ms-functions.php:1161
+#: wp-includes/ms-functions.php:1162
 msgid "That username is already activated."
 msgstr "Uživatelské jméno už bylo aktivováno."
 
-#: wp-includes/ms-functions.php:1145
+#: wp-includes/ms-functions.php:1146
 msgid "Could not create user"
 msgstr "Nepodařilo se vytvořit uživatele."
 
-#: wp-includes/ms-functions.php:1122
+#: wp-includes/ms-functions.php:1123
 msgid "Invalid activation key."
 msgstr "Aktivační klíč je neplatný."
 
-#: wp-includes/ms-functions.php:538
+#: wp-includes/ms-functions.php:539
 msgid "That email address has already been used. Please check your inbox for an activation email. It will become available in a couple of days if you do nothing."
 msgstr "Zvolená emailová adresa už byla registrována. Zkontrolujte prosím obsah emailové schránky, kde by se měl nacházet aktivační email s dalšími instrukcemi. Pokud nebude emailová adresa během několika dní potvrzena, tak se automaticky uvolní pro novou registraci."
 
-#: wp-includes/ms-functions.php:527
+#: wp-includes/ms-functions.php:528
 msgid "That username is currently reserved but may be available in a couple of days."
 msgstr "Zvolené uživatelské jméno je v současné době rezervováno. Pokud ale nebude během několika dní potvrzeno, tak se automaticky uvolní pro novou registraci."
 
-#: wp-includes/user.php:1644 wp-includes/ms-functions.php:514
+#: wp-includes/user.php:1645 wp-includes/ms-functions.php:515
 msgid "Sorry, that email address is already used!"
 msgstr "Zvolená emailová adresa už je bohužel registrována!"
 
-#: wp-includes/user.php:1570 wp-includes/ms-functions.php:509
+#: wp-includes/user.php:1571 wp-includes/ms-functions.php:510
 msgid "Sorry, that username already exists!"
 msgstr "Zvolené uživatelské jméno už bohužel existuje!"
 
-#: wp-includes/ms-functions.php:503
+#: wp-includes/ms-functions.php:504
 msgid "Sorry, that email address is not allowed!"
 msgstr "Zvolená emailová adresa není bohužel povolena!"
 
-#: wp-includes/ms-functions.php:495
+#: wp-includes/ms-functions.php:496
 msgid "Sorry, usernames must have letters too!"
 msgstr "Uživatelské jméno musí obsahovat také nějaké písmeno!"
 
-#: wp-includes/ms-functions.php:482
+#: wp-includes/ms-functions.php:483
 msgid "You cannot use that email address to signup. We are having problems with them blocking some of our email. Please use another email provider."
 msgstr "Zvolenou emailovou adresu bohužel nemůžete pro registraci použít, protože máme s tímto poskytovatelem emailových služeb špatné zkušenosti a často se objevují problémy s nevyžádanými a nedoručenými emaily. Použijte prosím nějakou jinou emailovou adresu."
 
@@ -14908,7 +14913,7 @@ msgid ", "
 msgstr ", "
 
 #. translators: Time difference between two dates, in days. %s: Number of days
-#: wp-includes/formatting.php:3631
+#: wp-includes/formatting.php:3633
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s dnem"
@@ -14918,7 +14923,7 @@ msgstr[2] "%s dny"
 #. translators: Time duration in hour or hours.
 #. translators: Time difference between two dates, in hours. %s: Number of
 #. hours
-#: wp-includes/functions.php:377 wp-includes/formatting.php:3624
+#: wp-includes/functions.php:377 wp-includes/formatting.php:3626
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s hodinou"
@@ -14927,7 +14932,7 @@ msgstr[2] "%s hodinami"
 
 #. translators: Time difference between two dates, in minutes (min=minute). %s:
 #. Number of minutes
-#: wp-includes/formatting.php:3617
+#: wp-includes/formatting.php:3619
 msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] "%s minutou"
@@ -15438,11 +15443,11 @@ msgstr "Nástěnka"
 msgid "There are no options for this widget."
 msgstr "Pro tento widget není k dispozici žádné nastavení."
 
-#: wp-includes/user.php:2463
+#: wp-includes/user.php:2464
 msgid "<strong>ERROR</strong>: This email is already registered, please choose another one."
 msgstr "<strong>CHYBA</strong>: Zvolená emailová adresa je na tomto webu již registrována, zadejte prosím nějakou jinou."
 
-#: wp-includes/user.php:2441
+#: wp-includes/user.php:2442
 msgid "<strong>ERROR</strong>: Please enter a username."
 msgstr "<strong>CHYBA</strong>: Zadejte prosím uživatelské jméno."
 
@@ -15820,7 +15825,7 @@ msgid "Submit"
 msgstr "Odeslat"
 
 #. translators: Name of a comment's author after being anonymized.
-#: wp-includes/comment.php:3470 wp-includes/class-wp-theme.php:835
+#: wp-includes/comment.php:3472 wp-includes/class-wp-theme.php:835
 #: wp-includes/comment-template.php:31
 msgid "Anonymous"
 msgstr "Anonym"
@@ -15934,7 +15939,7 @@ msgstr "Stručný výpis příspěvku"
 msgid "Publish"
 msgstr "Publikovat"
 
-#: wp-includes/script-loader.php:1485 wp-includes/comment.php:3400
+#: wp-includes/script-loader.php:1485 wp-includes/comment.php:3402
 msgid "Comments"
 msgstr "Komentáře"
 
