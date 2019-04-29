@@ -798,15 +798,17 @@ public static function uuid($title) {
           		"content-type" => "application/json;charset=utf-8",
           		"Authorization" => "Basic " . $onesignal_auth_key
 		),
-		"body" => json_encode($fields)
+    "body" => json_encode($fields),
+    "timeout" => 60
 	);
 
 	$response = wp_remote_post($onesignal_post_url, $request);
 
-	if ( is_wp_error($response) || !is_array( $response ) || !isset( $response['body']) ) {
-		$status = $response->get_error_code(); 				// custom code for WP_ERROR
-		error_log("There was a ".$status." error returned from OneSignal");	
-		update_post_meta($post->ID, "error_message", $response->get_error_message());
+    if ( is_wp_error($response) || !is_array( $response ) || !isset( $response['body']) ) {
+        $status = $response->get_error_code(); 				// custom code for WP_ERROR
+        $error_message = $response->get_error_message();
+        error_log("There was a ".$status." error returned from OneSignal: ".$error_message);	
+        update_post_meta($post->ID, "error_message", $error_message);
         return;
     } 
     
@@ -822,6 +824,9 @@ public static function uuid($title) {
 		$status = $response['response']['code'];
 	}
 
+    if ($response_body['recipients'] == "0") {
+        update_post_meta($post->ID, "error_message", json_encode($response_body));
+    }
 
 	update_post_meta($post->ID, "status", $status);
 	
