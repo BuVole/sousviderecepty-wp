@@ -132,7 +132,7 @@ if (!function_exists('nxs_adjFilters')){ function nxs_adjFilters($pval, $o) {
         $o['fltrs']['nxs_tax_names'] = (isset($pval['nxs_tax_names']))?$pval['nxs_tax_names']:'';  
         //## Check/insert missing terms
         if (!empty($pval['nxs_term_names']) && !empty($pval['nxs_tax_names']) && is_array($pval['nxs_term_names']) ) { $outT = array();
-            foreach ($pval['nxs_term_names'] as $g) { $term = get_term( $g, $pval['nxs_tax_names'] ); if (!is_object($term)) { $t = wp_insert_term( $g, $pval['nxs_tax_names']);  $outT[] = $t['term_id']; } else  $outT[] = $g; }
+            foreach ($pval['nxs_term_names'] as $g) { $term = get_term( $g, $pval['nxs_tax_names'] ); if (!is_object($term)) { $t = wp_insert_term( $g, $pval['nxs_tax_names']);  $outT[] = $t['term_id']; } else  $outT[] = $g; } 
             $pval['nxs_term_names'] = $outT;
         } $o['fltrs']['nxs_term_names'] = (isset($pval['nxs_term_names']))?$pval['nxs_term_names']:'';
         $o['fltrs']['nxs_term_operator'] = (isset($pval['nxs_term_operator']))?$pval['nxs_term_operator']:'';
@@ -153,13 +153,15 @@ if (!function_exists('nxs_adjFilters')){ function nxs_adjFilters($pval, $o) {
  }}
 //##
 if (!function_exists("nxs_clean_string")) { function nxs_clean_string($string) { $s = trim($string); 
-  if (function_exists("iconv")) $s = iconv("UTF-8", "UTF-8//IGNORE", $s); elseif (function_exists("mb_convert_encoding") && function_exists("mb_split")) $s = mb_convert_encoding($s, "UTF-8", mb_detect_encoding($s)); // drop all non utf-8 characters
+  $ic = ''; if (function_exists("iconv")) $ic = iconv("UTF-8", "UTF-8//IGNORE", $s);  if ($ic!==false) $s = $ic;
+  if ((!function_exists("iconv") || $ic===false) && (function_exists("mb_convert_encoding") && function_exists("mb_split"))) $s = mb_convert_encoding($s, "UTF-8", mb_detect_encoding($s)); // drop all non utf-8 characters
   //## this is some bad utf-8 byte sequence that makes mysql complain - control and formatting i think
   $s = preg_replace('/(?>[\x00-\x1F]|\xC2[\x80-\x9F]|\xE2[\x80-\x8F]{2}|\xE2\x80[\xA4-\xA8]|\xE2\x81[\x9F-\xAF])/', ' ', $s);
   $s = preg_replace('/\s+/', ' ', $s); // reduce all multiple whitespace to a single space
   $s = preg_replace("/[^[:alnum:][:space:]]/u", '', $s); // Leave only letters and numbers (Unicode)
   return $s;
 }}
+if (!function_exists("nxs_uarr_string")) { function nxs_uarr_string(&$item,$key){ if (is_string($item)) $item = preg_replace("/[^[:alnum:][:space:][:punct:]]/u", '', $item); }}
 
 //## Tests
 function nxs_cURLTestCode($url){  
@@ -169,9 +171,7 @@ function nxs_cURLTest($url, $msg, $testText){ if ($testText=='getMyIP') echo 'Ge
   curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.39 Safari/537.36"); 
   curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); curl_setopt($ch, CURLOPT_TIMEOUT, 10); curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
   $response = curl_exec($ch); $errmsg = curl_error($ch); $cInfo = curl_getinfo($ch); curl_close($ch);  
-  if ($testText=='getMyIP') { //prr($response); 
-  if (stripos($response, 'Your IP Address:')!==false) $ip = strip_tags(CutFromTo($response,'Your IP Address:', '</span>')); elseif (stripos($response, '<span>Your IP</span>:')!==false) $ip = strip_tags(CutFromTo($response,'<span>Your IP</span>:', '</span>')); 
-    if (!empty($ip)) echo "Your Server IP:".$ip.'<br/>'; } else { echo "Testing ... ".$url." - ".$cInfo['url']."<br/>";
+  if ($testText=='getMyIP')  echo "Your Server IP:".$response.'<br/>';  else { echo "Testing ... ".$url." - ".$cInfo['url']."<br/>";
     if (stripos($response, $testText)!==false) echo "....".$msg." - OK<br/>"; else { echo "....<b style='color:red;'>".$msg." - Problem</b><br/>"; prr($response); prr($errmsg); prr($cInfo); echo nxs_cURLTestCode($url);  }
   }
 }

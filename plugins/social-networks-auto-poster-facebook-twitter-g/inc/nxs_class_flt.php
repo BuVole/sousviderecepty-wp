@@ -921,13 +921,12 @@ if (!function_exists("nxsAnalyzePostFilters")) { function nxsAnalyzePostFilters(
       if (!empty($post)) { 
           //## PolyLang 
           if (function_exists("pll_get_post_language")) $pLang = pll_get_post_language($post->ID);
-          //## WPML
-          if (function_exists("wpml_get_language_information")) { $pLang = wpml_get_language_information($post->ID); $pLang = $pLang['locale']; }
-          
-          
+          //## WPML                  
+          if (function_exists("wpml_post_language_details")) { $pLang = apply_filters('wpml_post_language_details', NULL, $post->ID); if (is_array($pLang)) $pLang = $pLang['locale']; }          
+            elseif (function_exists("wpml_get_language_information")) { $pLang = wpml_get_language_information($post->ID); if (is_array($pLang)) $pLang = $pLang['locale']; }
           //$author = get_user_by('id', $post->post_author); $author = $author->user_login."(".$author->user_nicename.")"; 
       }
-      foreach ($filter['nxs_langs'] as $cctts) { $fltT .= $cctts.' | '; }
+      foreach ($filter['nxs_langs'] as $cctts) { $fltT .= $cctts.' | '; }  if (is_wp_error($pLang)) $pLang = 'Unknown';
       $out .= "<br/>\r\n".'&nbsp;&nbsp;&nbsp;&nbsp;Filter: Language (Autopost Only): '.$fltT .(!empty($pLang)?' | Post Language: '.$pLang:'');
     }
     
@@ -1092,7 +1091,8 @@ function get_posts_ids_by_filter( $filter ) { $args = array('fields' => 'ids'); 
         } $post_ids = $pii;
     }   
     // $la = array('msg'=>'FLT Res', 'extInfo'=>print_r($filter, true)." | ".print_r($post_ids, true));   nxsLogIt($la);    
-    //prr($qu);  prr($post_ids);  prr($args, 'ARGS');  prr($outInfo, 'OutINFO'); prr($filter, 'FILTER');
+    //prr($qu);  prr($post_ids);  prr($args, 'ARGS');  prr($outInfo, 'OutINFO'); prr($filter, 'FILTER');    
+    global $acf; if (!empty($acf)) add_filter('posts_where', array($acf, 'posts_where'), 10, 2 );    
     if (!empty($filter['fullreturn'])) return array('p'=>$post_ids, 'q'=>$qu, 'a'=>$args, 'i'=>$outInfo, 'f'=>$filter); else return $post_ids;    
 }
 

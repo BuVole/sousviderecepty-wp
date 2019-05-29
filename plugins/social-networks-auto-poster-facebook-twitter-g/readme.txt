@@ -4,8 +4,8 @@ Contributors: NextScripts, okapy
 Donate link: https://www.nextscripts.com/social-networks-auto-poster-for-wordpress
 Tags: automation, autopost, auto-post, auto post, socialnetworks, socialnetwork, social networks, social network, facebook, Flipboard, google, google+, Flickr, twitter, google plus, pinterest, google my business, 500px, tumblr, blogger, blogspot, linkedin, reddit, reddit.com, plugin, links, Post, posts, api, automatic, seo, scoop.it, integration, bookmark, bookmarks, admin, images, image, social, sharing, share, repost, re-post, wordpress.com, Diigo, vBulletin, Plurk, forums, vKontakte, open graph, LiveJournal, SETT, YouTube, Telegram, Instagram, xing, medium, yo, Weibo, mailchimp, line, Odnoklassniki, ok.ru
 Requires at least: 3.4
-Tested up to: 5.0.3
-Stable tag: 4.3.5
+Tested up to: 5.2.0
+Stable tag: 4.3.7
 License: GPLv2 or later
 
 Automatically publishes blogposts to profiles/pages/groups on Facebook, Twitter, Instagram, Google+, Pinterest, LinkedIn, Blogger, Tumblr ... 22 more
@@ -183,6 +183,22 @@ Please see more <a href="https://www.nextscripts.com/faq/">Frequently asked ques
 = Details = 
 
 == Changelog ==
+
+= 4.3.7 [05/22/2019] =
+
+* Bug Fix - [Facebook] Issue with posting to pages - "Incorrect token" error.
+* Bug Fix - [Facebook] Empty list of pages/groups if some non-standard characters are used in names.
+* Bug Fix - Fixed incompatibility with ACF Plugin.
+
+
+= 4.3.6 [05/14/2019] =
+
+* New - WordPress 5.2 support.
+* New - %AUTHORTWHANDLE% tag. It will put @twitterusername
+* Improvement/Bug Fix - Support for the latest Facebook API / Fixes "Auth Error #2" if latest API app version is used.
+* Improvement/Bug Fix - Better compatibility with latest versions of WPML
+* Improvement/Bug Fix - [LinkedIn] Better compatibility with new API V2 changes. Fixes authorization issues.
+* Bug Fix - Problems with scheduling on sites with huge amount of posts.
 
 = 4.3.5 [04/16/2019] =
 
