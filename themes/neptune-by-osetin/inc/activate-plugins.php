@@ -70,7 +70,7 @@ function neptune_by_osetin_register_required_plugins() {
             'slug'               => 'osetin-meal-planner', // The plugin slug (typically the folder name).
             'source'             => get_template_directory() . '/inc/plugins/osetin-meal-planner.zip', // The plugin source.
             'required'           => false, // If false, the plugin is only 'recommended' instead of required.
-            'version'            => '1.1', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
+            'version'            => '1.4', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
             'force_activation'   => false, // If true, plugin is activated upon theme activation and cannot be deactivated until theme switch.
             'force_deactivation' => false, // If true, plugin is deactivated upon theme switch, useful for theme-specific plugins.
             'external_url'       => '', // If set, overrides default API URL and points to an external URL.
@@ -103,11 +103,6 @@ function neptune_by_osetin_register_required_plugins() {
         array(
             'name'               => 'Mailchimp for WordPress', // The plugin name.
             'slug'               => 'mailchimp-for-wp', // The plugin slug (typically the folder name).
-            'required'           => false, // If false, the plugin is only 'recommended' instead of required.
-        ),
-        array(
-            'name'               => 'WooCommerce', // The plugin name.
-            'slug'               => 'woocommerce', // The plugin slug (typically the folder name).
             'required'           => false, // If false, the plugin is only 'recommended' instead of required.
         ),
         array(

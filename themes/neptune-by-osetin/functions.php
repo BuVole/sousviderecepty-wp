@@ -7,7 +7,7 @@
 
 
 // Set the version for the theme
-if (!defined('OSETIN_THEME_VERSION')) define('OSETIN_THEME_VERSION', '6.3.2');
+if (!defined('OSETIN_THEME_VERSION')) define('OSETIN_THEME_VERSION', '6.3.3');
 if (!defined('OSETIN_THEME_UNIQUE_ID')) define('OSETIN_THEME_UNIQUE_ID', 'neptune');
 
 /**

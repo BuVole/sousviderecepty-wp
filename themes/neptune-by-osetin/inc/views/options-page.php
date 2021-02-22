@@ -42,7 +42,7 @@
     <ul>
       <li><a href="http://neptune.pinsupreme.com/docs/index.html" target="_blank">Read Documentation</a></li>
       <?php if ( !defined('ENVATO_HOSTED_SITE') ) { ?>
-      <li><a href="https://pinsupreme.com/users/sign_up" target="_blank">Create Account to Manage Activations</a></li>
+      <li><a href="https://pinsupreme.com/users/sign_up" target="_blank">Manage Activations &amp; Get Latest Plugins</a></li>
       <?php } ?>
       <li><a href="http://neptune.pinsupreme.com/docs/index.html#headingFaqs" target="_blank">Read FAQ</a></li>
       <li><a href="https://osetin.ticksy.com/" target="_blank">Open Support Ticket</a></li>

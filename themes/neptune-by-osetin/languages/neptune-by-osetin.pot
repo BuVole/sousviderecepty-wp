@@ -3,14 +3,14 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Neptune by Osetin\n"
-"POT-Creation-Date: 2018-02-24 20:45-0800\n"
-"PO-Revision-Date: 2018-02-24 20:45-0800\n"
+"POT-Creation-Date: 2019-07-30 00:39+0300\n"
+"PO-Revision-Date: 2019-07-30 00:39+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.6\n"
+"X-Generator: Poedit 2.2.3\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: style.css\n"
@@ -19,7 +19,7 @@ msgstr ""
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
 #: 404.php:17 content-none.php:2
 msgid "No results found"
@@ -81,12 +81,12 @@ msgstr ""
 msgid "Make sure the query is spelled correctly and try again:"
 msgstr ""
 
-#: content.php:22 inc/osetin-magic.php:1364 single-osetin_recipe.php:75
+#: content.php:22 inc/osetin-magic.php:1393 single-osetin_recipe.php:75
 #: single-osetin_recipe.php:112 single-osetin_recipe.php:154
 msgid "Share"
 msgstr ""
 
-#: content.php:65 inc/osetin-magic.php:95
+#: content.php:65 inc/osetin-magic.php:97
 msgid "GIF"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgstr ""
 msgid "Cooking Time: "
 msgstr ""
 
-#: content.php:175 inc/osetin-magic.php:1172 inc/osetin-magic.php:1174
+#: content.php:175 inc/osetin-magic.php:1201 inc/osetin-magic.php:1203
 msgid "Read More"
 msgstr ""
 
@@ -110,35 +110,35 @@ msgstr ""
 msgid "Views"
 msgstr ""
 
-#: functions.php:79
+#: functions.php:80
 msgid "Top Menu"
 msgstr ""
 
-#: functions.php:80
+#: functions.php:81
 msgid "Footer Menu"
 msgstr ""
 
-#: functions.php:359
+#: functions.php:354
 msgid "Woocommerce - Index Sidebar"
 msgstr ""
 
-#: functions.php:368
+#: functions.php:363
 msgid "Archives/Index Sidebar"
 msgstr ""
 
-#: functions.php:377
+#: functions.php:372
 msgid "Footer Sidebar"
 msgstr ""
 
-#: functions.php:386
+#: functions.php:381
 msgid "Single Recipe Sidebar"
 msgstr ""
 
-#: functions.php:395
+#: functions.php:390
 msgid "Single Recipe Comments Area Sidebar"
 msgstr ""
 
-#: functions.php:515
+#: functions.php:510
 msgctxt "Google font: on or off"
 msgid "on"
 msgstr ""
@@ -155,7 +155,7 @@ msgstr ""
 msgid "My Bookmarks"
 msgstr ""
 
-#: header.php:109 inc/osetin-magic.php:1330
+#: header.php:109 inc/osetin-magic.php:1359
 msgid "My Meal Plans"
 msgstr ""
 
@@ -539,7 +539,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: inc/class-tgm-plugin-activation.php:2811 inc/views/options-page.php:59
+#: inc/class-tgm-plugin-activation.php:2811 inc/views/options-page.php:29
 msgid "Activate"
 msgstr ""
 
@@ -643,7 +643,7 @@ msgstr ""
 msgid "No recipes found"
 msgstr ""
 
-#: inc/osetin-feature-autosuggest.php:49 inc/osetin-feature-search.php:39
+#: inc/osetin-feature-autosuggest.php:49 inc/osetin-feature-search.php:73
 msgid "Invalid data supplied"
 msgstr ""
 
@@ -655,6 +655,14 @@ msgstr ""
 msgid "Like"
 msgstr ""
 
+#: inc/osetin-feature-search.php:66 page-ingredients.php:40
+msgid "Searching..."
+msgstr ""
+
+#: inc/osetin-feature-search.php:66
+msgid "Load More"
+msgstr ""
+
 #: inc/osetin-feature-vote.php:43
 msgid "Loading…"
 msgstr ""
@@ -663,50 +671,50 @@ msgstr ""
 msgid "Vote"
 msgstr ""
 
-#: inc/osetin-magic.php:228
+#: inc/osetin-magic.php:257
 #, php-format
 msgid "%d Servings"
 msgstr ""
 
-#: inc/osetin-magic.php:680
+#: inc/osetin-magic.php:709
 msgid "Cooking Time:"
 msgstr ""
 
-#: inc/osetin-magic.php:1027
+#: inc/osetin-magic.php:1056
 msgid "Easy"
 msgstr ""
 
-#: inc/osetin-magic.php:1027
+#: inc/osetin-magic.php:1056
 msgid "Medium"
 msgstr ""
 
-#: inc/osetin-magic.php:1027
+#: inc/osetin-magic.php:1056
 msgid "Hard"
 msgstr ""
 
-#: inc/osetin-magic.php:1083
+#: inc/osetin-magic.php:1112
 msgid "Previous Entries"
 msgstr ""
 
-#: inc/osetin-magic.php:1084
+#: inc/osetin-magic.php:1113
 msgid "Next Entries"
 msgstr ""
 
-#: inc/osetin-magic.php:1300
+#: inc/osetin-magic.php:1329
 msgid "Share it on your social network:"
 msgstr ""
 
-#: inc/osetin-magic.php:1308
+#: inc/osetin-magic.php:1337
 msgid "Or you can just copy and share this url"
 msgstr ""
 
-#: inc/osetin-magic.php:1321 inc/osetin-magic.php:1323
-#: inc/osetin-magic.php:1326 inc/osetin-magic.php:1329
-#: inc/osetin-magic.php:1333
+#: inc/osetin-magic.php:1350 inc/osetin-magic.php:1352
+#: inc/osetin-magic.php:1355 inc/osetin-magic.php:1358
+#: inc/osetin-magic.php:1362
 msgid "Home"
 msgstr ""
 
-#: inc/osetin-magic.php:1337
+#: inc/osetin-magic.php:1366
 #, php-format
 msgid "View all posts in %s"
 msgstr ""
@@ -725,10 +733,6 @@ msgstr ""
 
 #: page-ingredients.php:26
 msgid "Click to select Ingredients for search..."
-msgstr ""
-
-#: page-ingredients.php:40
-msgid "Searching..."
 msgstr ""
 
 #: page-ingredients.php:40
@@ -964,4 +968,28 @@ msgstr ""
 
 #. Author URI of the plugin/theme
 msgid "http://pinsupreme.com/"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Recipe Index"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Recipe Publisher"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "List of Users"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "User Meal Plans"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Categories"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Ingredients Search"
 msgstr ""

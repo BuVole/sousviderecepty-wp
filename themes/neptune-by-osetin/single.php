@@ -33,8 +33,8 @@ get_header(); ?>
             <?php } ?>
           <?php } ?>
           <div class="single-post-meta">
-            <div class="post-date"><?php esc_html_e('Posted on', 'pluto'); ?> <time class="entry-date updated" datetime="<?php echo get_the_date( 'c' ); ?>"><?php echo get_the_date('M jS, Y'); ?></time></div>
-            <div class="post-author"><?php esc_html_e('by', 'pluto'); ?> <strong class="author vcard"><a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) )) ; ?>" class="url fn n" rel="author"><?php echo get_the_author(); ?></a></strong></div>
+            <div class="post-date"><?php esc_html_e('Posted on', 'osetin'); ?> <time class="entry-date updated" datetime="<?php echo get_the_date( 'c' ); ?>"><?php echo get_the_date('M jS, Y'); ?></time></div>
+            <div class="post-author"><?php esc_html_e('by', 'osetin'); ?> <strong class="author vcard"><a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) )) ; ?>" class="url fn n" rel="author"><?php echo get_the_author(); ?></a></strong></div>
             <div class="post-categories-w">
               <div class="post-categories-label"><?php esc_html_e('Categories:', 'osetin'); ?></div>
               <?php echo get_the_category_list(); ?>

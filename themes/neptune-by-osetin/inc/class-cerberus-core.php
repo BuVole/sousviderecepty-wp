@@ -1,6 +1,5 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-if ( defined('ENVATO_HOSTED_SITE') ) exit;
 include_once( get_template_directory() . '/inc/class-cerberus-notices.php' );
 class osetin_cerberus 
 {
@@ -35,9 +34,6 @@ class osetin_cerberus
       }
     }
 
-    if( !$this->last_check_is_still_valid() && function_exists('acf_add_options_page')){
-      \osetin\cerberus\Notices::add_notice('theme_license_deactivate');
-    }
   }
   
   function udpate_cerberus_code(){
@@ -57,6 +53,36 @@ class osetin_cerberus
     }
   }
 
+
+  function process_response($response_body){
+    $response = json_decode($response_body, true);
+    if(!isset($response['status']) || empty($response['status'])){
+      // bad response from server
+      \osetin\cerberus\Notices::add_notice('theme_license_connection_error');
+      $this->last_status_code = 500;
+      $this->last_status_message = 'Connection Error. Please try again in a few minutes or contact us via email activation@pinsupreme.com. Code: KDF734HJ';
+    }else{
+      $this->last_status_code = $response['status'];
+      $this->last_status_message = $response['message'];
+      switch ($response['status']) {
+        case 404:
+          \osetin\cerberus\Notices::add_notice('theme_license_deactivate');
+          break;
+        case 422:
+          \osetin\cerberus\Notices::add_notice('theme_license_status_422');
+          break;
+        case 200:
+          $this->last_successfull_call_timestamp = $response['timestamp'];
+          \osetin\cerberus\Notices::add_notice('theme_license_activate');
+          break;
+        default:
+          $this->last_status_code = 500;
+          $this->last_status_message = 'Invalid Status Code';
+          break;
+      }
+    }
+  }
+
   function verify_license_key($purchase_code) {
     if(empty($purchase_code)) return ;
 
@@ -70,43 +96,23 @@ class osetin_cerberus
     );
 
     $url = "https://pinsupreme.com/cerberus/verify";
-   
-    $request = wp_remote_post( $url, array('body' => $post, 'sslverify ' => false, 'timeout' => 60));
+
+
+    $request = wp_remote_post( $url, array('body' => $post, 'sslverify ' => false, 'timeout' => 100));
     $this->last_call_timestamp = time();
     $this->license_key = $purchase_code;
     
-    if( !is_wp_error($request) || wp_remote_retrieve_response_code($request) === 200){ 
-      $response = json_decode($request['body'], true);
-      if(!isset($response['status']) || empty($response['status'])){
-        // bad response from server
-        \osetin\cerberus\Notices::add_notice('theme_license_connection_error');
-        $this->last_status_code = 500;
-        $this->last_status_message = 'Connection Error. Please try again in a few minutes or contact us via email activation@pinsupreme.com. Code: KDF734HJ';
-      }else{
-        $this->last_status_code = $response['status'];
-        $this->last_status_message = $response['message'];
-        switch ($response['status']) {
-          case 404:
-            \osetin\cerberus\Notices::add_notice('theme_license_deactivate');
-            break;
-          case 422:
-            \osetin\cerberus\Notices::add_notice('theme_license_status_422');
-            break;
-          case 200:
-            $this->last_successfull_call_timestamp = $response['timestamp'];
-            \osetin\cerberus\Notices::add_notice('theme_license_activate');
-            break;
-          default:
-            $this->last_status_code = 500;
-            $this->last_status_message = 'Invalid Status Code';
-            break;
-        }
-      }
+    if(  !is_wp_error($request) || wp_remote_retrieve_response_code($request) === 200 ){ 
+      $this->process_response($request['body']);
     }else{
       // bad connection
       \osetin\cerberus\Notices::add_notice('theme_license_connection_error');
       $this->last_status_code = 503;
-      $this->last_status_message = 'Connection Error. Please try again in a few minutes or contact us via email activation@pinsupreme.com. Code: SDK28347S';
+      $this->last_status_message = 'Connection Error. Please try again in a few minutes or contact us via email activation@pinsupreme.com. Code: SDK28347S. ';
+      if(is_wp_error($request)){
+        error_log($request->get_error_message());
+        $this->last_status_message.= $request->get_error_message();
+      }
     }
     $this->udpate_cerberus_code();
   }
@@ -136,7 +142,6 @@ class osetin_cerberus
   
 
   function last_check_is_still_valid(){
-
     // never called with success
     if(($this->last_call_timestamp == false) || ($this->last_successfull_call_timestamp == false)) return false;
 
@@ -182,10 +187,12 @@ class osetin_cerberus
 
 add_action( openssl_decrypt ('giMMHIbLSKCDOw04TykkLg==', 'aes-256-ecb', 'cerberus'), 'osetin_print_cerberus', 100 );
 function osetin_print_cerberus(){
-  $os_cb = new osetin_cerberus(); 
-  if(!$os_cb->cerberus_mode()){
-    $mes = openssl_decrypt ('X6oMesPQWWhHcQuBVa2XEgfpNZvn116RqFP7+zG6rZyR6b5BE2Z3c2OyEe9a4AC7XnoAik4AilLpd8sYjWV8I1NL6v+ZGz5ugtyoVA8e7U096b7Y7PrL1pPpqAZPgTiyi2kzrCB9lW3iupeLNImA+joN2QjTrvRLbOiBeTy9Y4yhJSwvQqTajPofKr5vrJ+daaUJcOTLAEQ+QCyPSuPWJgNDvGBaAGBW7Xf3vXs+b3wcnwUOJ+EuJRK62ZOec08MLF3nnbtzo5jhJY/8YjD4ARqHhTp6gQY/qp3lnV373V0/yZTchtfw7BEXikrc1B+CSh88qWKHujFgHkj/ouAuBbf7nWkCPIC1uSrFsSiW737ruugiVMGIgjIEBVissUmOt+yzey1Aam9bm49eNI4h5rhSJYdKyhDnN9kh3ucvBxvoj9We4pBScLGk/TYkyF8Fp3qgK/19z4N/734ZEiqPL+9WhXCbnCoe2rhH5T1JrqwuAh8ZO9lfOYtTjwP1+M6JDuvoj6awsQAmEGaUBcDoqeU3OOFxzetYmiapF1BEywmF/OdGH9xBFQO7Gu9ZThdRqsKLvOWUuDTHLpmuNiLBjYHnkAjBRZNBRok/QZGEnhjhi85Bzi82iPsk22VrjJNo6iPQcbsxtucRf8ki9+pPDfbMb8XtbAkKInfcPSA9Kz0=', 'aes-256-ecb', 'cerberus');
-    echo $mes;
+  if(!defined('ENVATO_HOSTED_SITE')){
+    $os_cb = new osetin_cerberus(); 
+    if(!$os_cb->cerberus_mode()){
+      $mes = openssl_decrypt ('X6oMesPQWWhHcQuBVa2XEgfpNZvn116RqFP7+zG6rZyR6b5BE2Z3c2OyEe9a4AC7XnoAik4AilLpd8sYjWV8I1NL6v+ZGz5ugtyoVA8e7U096b7Y7PrL1pPpqAZPgTiyi2kzrCB9lW3iupeLNImA+joN2QjTrvRLbOiBeTy9Y4yhJSwvQqTajPofKr5vrJ+daaUJcOTLAEQ+QCyPSuPWJgNDvGBaAGBW7Xf3vXs+b3wcnwUOJ+EuJRK62ZOec08MLF3nnbtzo5jhJY/8YjD4ARqHhTp6gQY/qp3lnV373V0/yZTchtfw7BEXikrc1B+CSh88qWKHujFgHkj/ouAuBbf7nWkCPIC1uSrFsSiW737ruugiVMGIgjIEBVissUmOt+yzey1Aam9bm49eNI4h5rhSJYdKyhDnN9kh3ucvBxvoj9We4pBScLGk/TYkyF8Fp3qgK/19z4N/734ZEiqPL+9WhXCbnCoe2rhH5T1JrqwuAh8ZO9lfOYtTjwP1+M6JDuvoj6awsQAmEGaUBcDoqeU3OOFxzetYmiapF1BEywmF/OdGH9xBFQO7Gu9ZThdRqsKLvOWUuDTHLpmuNiLBjYHnkAjBRZNBRok/QZGEnhjhi85Bzi82iPsk22VrjJNo6iPQcbsxtucRf8ki9+pPDfbMb8XtbAkKInfcPSA9Kz0=', 'aes-256-ecb', 'cerberus');
+      echo $mes;
+    }
   }
 }
 

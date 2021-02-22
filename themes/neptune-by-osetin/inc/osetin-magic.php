@@ -147,6 +147,33 @@ function osetin_generate_recipe_rich_snippet(){
     $google_meta['datePublished'] = get_the_date('Y-m-d', $recipe_post_id);
     $google_meta['description'] = strip_tags(osetin_get_field('quick_description', $recipe_post_id));
 
+    $cuisines = get_the_terms( $recipe_post_id, 'recipe_cuisine' );
+    if ( !empty($cuisines) && ! is_wp_error( $cuisines ) ) {
+      $cuisines_names = [];
+      foreach($cuisines as $cuisine){
+        $cuisines_names[] = $cuisine->name;
+      }
+      $google_meta['recipeCuisine'] = implode(',', $cuisines_names);
+    }
+
+    $categories = get_the_category($recipe_post_id);
+    if ( !empty($categories) && ! is_wp_error( $categories ) ) {
+      $categories_names = [];
+      foreach($categories as $category){
+        $categories_names[] = $category->name;
+      }
+      $google_meta['recipeCategory'] = implode(',', $categories_names);
+    }
+
+    $tags = get_the_tags($recipe_post_id);
+    if ( !empty($tags) && ! is_wp_error( $tags ) ) {
+      $tags_names = [];
+      foreach($tags as $tag){
+        $tags_names[] = $tag->name;
+      }
+      $google_meta['keywords'] = implode(',', $tags_names);
+    }
+
 
     $google_meta['aggregateRating'] = array();
     $recipe_reviews = osetin_recipe_rating_average_and_total($recipe_post_id);

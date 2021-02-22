@@ -75,7 +75,7 @@
                     echo '<div class="user-item-avatar"><a href="'.get_author_posts_url($user->ID).'">'.get_avatar($user->ID, 200).'</a></div>';
                     echo '<div class="user-item-description-w">';
                       echo '<h2 class="user-item-name"><a href="'.get_author_posts_url($user->ID).'">'.$user->display_name.'</a></h2>';
-                      echo '<div class="user-item-social">'.get_user_social_links(get_the_author_meta( 'ID' )).'</div>';
+                      echo '<div class="user-item-social">'.get_user_social_links($user->ID).'</div>';
                       echo '<div class="user-item-description">'.$user->description.'</div>';
                     echo '</div>';
                   echo '</div>';
