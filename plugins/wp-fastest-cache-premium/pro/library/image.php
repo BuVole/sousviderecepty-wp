@@ -521,7 +521,12 @@
 							@file_put_contents($destination_path, $image_data);
 						}
 					}else{
-						return array("success" => false, "error_code" => 7, "error_message" => $compressed_result["error_message"]);
+
+						if(preg_match("/Image\ssize\sexceed/i", $compressed_result["error_message"])){
+							return array("success" => false, "error_code" => 9);
+						}else{
+							return array("success" => false, "error_code" => 7, "error_message" => $compressed_result["error_message"]);
+						}
 					}
 
 
@@ -817,7 +822,7 @@
 
 		public function setName(){
 			if($this->metadata){
-				if(count($this->metadata["sizes"]) > 0){
+				if(isset($this->metadata["sizes"]) && count($this->metadata["sizes"]) > 0){
 					$array_values = array_values($this->metadata["sizes"]);
 					$this->name = preg_replace("/-".$array_values[0]["width"]."x".$array_values[0]["height"].".+/", "", $array_values[0]["file"]);
 
@@ -1144,7 +1149,7 @@
 							5 => "Destination is not writable",
 							7 => "Error via api",
 							8 => "Source file does not exist",
-							9 => "Image size exceed 5mb limit while processing",
+							9 => "Image size exceed 20mb limit while processing",
 						   11 => "Empty Name",
 						   12 => "Forbidden",
 						   13 => "CloudFlare to restrict access",
@@ -1242,9 +1247,9 @@
 								$backup_error_style = "";
 							}else{
 								if(isset($stdValue->error_code) && $stdValue->error_code){
-									$backup_url = "#";
+									$backup_url = get_edit_post_link($stdValue->id);
 									$backup_title = $this->getErrorText($stdValue->error_code);
-									$backup_error_style = "color: #FF0000;cursor:auto;font-weight:bold;";
+									$backup_error_style = "color: #FF0000;cursor:pointer;font-weight:bold;";
 								}else{
 									$backup_url = "#";
 									$backup_title = "";
@@ -1305,10 +1310,10 @@
 						<thead>
 							<tr style="height: 35px;">
 								<th scope="col" id="icon" class="manage-column column-icon" style=""></th>
-								<th scope="col" id="title" class="manage-column column-title sortable desc" style="width: 350px;">
+								<th scope="col" id="title" class="manage-column column-title sortable desc" style="width: 323px;">
 									<span style="padding-left: 8px;">File Name</span>
 								</th>
-								<th scope="col" id="author" class="manage-column column-author sortable desc" style="width: 93px;text-align: center;">
+								<th scope="col" id="author" class="manage-column column-author sortable desc" style="width: 120px;text-align: center;">
 									<span>Reduction</span>
 								</th>
 								<th scope="col" id="date" class="manage-column column-date sortable asc" style="width: 91px;text-align: center;">
@@ -1371,8 +1376,11 @@
 		}
 
 		public function acceptable_mime_type($filename){
-			$filename = $filename;
 		    $mimetype = false;
+
+		    if(!file_exists($filename)){
+		    	return false;
+		    }
 
 		    if(function_exists('finfo_open')) {
 		       $finfo = finfo_open(FILEINFO_MIME_TYPE);

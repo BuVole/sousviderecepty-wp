@@ -3,7 +3,7 @@
 Plugin Name: WP Fastest Cache Premium
 Plugin URI: http://www.wpfastestcache.com/
 Description: The Premium Version of WP Fastest Cache
-Version: 1.5.9
+Version: 1.6.0
 Author: Emre Vona
 Author URI: http://tr.linkedin.com/in/emrevona 
 Licence: GPLv2

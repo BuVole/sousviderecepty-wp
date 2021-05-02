@@ -1,5 +1,5 @@
 <div id="wpfc-buy-credit-content" class="mainContent">
-    <form action="http://api.wpfastestcache.net/paypal/buyimagecredit/" method="post">
+    <form action="https://api.wpfastestcache.net/paypal/buyimagecredit/" method="post">
         <input type="hidden" name="hostname" value="<?php echo str_replace(array("http://", "www."), "", $_SERVER["HTTP_HOST"]); ?>">
         <div class="pageView"style="display: block;">
             <div class="fakeHeader">

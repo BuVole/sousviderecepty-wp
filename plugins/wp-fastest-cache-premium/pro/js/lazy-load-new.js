@@ -76,10 +76,11 @@ var Wpfc_Lazyload = {
 
 			originalsrc = e.getAttribute("data-wpfc-original-src");
 			originalsrcset = e.getAttribute("data-wpfc-original-srcset");
+			originalsizes = e.getAttribute("data-wpfc-original-sizes");
 
 			if(self.c(e, pageload)){
 				if(originalsrc || originalsrcset){
-					if(e.tagName == "DIV" || e.tagName == "A"){
+					if(e.tagName == "DIV" || e.tagName == "A" || e.tagName == "SPAN"){
 						e.style.backgroundImage = "url(" + originalsrc + ")";
 						e.removeAttribute("data-wpfc-original-src");
 						e.removeAttribute("data-wpfc-original-srcset");
@@ -94,20 +95,30 @@ var Wpfc_Lazyload = {
 							e.setAttribute('srcset', originalsrcset);
 						}
 
+						if(originalsizes){
+							e.setAttribute('sizes', originalsizes);
+						}
+
 						if(e.getAttribute("alt") && e.getAttribute("alt") == "blank"){
 							e.removeAttribute("alt");
 						}
 
 						e.removeAttribute("data-wpfc-original-src");
 						e.removeAttribute("data-wpfc-original-srcset");
+						e.removeAttribute("data-wpfc-original-sizes");
 						e.removeAttribute("onload");
 
 						if(e.tagName == "IFRAME"){
+							var y = "https://www.youtube.com/embed/";
+
+							if(navigator.userAgent.match(/\sEdge?\/\d/i)){
+								e.setAttribute('src',e.getAttribute("src").replace(/.+\/templates\/youtube\.html\#/, y));
+							}
+							
 							e.onload = function(){
 								if(typeof window.jQuery != "undefined"){if(jQuery.fn.fitVids){jQuery(e).parent().fitVids({ customSelector: "iframe[src]"});}}
 
 								var s = e.getAttribute("src").match(/templates\/youtube\.html\#(.+)/);
-								var y = "https://www.youtube.com/embed/";
 								if(s){
 									try{
 										var i = e.contentDocument || e.contentWindow;
@@ -141,9 +152,10 @@ var Wpfc_Lazyload = {
 		var f = Array.prototype.slice.call(document.getElementsByTagName("iframe"));
 		var d = Array.prototype.slice.call(document.getElementsByTagName("div"));
 		var a = Array.prototype.slice.call(document.getElementsByTagName("a"));
+		var s = Array.prototype.slice.call(document.getElementsByTagName("span"));
 		var n = Array.prototype.slice.call(document.getElementsByTagName("noscript"));
 
-		this.sources = i.concat(f).concat(d).concat(a).concat(n);
+		this.sources = i.concat(f).concat(d).concat(a).concat(s).concat(n);
 	},
 	load_sources: function(pageload){
 		var self = this;

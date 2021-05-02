@@ -285,6 +285,7 @@ var WpFcStatics = {
 					   "naw": [
 							   {"key": "la", "time":0,"flag":"us","location":"Los Ang","color":"red", "url":"https://la.wpfastestcache.com"},
 					   		   {"key": "dal", "time":0,"flag":"us","location":"Dallas","color":"red", "url":"https://dallas.wpfastestcache.com"},
+					   		   {"key": "nev", "time":0,"flag":"us","location":"Nevada","color":"red", "url":"https://nevada.wpfastestcache.com"},
 					   		   {"key": "fremont", "time":0,"flag":"us","location":"Fremont","color":"red", "url":"https://fremont.wpfastestcache.com"},
 					   		 ],
 					   	"nae": [
@@ -298,8 +299,8 @@ var WpFcStatics = {
 
 					   "euw": [
 					   		   {"key": "france", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
-							   {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://api.wpfastestcache.ml"},
-							   {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://api.wpfastestcache.cf"},
+							   {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"},
+							   {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
 					   		 ],
 					    "eum": [
 					   		   {"key": "fran", "time":0,"flag":"de","location":"Frankfurt","color":"red", "url":"https://frankfurt.wpfastestcache.com"},
@@ -310,14 +311,14 @@ var WpFcStatics = {
 							   {"key": "se", "time":0,"flag":"de","location":"Sweden","color":"red", "url":"https://sweden.wpfastestcache.com"},
 							   {"key": "ru", "time":0,"flag":"de","location":"Russia","color":"red", "url":"https://russia.wpfastestcache.com"},
 							   {"key": "bg", "time":0,"flag":"bg","location":"Bulgaria","color":"red", "url":"https://bulgaria.wpfastestcache.com"},
+							   {"key": "tr", "time":0,"flag":"bg","location":"Turkey","color":"red", "url":"https://tr.wpfastestcache.com"},
 					   		 ],
 
 
 
 					   "as": [
 							   {"key": "au", "time":0,"flag":"sg","location":"Australia","color":"red", "url":"https://au.wpfastestcache.com"},
-							   {"key": "jp", "time":0,"flag":"jp","location":"Japan","color":"red", "url":"https://jp.wpfastestcache.com"},
-							   {"key": "in", "time":0,"flag":"in","location":"India","color":"red", "url":"https://mumbai.wpfastestcache.com"}
+							   {"key": "jp", "time":0,"flag":"jp","location":"Japan","color":"red", "url":"https://jp.wpfastestcache.com"}
 							 ]
 					};
 
@@ -351,6 +352,10 @@ var WpFcStatics = {
 				self.wpfc_get_server_time(servers.euw);
 				self.wpfc_get_server_time(servers.eum);
 				self.wpfc_get_server_time(servers.eue);
+			}else if(self.country_code == "XX"){
+				self.wpfc_get_server_time(servers.naw);
+				self.wpfc_get_server_time(servers.euw);
+				self.wpfc_get_server_time(servers.as);
 			}else{
 				setTimeout(function(){
 					alert("Unknown Country Code: " + self.country_code);
@@ -358,9 +363,7 @@ var WpFcStatics = {
 			}
 		}else{
 			self.wpfc_get_server_time(servers.naw);
-			self.wpfc_get_server_time(servers.nae);
 			self.wpfc_get_server_time(servers.euw);
-			self.wpfc_get_server_time(servers.eue);
 			self.wpfc_get_server_time(servers.as);
 		}
 
@@ -585,7 +588,17 @@ var WpFcStatics = {
 	},
 	set_click_event_collapse_image_details: function(){
 		jQuery("td.open-image-details").click(function(e){
-			jQuery("tr[post-id='" + jQuery(e.target).closest("tr[post-id]").attr("post-id") + "'][post-type='detail']").toggle();
+
+			var sub = jQuery("tr[post-id='" + jQuery(e.target).closest("tr[post-id]").attr("post-id") + "'][post-type='detail']");
+
+			if(sub.is(":hidden")){
+				sub.show();
+				jQuery(this).find("span").attr('class', 'dashicons dashicons-arrow-up-alt2')
+			}else{
+				sub.hide();
+				jQuery(this).find("span").attr('class', 'dashicons dashicons-arrow-down-alt2');
+			}
+
 		});
 	},
 	set_click_event_revert_image: function(){

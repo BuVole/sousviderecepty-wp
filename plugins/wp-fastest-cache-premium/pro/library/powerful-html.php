@@ -7,11 +7,11 @@
 		private $cache_wpfc_minified = "";
 
 		public function __construct(){
-			if(is_multisite()){
-				$this->cache_wpfc_minified = "cache/".$_SERVER['HTTP_HOST']."/wpfc-minified";
-			}else{
-				$this->cache_wpfc_minified = "cache/wpfc-minified";
-			}
+			// if(is_multisite()){
+			// 	$this->cache_wpfc_minified = "cache/".$_SERVER['HTTP_HOST']."/wpfc-minified";
+			// }else{
+			// 	$this->cache_wpfc_minified = "cache/wpfc-minified";
+			// }
 		}
 
 		public function set_html($html){
@@ -150,7 +150,13 @@
 			$matches[0] = preg_replace("/\h*class\=\"\"\h*/", " ", $matches[0]);
 
 			// <div style="">
-			$matches[0] = preg_replace("/\h*style\=[\"\'][\"\']\h*/", " ", $matches[0]);
+			if(!preg_match("/id\=\"ctf_/", $matches[0])){
+				/* 
+				to exclude for Custom Twitter Feeds Pro Personal
+				<div class="ctf-item ctf-author-msdsmarine ctf-new ctf-hide-avatar ctf-retweet ctf-tc-checked" id="ctf_1323705595325800448" style="">
+				*/
+				$matches[0] = preg_replace("/\h*style\=[\"\'][\"\']\h*/", " ", $matches[0]);
+			}
 
 			// <div id="1"  >
 			// <div  >
@@ -203,7 +209,7 @@
 				$list = array_reverse($list);
 
 				foreach ($list as $key => $value) {
-					if(preg_match("/(<script|<style|<textarea)/i", $value["text"])){
+					if(preg_match("/(<script|<style|<textarea|<code)/i", $value["text"])){
 						continue;
 					}
 
@@ -460,6 +466,7 @@
 			$content = $lazy->images_to_lazyload($content, $this->inline_scripts);
 			$content = $lazy->iframe_to_lazyload($content, $this->inline_scripts);
 			$content = $lazy->background_to_lazyload($content, $this->inline_scripts);
+			$content = $lazy->video_to_lazyload($content, $this->inline_scripts);
 
 			return $content;
 		}
@@ -735,24 +742,13 @@
 
 
 			// {pattern:/\/\*[\*!][\s\S]*?\*\//gm,alias:"co2"}
-			if(preg_match("/^\/\/gm\,/", $matches[0])){
-				return $matches[0];
-			}
-
 			// d=b?/[&<>"'\/]/g:/&(?!#?\w+;)|<|>|"|'|\//g;
-			if(preg_match("/^\/\/g\;/", $matches[0])){
-				return $matches[0];
-			}
-
 			// replace(/\//g,"")
-			if(preg_match("/^\/\/g\,/", $matches[0])){
+			// e.match(/^https?:\/\//g)
+			if(preg_match("/^\/\/gm?(\,|\)|\;)/", $matches[0])){
 				return $matches[0];
 			}
 
-			// e.match(/^https?:\/\//g)
-			if(preg_match("/^\/\/g\)/", $matches[0])){
-				return $matches[0];
-			}
 
 			// match(/^https?:\/\//)
 			// var pattern = RegExp("^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?");
@@ -1122,13 +1118,16 @@
 							}
 
 
-							$cachFilePath = WPFC_WP_CONTENT_DIR."/".$this->cache_wpfc_minified."/".$js_file_name;
+
+							$cachFilePath = $GLOBALS['wp_fastest_cache']->getWpContentDir("/cache/wpfc-minified")."/".$js_file_name;
 
 							if(!defined('WPFC_WP_CONTENT_URL')){
-								$jsScript = content_url()."/".$this->cache_wpfc_minified."/".$js_file_name;
+								$jsScript = content_url()."/".preg_replace("/.+\/(cache\/[^\/]+).*/", "$1", $cachFilePath)."/".$js_file_name;
 							}else{
-								$jsScript = WPFC_WP_CONTENT_URL."/".$this->cache_wpfc_minified."/".$js_file_name;
+								$jsScript = WPFC_WP_CONTENT_URL."/".preg_replace("/.+\/(cache\/[^\/]+).*/", "$1", $cachFilePath)."/".$js_file_name;
 							}
+							
+
 
 							$jsScript = str_replace(array("http://", "https://"), "//", $jsScript);
 

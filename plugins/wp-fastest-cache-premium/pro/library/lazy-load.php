@@ -34,6 +34,8 @@
 					case "base64":
 						$this->placeholder = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 						break;
+					default:
+						$this->placeholder = preg_replace("/^custom_/", "", $GLOBALS["wp_fastest_cache_options"]->wpFastestCacheLazyLoad_placeholder);
 				}
 			}else{
 				$this->placeholder = preg_replace("/https?\:\/\//", "//", WPFC_WP_CONTENT_URL)."/plugins/wp-fastest-cache-premium/pro/images/blank.gif";
@@ -233,12 +235,55 @@
 			return false;
 		}
 
+		public function video_to_lazyload($data, $inline_scripts){
+			if(isset($GLOBALS["wp_fastest_cache"]->noscript)){
+				$inline_scripts = $inline_scripts.$GLOBALS["wp_fastest_cache"]->noscript;
+			}
+
+			$video_list = array();
+			$video_start_index = false;
+
+			for($i = 0; $i < strlen( $data ); $i++) {
+				if(isset($data[$i-5])){
+				    if(substr($data, $i-5, 6) == "<video"){
+				    	$video_start_index = $i-5;
+					}
+				}
+
+				if(isset($data[$i-7])){
+					if($video_start_index){
+						if(substr($data, $i-7, 8) == "</video>"){
+							array_push($video_list, array("start" => $video_start_index, "end" => $i));
+							$video_start_index = false;
+						}
+					}
+				}
+			}
+
+			if(!empty($video_list)){
+				foreach (array_reverse($video_list) as $key => $value) {
+					$video_html = substr($data, $value["start"], ($value["end"] - $value["start"] + 1));
+
+					if($this->is_exclude($video_html)){
+						continue;
+					}
+
+					
+					$video_html = "<noscript data-type=\"wpfc\">".$video_html."</noscript>";
+
+					$data = substr_replace($data, $video_html, $value["start"], ($value["end"] - $value["start"] + 1));
+				}
+			}
+
+			return $data;
+		}
+
 		public function background_to_lazyload($content, $inline_scripts){
 			if(isset($GLOBALS["wp_fastest_cache"]->noscript)){
 				$inline_scripts = $inline_scripts.$GLOBALS["wp_fastest_cache"]->noscript;
 			}
 
-			preg_match_all('/<(div|a)\s[^\>]+style\s*\=\s*[\"\'][^\"\']*(background\-image\s*\:\s*url\s*\(([^\)\(]+)\)\;?)[^\"\']*[\"\'][^\>]*>/i', $content, $matches, PREG_SET_ORDER);
+			preg_match_all('/<(div|span|a)\s[^\>]+style\s*\=\s*[\"\'][^\"\']*(background\-image\s*\:\s*url\s*\(([^\)\(]+)\)\;?)[^\"\']*[\"\'][^\>]*>/i', $content, $matches, PREG_SET_ORDER);
 
 			if(count($matches) > 0){
 				/*
@@ -262,7 +307,7 @@
 					$tmp = str_replace($div[2], "", $tmp);
 					//to add lazy load attribute
 					$div[3] = preg_replace("/[\"\']/", "", $div[3]);
-					$tmp = preg_replace("/<([a-z]{1,3})\s/i", "<$1 data-wpfc-original-src='".$div[3]."' ", $tmp);
+					$tmp = preg_replace("/<([a-z]{1,4})\s/i", "<$1 data-wpfc-original-src='".$div[3]."' ", $tmp);
 
 					$content = str_replace($div[0], $tmp, $content);
 				}
@@ -319,6 +364,8 @@
 										$tmp_img = $img;
 										$tmp_img = preg_replace("/\ssrc\s*\=/i", " data-wpfc-original-src=", $tmp_img);
 										$tmp_img = preg_replace("/\ssrcset\s*\=/i", " data-wpfc-original-srcset=", $tmp_img);
+										$tmp_img = preg_replace("/\ssizes\s*\=/i", " data-wpfc-original-sizes=", $tmp_img);
+
 										$tmp_img = preg_replace("/<img\s/i", "<img onload=\"Wpfcll.r(this,true);\" src=\"".$this->placeholder."$2\" ", $tmp_img);
 
 										// to add alt attribute for seo

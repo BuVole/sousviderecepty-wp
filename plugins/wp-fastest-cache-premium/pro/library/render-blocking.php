@@ -362,6 +362,10 @@
 					continue;
 				}
 
+				if(preg_match("/static\.mailerlite\.com/i", $value["text"])){
+					continue;
+				}
+
 				//<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/shell.js"></script>
 				//<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/v2.js"></script>
 				if(preg_match("/js\.hsforms\.net\/forms\//i", $value["text"])){
@@ -442,6 +446,15 @@
 				https://wordpress.org/plugins/complianz-gdpr/
 				*/
 				if(preg_match("/class\s*\=\s*[\"\']cmplz-(stats|native)\s*[\"\']/i", $value["text"])){
+					continue;
+				}
+
+				/*
+				Advanced noCaptcha & invisible Captcha
+				var anr_onloadCallback=function(){
+				};
+				*/
+				if(preg_match("/anr_onloadCallback/i", $value["text"])){
 					continue;
 				}
 
@@ -603,8 +616,9 @@
 
 						
 						if(preg_match("/\}\s*\)\s*\;\s*<\/script>$/i", $value["text"])){
-							$value["text"] = preg_replace("/(<script[^\>]*>)/i", "$1"."document.addEventListener('DOMContentLoaded',function(){", $value["text"]);
-							$value["text"] = preg_replace("/\s*(<\/script>)/i", "});"."$1", $value["text"]);
+							$jqIsReady_func_name = "jqIsReady_".rand(100,999);
+							$value["text"] = preg_replace("/(<script[^\>]*>)/i", "$1"."(function ".$jqIsReady_func_name."(){if(typeof jQuery === \"undefined\"){".$jqIsReady_func_name."();}else{", $value["text"]);
+							$value["text"] = preg_replace("/\s*(<\/script>)/i", "}})();"."$1", $value["text"]);
 
 							unset($this->tags[$key]);
 							$document_ready_js = $value["text"]."\n".$document_ready_js;
@@ -958,6 +972,16 @@
 					// https://github.com/IQComputing/wpcf7-recaptcha/blob/master/recaptcha-v2.php#L94
 					return $script;
 				}
+			}
+
+			if(preg_match("/function jqIsReady/i", $script)){
+				return $script;
+			}
+
+			if(preg_match("/^<script[^\>]+>\s*<\/script>/i", $script)){
+				// to exclude empty inline source
+				// <script type="text/javascript" id="wpsp-script-frontend"></script>
+				return $script;
 			}
 
 			$script = preg_replace("/^(<script[^\>]*>)/i", "$1"."document.addEventListener('DOMContentLoaded',function(){", $script);

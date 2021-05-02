@@ -63,7 +63,7 @@
 				return false;
 			}
 
-			if($via[4]["function"] == "clear_cache_after_woocommerce_checkout_order_processed"){
+			if($via[4]["function"] == "clear_cache_after_woocommerce_order_status_changed"){
 				$arr["args"] = array();
 				$arr["function"] = $via[4]["function"];
 
@@ -122,9 +122,9 @@
 				}else{
 					return "<span>- Comment has been marked as </span>"."<span>".$data->args[1]."</span><br><span>- Comment ID: ".$data->args[0]."</span><br><span>- One cached file has been removed</span>";
 				}
-			}else if($data->function == "clear_cache_after_woocommerce_checkout_order_processed"){
+			}else if($data->function == "clear_cache_after_woocommerce_order_status_changed"){
 				if(isset($data->args) && is_array($data->args)){
-					return "<span>- New item has been ordered</span><br><span>- Product ID: ".implode(",", $data->args)."</span>";
+					return "<span>- Order Status Changed</span><br><span>- Product ID: ".implode(",", $data->args)."</span>";
 				}
 			}else if($data->function == "wpfc_clear_all_cache"){
 				if(isset($data->file) && $data->file){

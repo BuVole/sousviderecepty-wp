@@ -22,12 +22,17 @@
 
 					<div wpfc-page="1" class="wiz-cont" style="display:none;">
 						<h1>Image Placeholder</h1>		
-                        <p>Specify an image to be used as a placeholder while other images finish loading. <a target="_blank" href="http://www.wpfastestcache.com/premium/lazy-load-reduce-http-requests-and-page-load-time/#imageplaceholder"><img src="<?php echo plugins_url("wp-fastest-cache/images/info.png"); ?>" /></a></p>					    <div class="wiz-input-cont">
+                        <p>Specify an image to be used as a placeholder while other images finish loading. <a target="_blank" href="http://www.wpfastestcache.com/premium/lazy-load-reduce-http-requests-and-page-load-time/#imageplaceholder"><img src="<?php echo plugins_url("wp-fastest-cache/images/info.png"); ?>" /></a></p>
+                        <div class="wiz-input-cont">
 							<select style="width: 100% !important;max-width: 100% !important;" class="wpFastestCacheLazyLoad_placeholder">
 								<option value="default"><?php echo preg_replace("/https?\:\/\//", "", WPFC_WP_CONTENT_URL)."/plugins/wp-fastest-cache-premium/pro/images/blank.gif"; ?></option>
 								<option value="wpfc">wpfc.ml/b.gif</option>
 								<option value="base64">data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7</option>
+								<option value="custom">Custom Placeholder</option>
 			    			</select>
+
+			    			<input type="text" placeholder="https://example.com/sample.jpg" name="custom-url" value="" class="api-key" style="width: 92%;display: none;"/>
+			    			<span class="dashicons dashicons-trash" style="padding: 4px 0 0 4px;cursor: pointer;display: none;"></span>
 					    </div>
 					</div>
 
@@ -120,20 +125,48 @@
 		if(jQuery(this).is(':checked')){
 			if(jQuery("div[id^='wpfc-modal-lazyload-']").length === 0){
 				Wpfc_New_Dialog.dialog("wpfc-modal-lazyload", {
-						next: "default",
+						next: function(){
+							if(Wpfc_New_Dialog.clone.find("div.wiz-cont:visible").attr("wpfc-page") == 1){
+								var custom_url_el = Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']");
+
+								if(custom_url_el.is(":visible")){
+									if(custom_url_el.val().trim().length > 0){
+										Wpfc_New_Dialog.hide_button("next");
+										Wpfc_New_Dialog.show_button("back");
+										Wpfc_New_Dialog.show_button("finish");
+										Wpfc_New_Dialog.show_page(2);
+
+										custom_url_el.css("background-color", "white");
+									}else{
+										custom_url_el.css("background-color", "red");
+									}
+								}else{
+									Wpfc_New_Dialog.hide_button("next");
+									Wpfc_New_Dialog.show_button("back");
+									Wpfc_New_Dialog.show_button("finish");
+									Wpfc_New_Dialog.show_page(2);
+								}
+								
+							}
+						},
 						back: "default",
 						finish: function(e){
 							jQuery("#wpFastestCacheLazyLoad_keywords").val(jQuery("div[id^='wpfc-modal-lazyload']").find(".keyword-item-list li.keyword-item a.keyword-label").map(function(){return this.text;}).get().join(","));
 							
 							if(jQuery("#wpFastestCacheLazyLoad_placeholder").length > 0){
-								jQuery("#wpFastestCacheLazyLoad_placeholder").val(Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val());
+								var placeholder_value = Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val();
+								if(placeholder_value.match(/^custom/)){
+									placeholder_value = "custom_" + Wpfc_New_Dialog.clone.find("input[name='custom-url']").val();
+								}
+
+								jQuery("#wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
 							}
 
 							if(jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").length){
 								var exclude_full_size_img = jQuery("div[id^='wpfc-modal-lazyload']").find("input[id^='wpFastestCacheLazyLoad_exclude_full_size_img']").prop("checked");
 
 								if(exclude_full_size_img){
-									jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").val("1");
+									jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").attr('checked', true);
 								}else{
 									jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").remove();
 								}
@@ -147,12 +180,48 @@
 							Wpfc_New_Dialog.show_page(2);
 							Wpfc_New_Dialog.show_button("finish");
 						}else{
-							Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val(jQuery("#wpFastestCacheLazyLoad_placeholder").val());
+							var placeholder_value = jQuery("#wpFastestCacheLazyLoad_placeholder").val();
+
+							if(placeholder_value.match(/^custom/)){
+								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val("custom");
+								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").hide();
+								Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").show();
+								Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
+								Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").val(placeholder_value.replace(/^custom_/, ""));
+							}else{
+								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
+							}
+
 							Wpfc_New_Dialog.show_page(1);
 							Wpfc_New_Dialog.show_button("next");
 						}
 
 						Wpfc_New_Dialog.insert_keywords("wpfc-modal-lazyload", jQuery("#wpFastestCacheLazyLoad_keywords").val());
+
+						// to show custom placeholder text
+						Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").change(function(e){
+							if(jQuery(e.target).val() == "custom"){
+								Wpfc_New_Dialog.clone.find("input[name='custom-url']").show();
+								Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
+								jQuery(e.target).hide();
+							}
+						});
+
+						// to hide custom placeholder text
+						Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").click(function(){
+							Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").val("default");
+							Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").show();
+							Wpfc_New_Dialog.clone.find("input[name='custom-url'], .dashicons.dashicons-trash").hide();
+						});
+
+						// to disable the space for the custom placeholder
+						Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").keypress(function(e){
+							if(e.which == 32){
+								return false;
+							}
+						});
+
+
 					}
 				);
 			}
