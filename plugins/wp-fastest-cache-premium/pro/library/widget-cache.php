@@ -106,6 +106,13 @@
 				return $instance;
 			}
 
+			// to exclude YITH WooCommerce Ajax Product Filter
+			if(isset($instance["content"]) && $instance["content"]){
+				if(preg_match("/yith_wcan_filters/", $instance["content"])){
+					return $instance;
+				}
+			}
+
 			if(!isset($GLOBALS["wp_fastest_cache"])){
 				return $instance;
 			}
@@ -137,9 +144,14 @@
 	        		$create_cache = true;
 	        	}
 
-	        	//to exclude the widgets which contains nonce value
-	        	//<input type="hidden" id="poll_1_nonce" name="wp-polls-nonce" value="fdd28cece7" />
-	        	if(preg_match("/<input[^\>]+hidden[^\>]+nonce[^\>]+>/", $cached_widget) || preg_match("/<input[^\>]+nonce[^\>]+hidden[^\>]+>/", $cached_widget)){
+	        	// to exclude the widgets containing input with a value
+	        	// <input type="text" value="2023" name="s" id="s" />
+	        	if(preg_match("/<\s*input[^\>]+value\s*\=\s*[\"\'][^\"\']*[\"\'][^\>]+>/i", $cached_widget)){
+	        		$create_cache = false;
+	        	}
+
+	        	// <div data-attribute-id="4" data-block-name="woocommerce/attribute-filter" data-heading="" data-lock="{&quot;remove&quot;:true}" class="wp-block-woocommerce-attribute-filter is-loading"></div>
+	        	if(preg_match("/woocommerce\/attribute-filter/i", $cached_widget)){
 	        		$create_cache = false;
 	        	}
 

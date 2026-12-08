@@ -60,13 +60,13 @@
 				type: 'GET', 
 				url: self.admin_ajax_url,
 				dataType : "json",
-				data : {"action": "wpfc_cache_statics_get"},
+				data : {"action": "wpfc_cache_statics_get", "nonce" : wpfc_nonce},
 				cache: false, 
 				success: function(data){
 					jQuery.each(data, function(e, i){
 						size = data[e]["size"] ? data[e]["size"] + "" : "0";
 						file = data[e].file ? data[e].file : 0;
-						html = size.replace(/\d{2}$/, "") + "Kb / " + file + " Items";
+						html = size + " / " + file + " Items";
 						
 						jQuery("#wpfc-cache-statics-" + e + "-data").html(html);
 					});

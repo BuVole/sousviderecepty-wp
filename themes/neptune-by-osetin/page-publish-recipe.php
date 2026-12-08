@@ -55,8 +55,8 @@ if(osetin_can_user_post_recipe()){
     'post_id'   => 'new_post',
     'post_title'  => true,
     'post_content'  => true,
-    'submit_value' => __('Submit Recipe', 'osetin'),
-    'updated_message' => __("Your recipe has been submitted. We will review it and publish it shortly. In the meantime you can either publish another one using a form below or just continue browsing our website.", 'osetin'),
+    'submit_value' => __('Submit Recipe', 'neptune-by-osetin'),
+    'updated_message' => __("Your recipe has been submitted. We will review it and publish it shortly. In the meantime you can either publish another one using a form below or just continue browsing our website.", 'neptune-by-osetin'),
     'new_post'    => array(
       'post_type'   => 'osetin_recipe',
       'post_status' => 'pending'
@@ -72,8 +72,8 @@ if(osetin_can_user_post_recipe()){
     $new_post['post_id'] = get_query_var('recipe_id_to_edit');
     $new_post['new_post'] = false;
     $new_post['post_status'] = 'pending';
-    $new_post['submit_value'] = __('Update Recipe', 'osetin');
-    $new_post['updated_message'] = __("Your recipe has been updated. We will review it and publish it shortly. In the meantime you can either submit/edit another one using a form below or just continue browsing our website.", 'osetin');
+    $new_post['submit_value'] = __('Update Recipe', 'neptune-by-osetin');
+    $new_post['updated_message'] = __("Your recipe has been updated. We will review it and publish it shortly. In the meantime you can either submit/edit another one using a form below or just continue browsing our website.", 'neptune-by-osetin');
   }
   //* Add required acf_form_head() function to head of page
   add_action( 'get_header', 'osetin_do_acf_form_head', 1 );
@@ -136,22 +136,22 @@ function tsm_deregister_admin_styles() {
             if ( osetin_can_user_post_recipe() ) {
               echo '<div class="frontend-publisher-w">';
               if($new_recipe){
-                echo '<h2 class="form-header">'.__('Submit your recipe', 'osetin').'</h2>';
+                echo '<h2 class="form-header">'.__('Submit your recipe', 'neptune-by-osetin').'</h2>';
               }else{
-                echo '<h2 class="form-header">'.__('Edit your recipe', 'osetin').'</h2>';
+                echo '<h2 class="form-header">'.__('Edit your recipe', 'neptune-by-osetin').'</h2>';
               }
               include_once(ABSPATH.'wp-admin/includes/plugin.php');
               acf_form($new_post);
               echo '</div>';
             }else{
               if(is_user_logged_in()){
-                echo '<h3>'.__('You do not have required permissions to submit recipes', 'osetin').'</h3>';
+                echo '<h3>'.__('You do not have required permissions to submit recipes', 'neptune-by-osetin').'</h3>';
               }else{
-                echo do_shortcode('[userpro template=login login_heading="'.__('Login to submit your recipe', 'osetin').'"]');
+                echo do_shortcode('[userpro template=login login_heading="'.__('Login to submit your recipe', 'neptune-by-osetin').'"]');
               }
             }
           }else{
-            echo '<h3>'.__('You do not have required permissions to edit this recipe.', 'osetin').'</h3>';
+            echo '<h3>'.__('You do not have required permissions to edit this recipe.', 'neptune-by-osetin').'</h3>';
           }
           ?>
         </article>

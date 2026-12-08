@@ -1,0 +1,41 @@
+name: intelly-related-posts-pro
+
+on:
+  push:
+    branches: [premium, update-checker-whmcs]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: [ ubuntu, self-hosted ]
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Remove files that shouldn't be in the zip file
+      run: |
+            rm -f .gitignore
+            rm -f .editorconfig
+            rm -f composer.json
+            rm -f composer.lock
+            rm -f README.md
+            rm -f irp____.json
+            rm -rf .git
+            rm -rf .github
+
+    - name: Zip Repository
+      run: |
+            version="$(grep -Pom1 '= \K\d+\.\d+\.\d+' readme.txt)"
+            filename="intelly-related-posts-pro-$version.zip"
+            7z a $filename ../intelly-related-posts
+            7z rn $filename intelly-related-posts intelly-related-posts-pro
+
+    - name: Save Web Artifacts
+      uses: actions/upload-artifact@v2
+      with:
+        name: intelly-related-posts-pro
+        path: ./*.zip
+        if-no-files-found: error
+        retention-days: 7         

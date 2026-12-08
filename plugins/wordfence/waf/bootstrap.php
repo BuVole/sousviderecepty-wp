@@ -12,12 +12,21 @@ if (!defined('WFWAF_AUTO_PREPEND')) {
 if (!defined('WF_IS_WP_ENGINE')) {
 	define('WF_IS_WP_ENGINE', isset($_SERVER['IS_WPE']));
 }
+if (!defined('WF_IS_FLYWHEEL')) {
+	define('WF_IS_FLYWHEEL', isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'Flywheel/') === 0);
+}
 if (!defined('WF_IS_PRESSABLE')) {
 	define('WF_IS_PRESSABLE', (defined('IS_ATOMIC') && IS_ATOMIC) || (defined('IS_PRESSABLE') && IS_PRESSABLE));
 }
 
+require(dirname(__FILE__) . '/../lib/wfVersionSupport.php');
+/**
+ * @var string $wfPHPDeprecatingVersion
+ * @var string $wfPHPMinimumVersion
+ */
+
 if (!defined('WF_PHP_UNSUPPORTED')) {
-	define('WF_PHP_UNSUPPORTED', version_compare(PHP_VERSION, '5.3', '<'));
+	define('WF_PHP_UNSUPPORTED', version_compare(PHP_VERSION, $wfPHPMinimumVersion, '<'));
 }
 
 if (WF_PHP_UNSUPPORTED) {
@@ -122,7 +131,8 @@ class wfWAFWordPressRequest extends wfWAFRequest {
 				continue; //This was an array so we can skip to the next item
 			}
 			$skipToNext = false;
-			$trustedProxies = explode("\n", wfWAF::getInstance()->getStorageEngine()->getConfig('howGetIPs_trusted_proxies', '', 'synced'));
+			$trustedProxyConfig = wfWAF::getInstance()->getStorageEngine()->getConfig('howGetIPs_trusted_proxies_unified', null, 'synced');
+			$trustedProxies = $trustedProxyConfig === null ? array() : explode("\n", $trustedProxyConfig);
 			foreach (array(',', ' ', "\t") as $char) {
 				if (strpos($item, $char) !== false) {
 					$sp = explode($char, $item);
@@ -222,6 +232,12 @@ class wfWAFWordPressRequest extends wfWAFRequest {
 
 class wfWAFWordPressObserver extends wfWAFBaseObserver {
 
+	private $waf;
+
+	public function __construct($waf){
+		$this->waf=$waf;
+	}
+
 	public function beforeRunRules() {
 		// Whitelisted URLs (in WAF config)
 		$whitelistedURLs = wfWAF::getInstance()->getStorageEngine()->getConfig('whitelistedURLs', null, 'livewaf');
@@ -289,7 +305,7 @@ class wfWAFWordPressObserver extends wfWAFBaseObserver {
 									'h'      => wfWAF::getInstance()->getStorageEngine()->getConfig('homeURL', null, 'synced') ? wfWAF::getInstance()->getStorageEngine()->getConfig('homeURL', null, 'synced') : $guessSiteURL,
 									't'		 => microtime(true),
 									'lang'   => wfWAF::getInstance()->getStorageEngine()->getConfig('WPLANG', null, 'synced'),
-								), null, '&'), $request);
+								), '', '&'), $request);
 							
 							if ($response instanceof wfWAFHTTPResponse && $response->getBody()) {
 								$jsonData = wfWAFUtils::json_decode($response->getBody(), true);
@@ -311,20 +327,6 @@ class wfWAFWordPressObserver extends wfWAFBaseObserver {
 							error_log($e->getMessage());
 						}
 					}
-				}
-			}
-		}
-		
-		//wfWAFLogException
-		$watchedIPs = wfWAF::getInstance()->getStorageEngine()->getConfig('watchedIPs', null, 'transient');
-		if ($watchedIPs) {
-			if (!is_array($watchedIPs)) {
-				$watchedIPs = explode(',', $watchedIPs);
-			}
-			foreach ($watchedIPs as $watchedIP) {
-				$ipRange = new wfWAFUserIPRange($watchedIP);
-				if ($ipRange->isIPInRange(wfWAF::getInstance()->getRequest()->getIP())) {
-					throw new wfWAFLogException('Wordfence watched IP.');
 				}
 			}
 		}
@@ -395,17 +397,17 @@ class wfWAFWordPress extends wfWAF {
 				if (is_array($finalAction)) {
 					$isLockedOut = isset($finalAction['lockout']) && $finalAction['lockout'];
 					$finalAction = $finalAction['action'];
-					if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY_REDIR) {
+					if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY_REDIR)) {
 						$redirect = wfWAFIPBlocksController::currentController()->countryRedirURL();
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY_BYPASS_REDIR) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY_BYPASS_REDIR)) {
 						$redirect = wfWAFIPBlocksController::currentController()->countryBypassRedirURL();
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_UAREFIPRANGE) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_UAREFIPRANGE)) {
 						wfWAF::getInstance()->getRequest()->setMetadata(array_merge(wfWAF::getInstance()->getRequest()->getMetadata(), array('503Reason' => 'Advanced blocking in effect.', '503Time' => 3600)));
 						$httpCode = 503;
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY)) {
 						wfWAF::getInstance()->getRequest()->setMetadata(array_merge(wfWAF::getInstance()->getRequest()->getMetadata(), array('503Reason' => 'Access from your area has been temporarily limited for security reasons.', '503Time' => 3600)));
 						$httpCode = 503;
 					}
@@ -444,17 +446,17 @@ class wfWAFWordPress extends wfWAF {
 				$finalAction = $e->getRequest()->getMetadata('finalAction');
 				if (is_array($finalAction)) {
 					$finalAction = $finalAction['action'];
-					if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY_REDIR) {
+					if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY_REDIR)) {
 						$redirect = wfWAFIPBlocksController::currentController()->countryRedirURL();
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY_BYPASS_REDIR) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY_BYPASS_REDIR)) {
 						$redirect = wfWAFIPBlocksController::currentController()->countryBypassRedirURL();
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_UAREFIPRANGE) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_UAREFIPRANGE)) {
 						wfWAF::getInstance()->getRequest()->setMetadata(array_merge(wfWAF::getInstance()->getRequest()->getMetadata(), array('503Reason' => 'Advanced blocking in effect.', '503Time' => 3600)));
 						$httpCode = 503;
 					}
-					else if ($finalAction == wfWAFIPBlocksController::WFWAF_BLOCK_COUNTRY) {
+					else if (wfWAFBlockI18n::matchesBlockKey($finalAction, wfWAFBlockI18n::WFWAF_BLOCK_COUNTRY)) {
 						wfWAF::getInstance()->getRequest()->setMetadata(array_merge(wfWAF::getInstance()->getRequest()->getMetadata(), array('503Reason' => 'Access from your area has been temporarily limited for security reasons.', '503Time' => 3600)));
 						$httpCode = 503;
 					}
@@ -496,8 +498,8 @@ class wfWAFWordPress extends wfWAF {
 					if ($event->isInPast()) {
 						$run[$index] = $event;
 						$newEvent = $event->reschedule();
-						$className = get_class($newEvent);
-						if ($newEvent instanceof wfWAFCronEvent && $newEvent !== $event && !in_array($className, $cronDeduplication)) {
+						$className = is_object($newEvent) ? get_class($newEvent) : null;
+						if ($newEvent && $newEvent instanceof wfWAFCronEvent && $newEvent !== $event && !in_array($className, $cronDeduplication)) {
 							$cron[$index] = $newEvent;
 							$cronDeduplication[] = $className;
 							$updated = true;
@@ -581,7 +583,7 @@ class wfWAFWordPress extends wfWAF {
 		parent::uninstall();
 		@unlink(rtrim(WFWAF_LOG_PATH, '/') . '/.htaccess');
 		@unlink(rtrim(WFWAF_LOG_PATH, '/') . '/template.php');
-		@unlink(rtrim(WFWAF_LOG_PATH, '/') . '/GeoLite2-Country.mmdb');
+		@unlink(rtrim(WFWAF_LOG_PATH, '/') . '/geoip.mmdb');
 		
 		self::_recursivelyRemoveWflogs(''); //Removes any remaining files and the directory itself
 	}
@@ -650,7 +652,7 @@ class wfWAFWordPress extends wfWAF {
 		$fileList = parent::fileList();
 		$fileList[] = rtrim(WFWAF_LOG_PATH, '/') . '/.htaccess';
 		$fileList[] = rtrim(WFWAF_LOG_PATH, '/') . '/template.php';
-		$fileList[] = rtrim(WFWAF_LOG_PATH, '/') . '/GeoLite2-Country.mmdb';
+		$fileList[] = rtrim(WFWAF_LOG_PATH, '/') . '/geoip.mmdb';
 		return $fileList;
 	}
 
@@ -789,22 +791,33 @@ class wfWAFWordPressI18n implements wfWAFI18nEngine {
 		return $text;
 	}
 
+	private function getPotentialDirectories() {
+		return array(
+			dirname(__FILE__) . "/../languages/",
+			dirname(WFWAF_LOG_PATH) . "/languages/plugins/"
+		);
+	}
+
 	protected function loadTranslations() {
 		require_once dirname(__FILE__) . '/pomo/mo.php';
 
 		$currentLocale = $this->storageEngine->getConfig('WPLANG', '', 'synced');
+		if (!preg_match("/^[a-zA-Z_]+$/", $currentLocale))
+			return false;
+		$filename = "wordfence-{$currentLocale}.mo";
 
-		// Find translation file for the current language.
-		$mofile = dirname(__FILE__) . '/../languages/wordfence-' . $currentLocale . '.mo';
-		if (!file_exists($mofile)) {
-			// No translation, use the default
-			$mofile = dirname(__FILE__) . '/../languages/wordfence.mo';
+		foreach ($this->getPotentialDirectories() as $directory) {
+			$path = "{$directory}/{$filename}";
+			if (file_exists($path)) {
+				$this->mo = new wfMO();
+				return $this->mo->import_from_file($path);
+			}
 		}
-
-		$this->mo = new wfMO();
-		return $this->mo->import_from_file( $mofile );
+		return false;
 	}
 }
+
+try {
 
 if (!defined('WFWAF_LOG_PATH')) {
 	if (!defined('WP_CONTENT_DIR')) { //Loading before WordPress
@@ -820,8 +833,10 @@ if (!is_dir(WFWAF_LOG_PATH)) {
 
 
 try {
-
-	if (!defined('WFWAF_STORAGE_ENGINE') && WF_IS_WP_ENGINE) {
+	if (!defined('WFWAF_STORAGE_ENGINE') && isset($_SERVER['WFWAF_STORAGE_ENGINE'])) {
+		define('WFWAF_STORAGE_ENGINE', $_SERVER['WFWAF_STORAGE_ENGINE']);
+	}
+	else if (!defined('WFWAF_STORAGE_ENGINE') && (WF_IS_WP_ENGINE || WF_IS_FLYWHEEL)) {
 		define('WFWAF_STORAGE_ENGINE', 'mysqli');
 	}
 
@@ -830,38 +845,80 @@ try {
 	if ($specifiedStorageEngine) {
 		switch (WFWAF_STORAGE_ENGINE) {
 			case 'mysqli':
-				// Find the wp-config.php
-				if (is_dir(dirname(WFWAF_LOG_PATH))) {
-					if (file_exists(dirname(WFWAF_LOG_PATH) . '/../wp-config.php')) {
-						$wfWAFDBCredentials = wfWAFUtils::extractCredentialsWPConfig(dirname(WFWAF_LOG_PATH) . '/../wp-config.php');
-					} else if (file_exists(dirname(WFWAF_LOG_PATH) . '/../../wp-config.php')) {
-						$wfWAFDBCredentials = wfWAFUtils::extractCredentialsWPConfig(dirname(WFWAF_LOG_PATH) . '/../../wp-config.php');
-					}
-				} else if (!empty($_SERVER['DOCUMENT_ROOT'])) {
-					if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/wp-config.php')) {
-						$wfWAFDBCredentials = wfWAFUtils::extractCredentialsWPConfig($_SERVER['DOCUMENT_ROOT'] . '/wp-config.php');
-					} else if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/../wp-config.php')) {
-						$wfWAFDBCredentials = wfWAFUtils::extractCredentialsWPConfig($_SERVER['DOCUMENT_ROOT'] . '/../wp-config.php');
+				$wfWAFDBCredentials = array();
+				$sslOptions = array();
+				$overrideConstants = array(
+					'wfWAFDBCredentials' => array(
+						'WFWAF_DB_NAME' => 'database',
+						'WFWAF_DB_USER' => 'user',
+						'WFWAF_DB_PASSWORD' => 'pass',
+						'WFWAF_DB_HOST' => 'host',
+						'WFWAF_DB_CHARSET' => 'charset',
+						'WFWAF_DB_COLLATE' => 'collation',
+						'WFWAF_MYSQL_CLIENT_FLAGS' => 'flags',
+						'WFWAF_TABLE_PREFIX' => 'tablePrefix'
+					),
+					'sslOptions' => array(
+						'WFWAF_DB_SSL_KEY' => 'key',
+						'WFWAF_DB_SSL_CERTIFICATE' => 'certificate',
+						'WFWAF_DB_SSL_CA_CERTIFICATE' => 'ca_certificate',
+						'WFWAF_DB_SSL_CA_PATH' => 'ca_path',
+						'WFWAF_DB_SSL_CIPHER_ALGOS' => 'cipher_algos'
+					)
+				);
+				foreach ($overrideConstants as $variable => $constants) {
+					foreach ($constants as $constant => $key) {
+						if (defined($constant)) {
+							${$variable}[$key] = constant($constant);
+						}
 					}
 				}
 
+				// Find the wp-config.php
+				if (is_dir(dirname(WFWAF_LOG_PATH))) {
+					if (file_exists(dirname(WFWAF_LOG_PATH) . '/../wp-config.php')) {
+						wfWAFUtils::extractCredentialsWPConfig(dirname(WFWAF_LOG_PATH) . '/../wp-config.php', $wfWAFDBCredentials);
+					} else if (file_exists(dirname(WFWAF_LOG_PATH) . '/../../wp-config.php')) {
+						wfWAFUtils::extractCredentialsWPConfig(dirname(WFWAF_LOG_PATH) . '/../../wp-config.php', $wfWAFDBCredentials);
+					}
+				} else if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+					if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/wp-config.php')) {
+						wfWAFUtils::extractCredentialsWPConfig($_SERVER['DOCUMENT_ROOT'] . '/wp-config.php', $wfWAFDBCredentials);
+					} else if (file_exists($_SERVER['DOCUMENT_ROOT'] . '/../wp-config.php')) {
+						wfWAFUtils::extractCredentialsWPConfig($_SERVER['DOCUMENT_ROOT'] . '/../wp-config.php', $wfWAFDBCredentials);
+					}
+				} else {
+					$wfWAFDBCredentials = false;
+				}
+
 				if (!empty($wfWAFDBCredentials)) {
-					$wfWAFStorageEngine = new wfWAFWordPressStorageMySQL(new wfWAFStorageEngineMySQLi(), $wfWAFDBCredentials['tablePrefix']);
+					$wfWAFStorageEngine = new wfWAFWordPressStorageMySQL(new wfWAFStorageEngineMySQLi(), $wfWAFDBCredentials['tablePrefix'], wfShutdownRegistry::getDefaultInstance());
 					$wfWAFStorageEngine->getDb()->connect(
 						$wfWAFDBCredentials['user'],
 						$wfWAFDBCredentials['pass'],
 						$wfWAFDBCredentials['database'],
 						!empty($wfWAFDBCredentials['ipv6']) ? '[' . $wfWAFDBCredentials['host'] . ']' : $wfWAFDBCredentials['host'],
 						!empty($wfWAFDBCredentials['port']) ? $wfWAFDBCredentials['port'] : null,
-						!empty($wfWAFDBCredentials['socket']) ? $wfWAFDBCredentials['socket'] : null
+						!empty($wfWAFDBCredentials['socket']) ? $wfWAFDBCredentials['socket'] : null,
+						array_key_exists('flags', $wfWAFDBCredentials) ? $wfWAFDBCredentials['flags'] : 0,
+						$sslOptions
 					);
 					if (array_key_exists('charset', $wfWAFDBCredentials)) {
 						$wfWAFStorageEngine->getDb()
 							->setCharset($wfWAFDBCredentials['charset'],
 								!empty($wfWAFDBCredentials['collation']) ? $wfWAFDBCredentials['collation'] : '');
 					}
-					if (function_exists('get_option')) {
-						$wfWAFStorageEngine->installing = !get_option('wordfenceActivated');
+					if (defined('ABSPATH')) {
+						$tableExists = false;
+						$optionName = 'wordfence_installed'; //Also exists in wfConfig.php
+						if (is_multisite() && function_exists('get_network_option')) {
+							$tableExists = get_network_option(null, $optionName, null);
+						}
+						else {
+							$tableExists = get_option($optionName, null);
+						}
+						
+						$wfWAFStorageEngine->installing = !$tableExists;
 						$wfWAFStorageEngine->getDb()->installing = $wfWAFStorageEngine->installing;
 					}
 
@@ -887,7 +944,7 @@ try {
 
 	wfWAF::setSharedStorageEngine($wfWAFStorageEngine, $fallbackStorageEngine);
 	wfWAF::setInstance(new wfWAFWordPress(wfWAFWordPressRequest::createFromGlobals(), wfWAF::getSharedStorageEngine()));
-	wfWAF::getInstance()->getEventBus()->attach(new wfWAFWordPressObserver);
+	wfWAF::getInstance()->getEventBus()->attach(new wfWAFWordPressObserver(wfWAF::getInstance()));
 
 	if ($wfWAFStorageEngine instanceof wfWAFStorageFile) {
 		$rulesFiles = array(
@@ -947,9 +1004,6 @@ try {
 	} catch (wfWAFBuildRulesException $e) {
 		// Log this
 		error_log($e->getMessage());
-	} catch (Exception $e) {
-		// Suppress this
-		error_log($e->getMessage());
 	}
 
 } catch (wfWAFStorageFileConfigException $e) {
@@ -964,5 +1018,27 @@ try {
 	// We need to choose another storage engine here.
 }
 
+}
+catch (Exception $e) { // In PHP 5, Throwable does not exist
+	error_log("An unexpected exception occurred during WAF execution: {$e}");
+	$wf_waf_failure = array(
+		'throwable' => $e
+	);
+}
+catch (Throwable $t) {
+	error_log("An unexpected exception occurred during WAF execution: {$t}");
+	if (class_exists('ParseError') && $t instanceof ParseError) {
+		//Do nothing
+	}
+	else {
+		$wf_waf_failure = array(
+			'throwable' => $t
+		);
+	}
+}
+if (wfWAF::getInstance() === null) {
+	require_once __DIR__ . '/dummy.php';
+	wfWAF::setInstance(new wfDummyWaf());
+}
 define('WFWAF_RUN_COMPLETE', true);
 }

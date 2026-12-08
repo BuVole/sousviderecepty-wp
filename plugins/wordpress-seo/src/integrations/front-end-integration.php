@@ -2,15 +2,20 @@
 
 namespace Yoast\WP\SEO\Integrations;
 
+use WP_HTML_Tag_Processor;
 use WPSEO_Replace_Vars;
+use Yoast\WP\SEO\Conditionals\Dynamic_Product_Permalinks_Conditional;
 use Yoast\WP\SEO\Conditionals\Front_End_Conditional;
+use Yoast\WP\SEO\Conditionals\WooCommerce_Version_Conditional;
+use Yoast\WP\SEO\Context\Meta_Tags_Context;
 use Yoast\WP\SEO\Helpers\Options_Helper;
-use Yoast\WP\SEO\Helpers\Request_Helper;
+use Yoast\WP\SEO\Helpers\Permalink_Helper;
 use Yoast\WP\SEO\Memoizers\Meta_Tags_Context_Memoizer;
 use Yoast\WP\SEO\Presenters\Abstract_Indexable_Presenter;
 use Yoast\WP\SEO\Presenters\Debug\Marker_Close_Presenter;
 use Yoast\WP\SEO\Presenters\Debug\Marker_Open_Presenter;
 use Yoast\WP\SEO\Presenters\Title_Presenter;
+use Yoast\WP\SEO\Repositories\Indexable_Repository;
 use Yoast\WP\SEO\Surfaces\Helpers_Surface;
 use YoastSEO_Vendor\Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -41,11 +46,11 @@ class Front_End_Integration implements Integration_Interface {
 	protected $options;
 
 	/**
-	 * Represents the request helper.
+	 * Represents the permalink helper.
 	 *
-	 * @var Request_Helper
+	 * @var Permalink_Helper
 	 */
-	protected $request;
+	protected $permalink_helper;
 
 	/**
 	 * The helpers surface.
@@ -53,6 +58,13 @@ class Front_End_Integration implements Integration_Interface {
 	 * @var Helpers_Surface
 	 */
 	protected $helpers;
+
+	/**
+	 * The indexable repository.
+	 *
+	 * @var Indexable_Repository
+	 */
+	protected $indexable_repository;
 
 	/**
 	 * The replace vars helper.
@@ -100,12 +112,13 @@ class Front_End_Integration implements Integration_Interface {
 		'Open_Graph\Article_Published_Time',
 		'Open_Graph\Article_Modified_Time',
 		'Open_Graph\Image',
+		'Meta_Author',
 	];
 
 	/**
 	 * The Open Graph specific presenters that should be output on error pages.
 	 *
-	 * @var array
+	 * @var array<string>
 	 */
 	protected $open_graph_error_presenters = [
 		'Open_Graph\Locale',
@@ -116,7 +129,7 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * The Twitter card specific presenters.
 	 *
-	 * @var string[]
+	 * @var array<string>
 	 */
 	protected $twitter_card_presenters = [
 		'Twitter\Card',
@@ -130,7 +143,7 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * The Slack specific presenters.
 	 *
-	 * @var string[]
+	 * @var array<string>
 	 */
 	protected $slack_presenters = [
 		'Slack\Enhanced_Data',
@@ -139,9 +152,10 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * The Webmaster verification specific presenters.
 	 *
-	 * @var string[]
+	 * @var array<string>
 	 */
 	protected $webmaster_verification_presenters = [
+		'Webmaster\Ahrefs',
 		'Webmaster\Baidu',
 		'Webmaster\Bing',
 		'Webmaster\Google',
@@ -152,9 +166,10 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * Presenters that are only needed on singular pages.
 	 *
-	 * @var string[]
+	 * @var array<string>
 	 */
 	protected $singular_presenters = [
+		'Meta_Author',
 		'Open_Graph\Article_Author',
 		'Open_Graph\Article_Publisher',
 		'Open_Graph\Article_Published_Time',
@@ -166,16 +181,30 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * The presenters we want to be last in our output.
 	 *
-	 * @var string[]
+	 * @var array<string>
 	 */
 	protected $closing_presenters = [
 		'Schema',
 	];
 
 	/**
+	 * The next output.
+	 *
+	 * @var string
+	 */
+	protected $next;
+
+	/**
+	 * The prev output.
+	 *
+	 * @var string
+	 */
+	protected $prev;
+
+	/**
 	 * Returns the conditionals based on which this loadable should be active.
 	 *
-	 * @return array The conditionals.
+	 * @return array<string> The conditionals.
 	 */
 	public static function get_conditionals() {
 		return [ Front_End_Conditional::class ];
@@ -184,29 +213,32 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * Front_End_Integration constructor.
 	 *
-	 * @param Meta_Tags_Context_Memoizer $context_memoizer  The meta tags context memoizer.
-	 * @param ContainerInterface         $service_container The DI container.
-	 * @param Options_Helper             $options           The options helper.
-	 * @param Request_Helper             $request           The request helper.
-	 * @param Helpers_Surface            $helpers           The helpers surface.
-	 * @param WPSEO_Replace_Vars         $replace_vars      The replace vars helper.
-	 *
 	 * @codeCoverageIgnore It sets dependencies.
+	 *
+	 * @param Meta_Tags_Context_Memoizer $context_memoizer     The meta tags context memoizer.
+	 * @param ContainerInterface         $service_container    The DI container.
+	 * @param Options_Helper             $options              The options helper.
+	 * @param Helpers_Surface            $helpers              The helpers surface.
+	 * @param WPSEO_Replace_Vars         $replace_vars         The replace vars helper.
+	 * @param Indexable_Repository       $indexable_repository The indexable repository.
+	 * @param Permalink_Helper           $permalink_helper     The permalink helper.
 	 */
 	public function __construct(
 		Meta_Tags_Context_Memoizer $context_memoizer,
 		ContainerInterface $service_container,
 		Options_Helper $options,
-		Request_Helper $request,
 		Helpers_Surface $helpers,
-		WPSEO_Replace_Vars $replace_vars
+		WPSEO_Replace_Vars $replace_vars,
+		Indexable_Repository $indexable_repository,
+		Permalink_Helper $permalink_helper
 	) {
-		$this->container        = $service_container;
-		$this->context_memoizer = $context_memoizer;
-		$this->options          = $options;
-		$this->request          = $request;
-		$this->helpers          = $helpers;
-		$this->replace_vars     = $replace_vars;
+		$this->container            = $service_container;
+		$this->context_memoizer     = $context_memoizer;
+		$this->options              = $options;
+		$this->helpers              = $helpers;
+		$this->replace_vars         = $replace_vars;
+		$this->indexable_repository = $indexable_repository;
+		$this->permalink_helper     = $permalink_helper;
 	}
 
 	/**
@@ -214,16 +246,23 @@ class Front_End_Integration implements Integration_Interface {
 	 *
 	 * Removes some actions to remove metadata that WordPress shows on the frontend,
 	 * to avoid duplicate and/or mismatched metadata.
+	 *
+	 * @return void
 	 */
 	public function register_hooks() {
+		\add_filter( 'render_block', [ $this, 'query_loop_next_prev' ], 1, 2 );
+
 		\add_action( 'wp_head', [ $this, 'call_wpseo_head' ], 1 );
 		// Filter the title for compatibility with other plugins and themes.
 		\add_filter( 'wp_title', [ $this, 'filter_title' ], 15 );
+		// Filter the title for compatibility with block-based themes.
+		\add_filter( 'pre_get_document_title', [ $this, 'filter_title' ], 15 );
 
 		// Removes our robots presenter from the list when wp_robots is handling this.
 		\add_filter( 'wpseo_frontend_presenter_classes', [ $this, 'filter_robots_presenter' ] );
 
 		\add_action( 'wpseo_head', [ $this, 'present_head' ], -9999 );
+		\add_action( 'wpseo_head', [ $this, 'update_outdated_permalink' ], -10_000 );
 
 		\remove_action( 'wp_head', 'rel_canonical' );
 		\remove_action( 'wp_head', 'index_rel_link' );
@@ -231,11 +270,14 @@ class Front_End_Integration implements Integration_Interface {
 		\remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head' );
 		\remove_action( 'wp_head', 'noindex', 1 );
 		\remove_action( 'wp_head', '_wp_render_title_tag', 1 );
+		\remove_action( 'wp_head', '_block_template_render_title_tag', 1 );
 		\remove_action( 'wp_head', 'gutenberg_render_title_tag', 1 );
 	}
 
 	/**
 	 * Filters the title, mainly used for compatibility reasons.
+	 *
+	 * @return string
 	 */
 	public function filter_title() {
 		$context = $this->context_memoizer->for_current_page();
@@ -247,18 +289,143 @@ class Front_End_Integration implements Integration_Interface {
 		$title_presenter->replace_vars = $this->replace_vars;
 		$title_presenter->helpers      = $this->helpers;
 
-		return \esc_html( $title_presenter->get() );
+		\remove_filter( 'pre_get_document_title', [ $this, 'filter_title' ], 15 );
+		$title = \esc_html( $title_presenter->get() );
+		\add_filter( 'pre_get_document_title', [ $this, 'filter_title' ], 15 );
+
+		return $title;
+	}
+
+	/**
+	 * Checks if the current entity has a permalink that has a mismatch
+	 * with the permalink stored in its indexable. If they differ, purges the indexable's
+	 * permalink so it will be recalculated in the same request.
+	 *
+	 * @return void
+	 */
+	public function update_outdated_permalink() {
+		$dynamic_permalinks_conditional = new Dynamic_Product_Permalinks_Conditional();
+		if ( ! $dynamic_permalinks_conditional->is_met() ) {
+			return;
+		}
+
+		$woocommerce_version_conditional = new WooCommerce_Version_Conditional();
+		if ( ! $woocommerce_version_conditional->is_met() ) {
+			return;
+		}
+
+		$context = $this->context_memoizer->for_current_page();
+
+		// We're adding this fix only for products because of the 10.5 Woo release. We might expand this for all cases in the future.
+		if ( $context->indexable->object_sub_type !== 'product' ) {
+			return;
+		}
+
+		$current_permalink   = $this->permalink_helper->get_permalink_for_post( $context->indexable->object_sub_type, $context->indexable->object_id );
+		$indexable_permalink = $context->indexable->permalink;
+
+		// Only purge if the permalinks differ.
+		if ( $current_permalink !== $indexable_permalink ) {
+			$this->indexable_repository->reset_permalink(
+				$context->indexable->object_type,
+				$context->indexable->object_sub_type,
+				$context->indexable->object_id,
+			);
+
+			// Clear the memoizer caches so present_head() sees the updated indexable.
+			$this->context_memoizer->clear_for_current_page();
+			$this->context_memoizer->clear( $context->indexable );
+		}
+	}
+
+	/**
+	 * Filters the next and prev links in the query loop block.
+	 *
+	 * @param string                   $html  The HTML output.
+	 * @param array<string|array|null> $block The block.
+	 * @return string The filtered HTML output.
+	 */
+	public function query_loop_next_prev( $html, $block ) {
+		if ( $block['blockName'] === 'core/query' ) {
+			// Check that the query does not inherit the main query.
+			if ( isset( $block['attrs']['query']['inherit'] ) && ! $block['attrs']['query']['inherit'] ) {
+				\add_filter( 'wpseo_adjacent_rel_url', [ $this, 'adjacent_rel_url' ], 1, 3 );
+			}
+		}
+
+		if ( $block['blockName'] === 'core/query-pagination-next' ) {
+			$this->next = $html;
+		}
+
+		if ( $block['blockName'] === 'core/query-pagination-previous' ) {
+			$this->prev = $html;
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Returns correct adjacent pages when Query loop block does not inherit query from template.
+	 * Prioritizes existing prev and next links.
+	 * Includes a safety check for full urls though it is not expected in the query pagination block.
+	 *
+	 * @param string                      $link         The current link.
+	 * @param string                      $rel          Link relationship, prev or next.
+	 * @param Indexable_Presentation|null $presentation The indexable presentation.
+	 *
+	 * @return string The correct link.
+	 */
+	public function adjacent_rel_url( $link, $rel, $presentation = null ) {
+		// Prioritize existing prev and next links.
+		if ( $link ) {
+			return $link;
+		}
+
+		// Safety check for rel value.
+		if ( $rel !== 'next' && $rel !== 'prev' ) {
+			return $link;
+		}
+
+		// Check $this->next or $this->prev for existing links.
+		if ( $this->$rel === null ) {
+			return $link;
+		}
+
+		$processor = new WP_HTML_Tag_Processor( $this->$rel );
+
+		if ( ! $processor->next_tag( [ 'tag_name' => 'a' ] ) ) {
+			return $link;
+		}
+
+		$href = $processor->get_attribute( 'href' );
+
+		if ( ! $href ) {
+			return $link;
+		}
+
+		// Safety check for full url, not expected.
+		if ( \strpos( $href, 'http' ) === 0 ) {
+			return $href;
+		}
+
+		// Check if $href is relative and append last part of the url to permalink.
+		if ( \strpos( $href, '/' ) === 0 ) {
+			$href_parts = \explode( '/', $href );
+			return $presentation->permalink . \end( $href_parts );
+		}
+
+		return $link;
 	}
 
 	/**
 	 * Filters our robots presenter, but only when wp_robots is attached to the wp_head action.
 	 *
-	 * @param array $presenters The presenters for current page.
+	 * @param array<string> $presenters The presenters for current page.
 	 *
-	 * @return array The filtered presenters.
+	 * @return array<string> The filtered presenters.
 	 */
 	public function filter_robots_presenter( $presenters ) {
-		if ( ! function_exists( 'wp_robots' ) ) {
+		if ( ! \function_exists( 'wp_robots' ) ) {
 			return $presenters;
 		}
 
@@ -266,7 +433,7 @@ class Front_End_Integration implements Integration_Interface {
 			return $presenters;
 		}
 
-		if ( $this->request->is_rest_request() ) {
+		if ( \wp_is_serving_rest_request() ) {
 			return $presenters;
 		}
 
@@ -277,6 +444,8 @@ class Front_End_Integration implements Integration_Interface {
 	 * Presents the head in the front-end. Resets wp_query if it's not the main query.
 	 *
 	 * @codeCoverageIgnore It just calls a WordPress function.
+	 *
+	 * @return void
 	 */
 	public function call_wpseo_head() {
 		global $wp_query;
@@ -293,15 +462,18 @@ class Front_End_Integration implements Integration_Interface {
 
 	/**
 	 * Echoes all applicable presenters for a page.
+	 *
+	 * @return void
 	 */
 	public function present_head() {
 		$context    = $this->context_memoizer->for_current_page();
-		$presenters = $this->get_presenters( $context->page_type );
+		$presenters = $this->get_presenters( $context->page_type, $context );
 
 		/**
 		 * Filter 'wpseo_frontend_presentation' - Allow filtering the presentation used to output our meta values.
 		 *
-		 * @api Indexable_Presention The indexable presentation.
+		 * @param Indexable_Presentation $presentation The indexable presentation.
+		 * @param Meta_Tags_Context    $context      The meta tags context for the current page.
 		 */
 		$presentation = \apply_filters( 'wpseo_frontend_presentation', $context->presentation, $context );
 
@@ -313,6 +485,7 @@ class Front_End_Integration implements Integration_Interface {
 
 			$output = $presenter->present();
 			if ( ! empty( $output ) ) {
+				// phpcs:ignore WordPress.Security.EscapeOutput -- Presenters are responsible for correctly escaping their output.
 				echo "\t" . $output . \PHP_EOL;
 			}
 		}
@@ -322,14 +495,17 @@ class Front_End_Integration implements Integration_Interface {
 	/**
 	 * Returns all presenters for this page.
 	 *
-	 * @param string $page_type The page type.
+	 * @param string                 $page_type The page type.
+	 * @param Meta_Tags_Context|null $context   The meta tags context for the current page.
 	 *
 	 * @return Abstract_Indexable_Presenter[] The presenters.
 	 */
-	public function get_presenters( $page_type ) {
+	public function get_presenters( $page_type, $context = null ) {
+		$context ??= $this->context_memoizer->for_current_page();
+
 		$needed_presenters = $this->get_needed_presenters( $page_type );
 
-		$callback   = function( $presenter ) {
+		$callback   = static function ( $presenter ) {
 			if ( ! \class_exists( $presenter ) ) {
 				return null;
 			}
@@ -340,15 +516,16 @@ class Front_End_Integration implements Integration_Interface {
 		/**
 		 * Filter 'wpseo_frontend_presenters' - Allow filtering the presenter instances in or out of the request.
 		 *
-		 * @api Abstract_Indexable_Presenter[] List of presenter instances.
+		 * @param Abstract_Indexable_Presenter[] $presenters List of presenter instances.
+		 * @param Meta_Tags_Context              $context    The meta tags context for the current page.
 		 */
-		$presenter_instances = \apply_filters( 'wpseo_frontend_presenters', $presenters );
+		$presenter_instances = \apply_filters( 'wpseo_frontend_presenters', $presenters, $context );
 
 		if ( ! \is_array( $presenter_instances ) ) {
 			$presenter_instances = $presenters;
 		}
 
-		$is_presenter_callback = function ( $presenter_instance ) {
+		$is_presenter_callback = static function ( $presenter_instance ) {
 			return $presenter_instance instanceof Abstract_Indexable_Presenter;
 		};
 		$presenter_instances   = \array_filter( $presenter_instances, $is_presenter_callback );
@@ -356,7 +533,7 @@ class Front_End_Integration implements Integration_Interface {
 		return \array_merge(
 			[ new Marker_Open_Presenter() ],
 			$presenter_instances,
-			[ new Marker_Close_Presenter() ]
+			[ new Marker_Close_Presenter() ],
 		);
 	}
 
@@ -370,12 +547,9 @@ class Front_End_Integration implements Integration_Interface {
 	private function get_needed_presenters( $page_type ) {
 		$presenters = $this->get_presenters_for_page_type( $page_type );
 
-		if ( ! \get_theme_support( 'title-tag' ) && ! $this->options->get( 'forcerewritetitle', false ) ) {
-			// Remove the title presenter if the theme is hardcoded to output a title tag so we don't have two title tags.
-			$presenters = \array_diff( $presenters, [ 'Title' ] );
-		}
+		$presenters = $this->maybe_remove_title_presenter( $presenters );
 
-		$callback   = function ( $presenter ) {
+		$callback   = static function ( $presenter ) {
 			return "Yoast\WP\SEO\Presenters\\{$presenter}_Presenter";
 		};
 		$presenters = \array_map( $callback, $presenters );
@@ -383,9 +557,10 @@ class Front_End_Integration implements Integration_Interface {
 		/**
 		 * Filter 'wpseo_frontend_presenter_classes' - Allow filtering presenters in or out of the request.
 		 *
-		 * @api array List of presenters.
+		 * @param array  $presenters List of presenters.
+		 * @param string $page_type  The current page type.
 		 */
-		$presenters = \apply_filters( 'wpseo_frontend_presenter_classes', $presenters );
+		$presenters = \apply_filters( 'wpseo_frontend_presenter_classes', $presenters, $page_type );
 
 		return $presenters;
 	}
@@ -416,6 +591,11 @@ class Front_End_Integration implements Integration_Interface {
 			$presenters = \array_diff( $presenters, $this->singular_presenters );
 		}
 
+		// Filter out `twitter:data` presenters for static home pages.
+		if ( $page_type === 'Static_Home_Page' ) {
+			$presenters = \array_diff( $presenters, $this->slack_presenters );
+		}
+
 		return $presenters;
 	}
 
@@ -437,5 +617,35 @@ class Front_End_Integration implements Integration_Interface {
 		}
 
 		return \array_merge( $presenters, $this->closing_presenters );
+	}
+
+	/**
+	 * Whether the title presenter should be removed.
+	 *
+	 * @return bool True when the title presenter should be removed, false otherwise.
+	 */
+	public function should_title_presenter_be_removed() {
+		return ! \get_theme_support( 'title-tag' ) && ! $this->options->get( 'forcerewritetitle', false );
+	}
+
+	/**
+	 * Checks if the Title presenter needs to be removed.
+	 *
+	 * @param string[] $presenters The presenters.
+	 *
+	 * @return string[] The presenters.
+	 */
+	private function maybe_remove_title_presenter( $presenters ) {
+		// Do not remove the title if we're on a REST request.
+		if ( \wp_is_serving_rest_request() ) {
+			return $presenters;
+		}
+
+		// Remove the title presenter if the theme is hardcoded to output a title tag so we don't have two title tags.
+		if ( $this->should_title_presenter_be_removed() ) {
+			$presenters = \array_diff( $presenters, [ 'Title' ] );
+		}
+
+		return $presenters;
 	}
 }

@@ -19,7 +19,7 @@ if(!isset($hidden_elements_array)){
       <div class="archive-item-share-w active">
         <div class="archive-item-share-trigger">
           <div class="archive-item-share-plus"><i class="os-icon os-icon-plus"></i></div>
-          <div class="archive-item-share-label"><?php esc_html_e('Share', 'osetin'); ?></div>
+          <div class="archive-item-share-label"><?php esc_html_e('Share', 'neptune-by-osetin'); ?></div>
           <div class="archive-item-share-icons">
             <?php osetin_get_sharing_icons(); ?>
           </div>
@@ -62,7 +62,7 @@ if(!isset($hidden_elements_array)){
             $item_bg_image = osetin_output_post_thumbnail_url(osetin_get_archive_thumb_name($current_step_class), false);
           }
           if(pathinfo($item_bg_image, PATHINFO_EXTENSION) == 'gif' && osetin_get_field('is_gif_media')){
-            $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'sun').'</span></span>';
+            $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'neptune-by-osetin').'</span></span>';
             if(osetin_get_field('preview_image_for_lazy_gif')){
               $preview_img_src = wp_get_attachment_image_src(osetin_get_field('preview_image_for_lazy_gif'), 'osetin-full-width');
               if(!empty($preview_img_src[0])){
@@ -89,7 +89,7 @@ if(!isset($hidden_elements_array)){
             <?php $cooking_time = osetin_get_field('recipe_cooking_time'); ?>
             <?php if(!empty($cooking_time)){ ?>
               <div class="archive-item-meta-cooking-time">
-                <?php esc_html_e('Cooking Time: ', 'osetin'); ?><?php echo esc_html($cooking_time); ?>
+                <?php esc_html_e('Cooking Time: ', 'neptune-by-osetin'); ?><?php echo esc_html($cooking_time); ?>
               </div>
             <?php } ?>  
           <?php } ?>
@@ -172,7 +172,7 @@ if(!isset($hidden_elements_array)){
               ?>
               <?php if(!in_array('read_more', $hidden_elements_array) && $current_step_class != 'full_third'){ ?>
                 <div class="archive-item-read-more-btn">
-                  <div class="read-more-link"><a href="<?php the_permalink(); ?>"><?php _e('Read More', 'osetin'); ?></a></div>
+                  <div class="read-more-link"><a href="<?php the_permalink(); ?>"><?php _e('Read More', 'neptune-by-osetin'); ?></a></div>
                 </div>
               <?php } ?>
             </div>
@@ -180,13 +180,13 @@ if(!isset($hidden_elements_array)){
 
           <?php if(!in_array('comments', $hidden_elements_array)){ ?>
             <div class="archive-item-comments">
-              <a href="<?php the_permalink() ?>#singlePostComments"><i class="os-icon os-icon-thin-comment"></i> <span><?php comments_number( __('Comment', 'osetin'), '1 '.__('Comment', 'osetin'), '% '.__('Comments', 'osetin') ); ?></span></a>
+              <a href="<?php the_permalink() ?>#singlePostComments"><i class="os-icon os-icon-thin-comment"></i> <span><?php comments_number( __('Comment', 'neptune-by-osetin'), '1 '.__('Comment', 'neptune-by-osetin'), '% '.__('Comments', 'neptune-by-osetin') ); ?></span></a>
             </div>
           <?php } ?>
           <?php if(!in_array('views', $hidden_elements_array)){ ?>
             <?php if(function_exists('echo_tptn_post_count')){ 
               echo '<div class="archive-item-views-count">';
-              echo '<i class="os-icon os-icon-eye"></i> <span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'osetin') .'</span>';
+              echo '<i class="os-icon os-icon-eye"></i> <span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'neptune-by-osetin') .'</span>';
               
               echo '</div>'; ?>
             <?php } ?>
@@ -195,6 +195,6 @@ if(!isset($hidden_elements_array)){
       </div>
     <?php } ?>
     <div class="clear"></div>
-    <?php  // edit_post_link( esc_html__( 'Edit', 'osetin' ), '<span class="edit-link">', '</span>' ); ?>
+    <?php  // edit_post_link( esc_html__( 'Edit', 'neptune-by-osetin' ), '<span class="edit-link">', '</span>' ); ?>
   </div>
 </article>

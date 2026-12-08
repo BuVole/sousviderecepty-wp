@@ -18,15 +18,10 @@ $connected = wfCentral::isConnected();
 $partialConnection = wfCentral::isPartialConnection();
 
 ?>
+<?php if (!wfOnboardingController::shouldShowAttempt3() && wfConfig::get('touppPromptNeeded')): ?>
+	<div id="wf-gdpr-wrapper" class="wordfence-vue-wrapper" data-base-component="GDPRBanner"></div>
+<?php endif; ?>
 <?php
-if (wfOnboardingController::shouldShowAttempt3()) {
-	echo wfView::create('onboarding/disabled-overlay')->render();
-	echo wfView::create('onboarding/banner')->render();
-} else if (wfConfig::get('touppPromptNeeded')) {
-	echo wfView::create('gdpr/disabled-overlay')->render();
-	echo wfView::create('gdpr/banner')->render();
-}
-
 if (function_exists('network_admin_url') && is_multisite()) {
 	$wordfenceURL = network_admin_url('admin.php?page=Wordfence');
 }
@@ -56,7 +51,7 @@ else {
 								<div class="wf-central-dashboard-copy">
 									<p><strong><?php esc_html_e('Wordfence Central', 'wordfence') ?></strong></p>
 									<p><?php esc_html_e('Wordfence Central allows you to manage Wordfence on multiple sites from one location. It makes security monitoring and configuring Wordfence easier.', 'wordfence') ?></p>
-									<p class="wf-right-lg"><a href="https://www.wordfence.com/central" target="_blank" rel="noopener noreferrer"><strong><?php esc_html_e('Visit Wordfence Central', 'wordfence') ?></strong></a></p>
+									<p class="wf-right-lg"><a href="https://www.wordfence.com/central" target="_blank" rel="noopener noreferrer"><strong><?php esc_html_e('Visit Wordfence Central', 'wordfence') ?></strong><span class="screen-reader-text"> (<?php esc_html_e('opens in new tab', 'wordfence') ?>)</span></a></p>
 								</div>
 							</div>
 						</div>
@@ -64,7 +59,7 @@ else {
 							<p><strong><?php esc_html_e('Wordfence Central Status', 'wordfence') ?></strong></p>
 							<p><?php echo esc_html(sprintf(
 									/* translators: 1. Email address. 2. Localized date. */
-									__('Activated - connected by %1$s on %2$s', 'wordfence'), wfConfig::get('wordfenceCentralConnectEmail')), date_i18n('F j, Y', (int) wfConfig::get('wordfenceCentralConnectTime'))) ?></p>
+									__('Activated - connected by %1$s on %2$s', 'wordfence'), wfConfig::get('wordfenceCentralConnectEmail'), date_i18n('F j, Y', (int) wfConfig::get('wordfenceCentralConnectTime')))) ?></p>
 							<p class="wf-right-lg"><a href="<?php echo esc_url($wordfenceURL); ?>"><strong><?php esc_html_e('Disconnect This Site', 'wordfence') ?></strong></a></p>
 						</div>
 					</div>
@@ -130,9 +125,10 @@ else {
 		var authGrant = '<?php echo esc_js(isset($_GET['grant']) ? $_GET['grant'] : '') ?>';
 		var currentStep = <?php echo json_encode(wfConfig::getInt('wordfenceCentralCurrentStep', 1)) ?>;
 		var connected = <?php echo json_encode($connected) ?>;
+		var __ = window.wfi18n.__;
 
 		function wfConnectError(error) {
-			WFAD.colorboxError(error);
+			window.WFEventEmitter.emit('showModal', { name: 'simple-confirmation-modal', title: __('An error occurred'), message: error });
 		}
 
 		function wfCentralStepAjax(step, action, data, cb, cbErr, noLoading) {

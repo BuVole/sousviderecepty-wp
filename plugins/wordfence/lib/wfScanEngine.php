@@ -1,18 +1,28 @@
 <?php
-require_once(dirname(__FILE__) . '/wordfenceClass.php');
-require_once(dirname(__FILE__) . '/wordfenceHash.php');
-require_once(dirname(__FILE__) . '/wfAPI.php');
-require_once(dirname(__FILE__) . '/wordfenceScanner.php');
-require_once(dirname(__FILE__) . '/wfIssues.php');
-require_once(dirname(__FILE__) . '/wfDB.php');
-require_once(dirname(__FILE__) . '/wfUtils.php');
+require_once(__DIR__ . '/wordfenceClass.php');
+require_once(__DIR__ . '/wordfenceHash.php');
+require_once(__DIR__ . '/wfAPI.php');
+require_once(__DIR__ . '/wordfenceScanner.php');
+require_once(__DIR__ . '/wfIssues.php');
+require_once(__DIR__ . '/wfDB.php');
+require_once(__DIR__ . '/wfUtils.php');
+require_once(__DIR__ . '/wfFileUtils.php');
+require_once(__DIR__ . '/wfScanPath.php');
+require_once(__DIR__ . '/wfScanFile.php');
+require_once(__DIR__ . '/wfScanFileListItem.php');
+require_once(__DIR__ . '/wfScanEntrypoint.php');
+require_once(__DIR__ . '/wfCurlInterceptor.php');
+require_once(__DIR__ . '/wfCommonPasswords.php');
 
 class wfScanEngine {
 	const SCAN_MANUALLY_KILLED = -999;
+	const SCAN_CHECK_INTERVAL = 10; //Seconds
+	
+	private static $scanIsRunning = false; //Indicates that the scan is running in this specific process
 
 	public $api = false;
-	private $dictWords = array();
 	private $forkRequested = false;
+	private $lastCheck = 0;
 
 	//Beginning of serialized properties on sleep
 	/** @var wordfenceHash */
@@ -42,7 +52,7 @@ class wfScanEngine {
 		'unknown' => false
 	);
 	private $userPasswdQueue = "";
-	private $passwdHasIssues = wfIssues::STATUS_SECURE;
+	private $passwdHasIssues = wfIssues::STATE_SECURE;
 	private $suspectedFiles = false; //Files found with the ".suspected" extension
 	private $gsbMultisiteBlogOffset = 0;
 	private $updateCheck = false;
@@ -52,6 +62,7 @@ class wfScanEngine {
 	private $scanMode = wfScanner::SCAN_TYPE_STANDARD;
 	private $pluginsCounted = false;
 	private $themesCounted = false;
+	private $cycleStartTime;
 
 	/**
 	 * @var wfScanner
@@ -71,6 +82,21 @@ class wfScanEngine {
 	private $metrics = array();
 
 	private $checkHowGetIPsRequestTime = 0;
+	
+	/**
+	 * Returns whether or not the Wordfence scan is running. When $inThisProcessOnly is true, it returns true only
+	 * if the scan is running in this process. Otherwise it returns true if the scan is running at all.
+	 * 
+	 * @param bool $inThisProcessOnly
+	 * @return bool
+	 */
+	public static function isScanRunning($inThisProcessOnly = true) {
+		if ($inThisProcessOnly) {
+			return self::$scanIsRunning;
+		}
+		
+		return wfScanner::shared()->isRunning();
+	}
 
 	public static function testForFullPathDisclosure($url = null, $filePath = null) {
 		if ($url === null && $filePath === null) {
@@ -146,8 +172,6 @@ class wfScanEngine {
 		$this->api = new wfAPI($this->apiKey, $this->wp_version);
 		$this->malwarePrefixesHash = $malwarePrefixesHash;
 		$this->coreHashesHash = $coreHashesHash;
-		include(dirname(__FILE__) . '/wfDict.php'); //$dictWords
-		$this->dictWords = $dictWords;
 		$this->scanMode = $scanMode;
 
 		$this->scanController = new wfScanner($scanMode);
@@ -179,8 +203,6 @@ class wfScanEngine {
 	public function __wakeup() {
 		$this->cycleStartTime = time();
 		$this->api = new wfAPI($this->apiKey, $this->wp_version);
-		include(dirname(__FILE__) . '/wfDict.php'); //$dictWords
-		$this->dictWords = $dictWords;
 		$this->scanController = new wfScanner($this->scanMode);
 	}
 
@@ -189,8 +211,9 @@ class wfScanEngine {
 	}
 
 	public function go() {
+		self::$scanIsRunning = true;
 		try {
-			self::checkForKill();
+			self::checkScanStatus();
 			$this->doScan();
 			wfConfig::set('lastScanCompleted', 'ok');
 			wfConfig::set('lastScanFailureType', false);
@@ -210,6 +233,7 @@ class wfScanEngine {
 			if (wfCentral::isConnected()) {
 				wfCentral::updateScanStatus();
 			}
+			self::$scanIsRunning = false;
 		} catch (wfScanEngineDurationLimitException $e) {
 			wfConfig::set('lastScanCompleted', $e->getMessage());
 			wfConfig::set('lastScanFailureType', wfIssues::SCAN_FAILED_DURATION_REACHED);
@@ -221,6 +245,7 @@ class wfScanEngine {
 			$this->submitMetrics();
 
 			wfScanEngine::refreshScanNotification($this->i);
+			self::$scanIsRunning = false;
 			throw $e;
 		} catch (wfScanEngineCoreVersionChangeException $e) {
 			wfConfig::set('lastScanCompleted', $e->getMessage());
@@ -234,6 +259,7 @@ class wfScanEngine {
 			$this->deleteNewIssues();
 
 			wfScanEngine::refreshScanNotification($this->i);
+			self::$scanIsRunning = false;
 			throw $e;
 		} catch (wfScanEngineTestCallbackFailedException $e) {
 			wfConfig::set('lastScanCompleted', $e->getMessage());
@@ -246,6 +272,7 @@ class wfScanEngine {
 			$this->submitMetrics();
 
 			wfScanEngine::refreshScanNotification($this->i);
+			self::$scanIsRunning = false;
 			throw $e;
 		} catch (Exception $e) {
 			if ($e->getCode() != wfScanEngine::SCAN_MANUALLY_KILLED) {
@@ -259,6 +286,7 @@ class wfScanEngine {
 			$this->submitMetrics();
 
 			wfScanEngine::refreshScanNotification($this->i);
+			self::$scanIsRunning = false;
 			throw $e;
 		}
 	}
@@ -275,7 +303,7 @@ class wfScanEngine {
 		if ((time() - $this->startTime) > $timeLimit) {
 			$error = sprintf(
 			/* translators: 1. Time duration. 2. Support URL. */
-				__('The scan time limit of %1$s has been exceeded and the scan will be terminated. This limit can be customized on the options page. <a href="%2$s" target="_blank" rel="noopener noreferrer">Get More Information</a>', 'wordfence'),
+				__('The scan time limit of %1$s has been exceeded and the scan will be terminated. This limit can be customized on the options page. <a href="%2$s" target="_blank" rel="noopener noreferrer">Get More Information<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'),
 				wfUtils::makeDuration($timeLimit),
 				wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_TIME_LIMIT)
 			);
@@ -294,7 +322,6 @@ class wfScanEngine {
 				wfUtils::makeDuration(time() - $this->startTime, true)
 			));
 			if ($this->i->totalIssues > 0) {
-				$this->status(10, 'info', "SUM_FINAL:" . __("Scan interrupted. You have " . $this->i->totalIssues . " new issue" . ($this->i->totalIssues == 1 ? "" : "s") . " to fix. See below."));
 				$this->status(10, 'info', "SUM_FINAL:" . sprintf(
 					/* translators: Number of scan results. */
 						_n(
@@ -322,33 +349,36 @@ class wfScanEngine {
 		}
 	}
 
-	public function shouldFork() {
-		static $lastCheck = 0;
+	private function checkScanStatus() {
+		wfIssues::updateScanStillRunning();
+		$this->checkForCoreVersionChange();
+		self::checkForKill();
+		$this->checkForDurationLimit();
+	}
 
-		if (time() - $this->cycleStartTime > $this->maxExecTime) {
+	public function shouldFork() {
+		$timestamp = time();
+
+		if ($timestamp - $this->cycleStartTime > $this->maxExecTime) {
+			$this->checkScanStatus();
 			return true;
 		}
 
-		if ($lastCheck > time() - $this->maxExecTime) {
+		if ($this->lastCheck > $timestamp - $this->maxExecTime) {
 			return false;
 		}
-		$lastCheck = time();
 
-		$this->checkForCoreVersionChange();
-		wfIssues::updateScanStillRunning();
-		self::checkForKill();
-		$this->checkForDurationLimit();
+		if ($timestamp - $this->lastCheck > self::SCAN_CHECK_INTERVAL)
+			$this->checkScanStatus();
+
+		$this->lastCheck = $timestamp;
 
 		return false;
 	}
 
 	public function forkIfNeeded() {
-		wfIssues::updateScanStillRunning();
-		$this->checkForCoreVersionChange();
-		self::checkForKill();
-		$this->checkForDurationLimit();
-		if (time() - $this->cycleStartTime > $this->maxExecTime) {
-			wordfence::status(4, 'info', __("Forking during hash scan to ensure continuity.", 'wordfence'));
+		if ($this->shouldFork()) {
+			wordfence::status(4, 'info', __("Forking during malware scan to ensure continuity.", 'wordfence'));
 			$this->fork();
 		}
 	}
@@ -413,7 +443,7 @@ class wfScanEngine {
 			$isFork = ($_GET['isFork'] == '1' ? true : false);
 			wfConfig::set('lowResourceScanWaitStep', !wfConfig::get('lowResourceScanWaitStep'));
 			if ($isFork && wfConfig::get('lowResourceScanWaitStep')) {
-				sleep($this->maxExecTime / 2);
+				sleep((int) round($this->maxExecTime / 2));
 				$this->fork(); //exits
 			}
 		}
@@ -438,11 +468,13 @@ class wfScanEngine {
 
 		$peakMemory = wfScan::logPeakMemory();
 		$this->status(2, 'info', sprintf(
-		/* translators: 1. Memory in bytes. 2. Memory in bytes. */
+			/* translators: 1. Bytes of memory. 2. Bytes of memory. */
 			__('Wordfence used %1$s of memory for scan. Server peak memory usage was: %2$s', 'wordfence'),
 			wfUtils::formatBytes($peakMemory - wfScan::$peakMemAtStart),
 			wfUtils::formatBytes($peakMemory)
 		));
+
+		wfScanMonitor::endMonitoring();
 
 		if ($this->isFullScan()) {
 			$this->status(1, 'info', sprintf(
@@ -506,14 +538,14 @@ class wfScanEngine {
 			$result = $this->api->call('check_spam_ip', array(), array(
 				'siteURL' => site_url()
 			));
-			$haveIssues = wfIssues::STATUS_SECURE;
+			$haveIssues = wfIssues::STATE_SECURE;
 			if (!empty($result['haveIssues']) && is_array($result['issues'])) {
 				foreach ($result['issues'] as $issue) {
 					$added = $this->addIssue($issue['type'], wfIssues::SEVERITY_HIGH, $issue['ignoreP'], $issue['ignoreC'], $issue['shortMsg'], $issue['longMsg'], $issue['data']);
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssues = wfIssues::STATUS_PROBLEM;
+						$haveIssues = wfIssues::STATE_PROBLEM;
 					} else if ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC) {
-						$haveIssues = wfIssues::STATUS_IGNORED;
+						$haveIssues = wfIssues::STATE_IGNORED;
 					}
 				}
 			}
@@ -541,7 +573,7 @@ class wfScanEngine {
 		if ($this->scanController->isPremiumScan()) {
 			if (is_multisite()) {
 				global $wpdb;
-				$h = new wordfenceURLHoover($this->apiKey, $this->wp_version, false, true);
+				$h = new wordfenceURLHoover($this->apiKey, $this->wp_version, true);
 				$blogIDs = $wpdb->get_col($wpdb->prepare("SELECT blog_id FROM {$wpdb->blogs} WHERE blog_id > %d ORDER BY blog_id ASC", $this->gsbMultisiteBlogOffset)); //Can't use wp_get_sites or get_sites because they return empty at 10k sites
 				foreach ($blogIDs as $id) {
 					$homeURL = get_home_url($id);
@@ -565,12 +597,12 @@ class wfScanEngine {
 	private function scan_checkGSB_finish() {
 		if ($this->scanController->isPremiumScan()) {
 			if (is_multisite()) {
-				$h = new wordfenceURLHoover($this->apiKey, $this->wp_version, false, true);
+				$h = new wordfenceURLHoover($this->apiKey, $this->wp_version, true);
 				$badURLs = $h->getBaddies();
 				if ($h->errorMsg) {
 					$this->status(4, 'info', sprintf(/* translators: Error message. */ __("Error checking domain blocklists: %s", 'wordfence'), $h->errorMsg));
-					wfIssues::statusEnd($this->statusIDX['checkGSB'], wfIssues::STATUS_FAILED);
-					$this->scanController->completeStage(wfScanner::STAGE_BLACKLIST_CHECK, wfIssues::STATUS_FAILED);
+					wfIssues::statusEnd($this->statusIDX['checkGSB'], wfIssues::STATE_FAILED);
+					$this->scanController->completeStage(wfScanner::STAGE_BLACKLIST_CHECK, wfIssues::STATE_FAILED);
 					return;
 				}
 				$h->cleanup();
@@ -592,7 +624,7 @@ class wfScanEngine {
 				$badURLs = $finalResults;
 			}
 
-			$haveIssues = wfIssues::STATUS_SECURE;
+			$haveIssues = wfIssues::STATE_SECURE;
 			if (is_array($badURLs) && count($badURLs) > 0) {
 				foreach ($badURLs as $id => $badSiteList) {
 					foreach ($badSiteList as $badSite) {
@@ -600,31 +632,7 @@ class wfScanEngine {
 						$badList = $badSite['badList'];
 						$data = array('badURL' => $url);
 
-						if ($badList == 'goog-malware-shavar') {
-							if (is_multisite()) {
-								$shortMsg = sprintf(/* translators: WordPress site ID. */ __('The multisite blog with ID %d is listed on Google\'s Safe Browsing malware list.', 'wordfence'), intval($id));
-								$data['multisite'] = intval($id);
-							} else {
-								$shortMsg = __('Your site is listed on Google\'s Safe Browsing malware list.', 'wordfence');
-							}
-							$longMsg = sprintf(
-							/* translators: 1. URL. 2. URL. */
-								__('The URL %1$s is on the malware list. More info available at <a href="http://safebrowsing.clients.google.com/safebrowsing/diagnostic?site=%2$s&client=googlechrome&hl=en-US" target="_blank" rel="noopener noreferrer">Google Safe Browsing diagnostic page</a>.', 'wordfence'), esc_html($url), urlencode($url));
-							$data['gsb'] = $badList;
-						} else if ($badList == 'googpub-phish-shavar') {
-							if (is_multisite()) {
-								$shortMsg = sprintf(
-								/* translators: WordPress site ID. */
-									__('The multisite blog with ID %d is listed on Google\'s Safe Browsing phishing list.', 'wordfence'), intval($id));
-								$data['multisite'] = intval($id);
-							} else {
-								$shortMsg = __('Your site is listed on Google\'s Safe Browsing phishing list.', 'wordfence');
-							}
-							$longMsg = sprintf(
-							/* translators: 1. URL. 2. URL. */
-								__('The URL %1$s is on the phishing list. More info available at <a href="http://safebrowsing.clients.google.com/safebrowsing/diagnostic?site=%2$s&client=googlechrome&hl=en-US" target="_blank" rel="noopener noreferrer">Google Safe Browsing diagnostic page</a>.', 'wordfence'), esc_html($url), urlencode($url));
-							$data['gsb'] = $badList;
-						} else if ($badList == 'wordfence-dbl') {
+						if ($badList == 'wordfence-dbl') {
 							if (is_multisite()) {
 								$shortMsg = sprintf(
 								/* translators: WordPress site ID. */
@@ -637,7 +645,8 @@ class wfScanEngine {
 							/* translators: URL. */
 								__("The URL %s is on the blocklist.", 'wordfence'), esc_html($url));
 							$data['gsb'] = $badList;
-						} else {
+						}
+						else {
 							if (is_multisite()) {
 								$shortMsg = sprintf(
 								/* translators: WordPress site ID. */
@@ -652,9 +661,9 @@ class wfScanEngine {
 
 						$added = $this->addIssue('checkGSB', wfIssues::SEVERITY_CRITICAL, 'checkGSB', 'checkGSB' . $url, $shortMsg, $longMsg, $data);
 						if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-							$haveIssues = wfIssues::STATUS_PROBLEM;
-						} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-							$haveIssues = wfIssues::STATUS_IGNORED;
+							$haveIssues = wfIssues::STATE_PROBLEM;
+						} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+							$haveIssues = wfIssues::STATE_IGNORED;
 						}
 					}
 				}
@@ -677,7 +686,7 @@ class wfScanEngine {
 			define('WORDFENCE_CHECKHOWGETIPS_TIMEOUT', 30);
 		}
 
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$existing = wfConfig::get('howGetIPs', '');
 		$recommendation = wfConfig::get('detectProxyRecommendation', '');
 		while (empty($recommendation) && (time() - $this->checkHowGetIPsRequestTime) < WORDFENCE_CHECKHOWGETIPS_TIMEOUT) {
@@ -688,18 +697,18 @@ class wfScanEngine {
 
 		if ($recommendation == 'DEFERRED') {
 			//Do nothing
-			$haveIssues = wfIssues::STATUS_SKIPPED;
+			$haveIssues = wfIssues::STATE_SKIPPED;
 		} else if (empty($recommendation)) {
-			$haveIssues = wfIssues::STATUS_FAILED;
+			$haveIssues = wfIssues::STATE_FAILED;
 		} else if ($recommendation == 'UNKNOWN') {
 			$added = $this->addIssue('checkHowGetIPs', wfIssues::SEVERITY_HIGH, 'checkHowGetIPs', 'checkHowGetIPs' . $recommendation . WORDFENCE_VERSION,
 				__("Unable to accurately detect IPs", 'wordfence'),
-				sprintf(/* translators: Support URL. */ __('Wordfence was unable to validate a test request to your website. This can happen if your website is behind a proxy that does not use one of the standard ways to convey the IP of the request or it is unreachable publicly. IP blocking and live traffic information may not be accurate. <a href="%s" target="_blank" rel="noopener noreferrer">Get More Information</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_NOTICE_MISCONFIGURED_HOW_GET_IPS))
+				sprintf(/* translators: Support URL. */ __('Wordfence was unable to validate a test request to your website. This can happen if your website is behind a proxy that does not use one of the standard ways to convey the IP of the request or it is unreachable publicly. IP blocking and live traffic information may not be accurate. <a href="%s" target="_blank" rel="noopener noreferrer">Get More Information<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_NOTICE_MISCONFIGURED_HOW_GET_IPS))
 				, array());
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
+				$haveIssues = wfIssues::STATE_PROBLEM;
 			} else if ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		} else if (!empty($existing) && $existing != $recommendation) {
 			$extraMsg = '';
@@ -717,14 +726,14 @@ class wfScanEngine {
 				__("'How does Wordfence get IPs' is misconfigured", 'wordfence'),
 				sprintf(
 				/* translators: Support URL. */
-					__('A test request to this website was detected on a different value for this setting. IP blocking and live traffic information may not be accurate. <a href="%s" target="_blank" rel="noopener noreferrer">Get More Information</a>', 'wordfence'),
+					__('A test request to this website was detected on a different value for this setting. IP blocking and live traffic information may not be accurate. <a href="%s" target="_blank" rel="noopener noreferrer">Get More Information<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'),
 					wfSupportController::esc_supportURL(wfSupportController::ITEM_NOTICE_MISCONFIGURED_HOW_GET_IPS)
 				) . $extraMsg,
 				array('recommendation' => $recommendation));
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
+				$haveIssues = wfIssues::STATE_PROBLEM;
 			} else if ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		}
 
@@ -737,11 +746,12 @@ class wfScanEngine {
 	}
 
 	private function scan_checkReadableConfig() {
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$status = wfIssues::statusStart(__("Check for publicly accessible configuration files, backup files and logs", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_PUBLIC_FILES);
 
 		$backupFileTests = array(
+			wfCommonBackupFileTest::createFromRootPath('.env'),
 			wfCommonBackupFileTest::createFromRootPath('.user.ini'),
 //			wfCommonBackupFileTest::createFromRootPath('.htaccess'),
 			wfCommonBackupFileTest::createFromRootPath('wp-config.php.bak'),
@@ -789,23 +799,24 @@ class wfScanEngine {
 					$key,
 					sprintf(
 					/* translators: File path. */
-						__('Publicly accessible config, backup, or log file found: %s', 'wordfence'), esc_html($pathFromRoot)),
+						__('Publicly accessible config, backup, or log file found: %s', 'wordfence'), $pathFromRoot),
 					sprintf(
 					/* translators: 1. URL to publicly accessible file. 2. Support URL. */
-						__('<a href="%1$s" target="_blank" rel="noopener noreferrer">%1$s</a> is publicly accessible and may expose source code or sensitive information about your site. Files such as this one are commonly checked for by scanners and should be made inaccessible. Alternately, some can be removed if you are certain your site does not need them. Sites using the nginx web server may need manual configuration changes to protect such files. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn more</a>', 'wordfence'),
+						__('<a href="%1$s" target="_blank" rel="noopener noreferrer">%1$s</a> is publicly accessible and may expose source code or sensitive information about your site. Files such as this one are commonly checked for by scanners and should be made inaccessible. Alternately, some can be removed if you are certain your site does not need them. Sites using the nginx web server may need manual configuration changes to protect such files. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn more<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'),
 						$test->getUrl(),
 						wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PUBLIC_CONFIG)
 					),
 					array(
 						'url'       => $test->getUrl(),
 						'file'      => $pathFromRoot,
+						'realFile'	=> $test->getPath(),
 						'canDelete' => true,
 					)
 				);
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 			}
 		}
@@ -820,7 +831,7 @@ class wfScanEngine {
 			return;
 		}
 
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$status = wfIssues::statusStart(__("Checking if your server discloses the path to the document root", 'wordfence'));
 		$testPage = includes_url() . basename($file);
 
@@ -836,9 +847,9 @@ class wfScanEngine {
 				array('url' => $testPage)
 			);
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_PROBLEM;
+			} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		}
 
@@ -851,7 +862,7 @@ class wfScanEngine {
 		$uploadPaths = wp_upload_dir();
 		$enabled = self::isDirectoryListingEnabled($uploadPaths['baseurl']);
 
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		if ($enabled) {
 			$added = $this->addIssue(
 				'wpscan_directoryListingEnabled',
@@ -865,9 +876,9 @@ class wfScanEngine {
 				)
 			);
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_PROBLEM;
+			} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		}
 		wfIssues::statusEnd($this->statusIDX['wpscan_directoryListingEnabled'], $haveIssues);
@@ -880,14 +891,14 @@ class wfScanEngine {
 			$result = $this->api->call('spamvertize_check', array(), array(
 				'siteURL' => site_url()
 			));
-			$haveIssues = wfIssues::STATUS_SECURE;
+			$haveIssues = wfIssues::STATE_SECURE;
 			if ($result['haveIssues'] && is_array($result['issues'])) {
 				foreach ($result['issues'] as $issue) {
 					$added = $this->addIssue($issue['type'], wfIssues::SEVERITY_CRITICAL, $issue['ignoreP'], $issue['ignoreC'], $issue['shortMsg'], $issue['longMsg'], $issue['data']);
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssues = wfIssues::STATUS_PROBLEM;
-					} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-						$haveIssues = wfIssues::STATUS_IGNORED;
+						$haveIssues = wfIssues::STATE_PROBLEM;
+					} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+						$haveIssues = wfIssues::STATE_IGNORED;
 					}
 				}
 			}
@@ -902,67 +913,95 @@ class wfScanEngine {
 	private function _scannedSkippedPaths() {
 		static $_cache = null;
 		if ($_cache === null) {
-			$base_abspath_relative = array('.htaccess', 'index.php', 'license.txt', 'readme.html', 'wp-activate.php', 'wp-admin', 'wp-app.php', 'wp-blog-header.php', 'wp-comments-post.php', 'wp-config-sample.php', 'wp-content', 'wp-cron.php', 'wp-includes', 'wp-links-opml.php', 'wp-load.php', 'wp-login.php', 'wp-mail.php', 'wp-pass.php', 'wp-register.php', 'wp-settings.php', 'wp-signup.php', 'wp-trackback.php', 'xmlrpc.php', '.well-known', 'cgi-bin');
-			$base_absolute = array();
-			if (defined('WP_CONTENT_DIR') && strlen(WP_CONTENT_DIR)) {
-				$base_absolute[] = WP_CONTENT_DIR;
-			}
-			if (defined('WP_PLUGIN_DIR') && strlen(WP_PLUGIN_DIR)) {
-				$base_absolute[] = WP_PLUGIN_DIR;
-			}
-			if (defined('UPLOADS') && strlen(UPLOADS)) {
-				$base_absolute[] = ABSPATH . UPLOADS; /* UPLOADS is relative to ABSPATH unlike the others */
-			}
-			$baseContents = scandir(ABSPATH);
-			if (!is_array($baseContents)) {
-				throw new Exception(__("Wordfence could not read the contents of your base WordPress directory. This usually indicates your permissions are so strict that your web server can't read your WordPress directory.", 'wordfence'));
-			}
-
-			$scanOutside = $this->scanController->scanOutsideWordPress();
-			if ($scanOutside) {
-				$_cache = array('scanned' => array_merge(array(ABSPATH), $base_absolute), 'skipped' => array());
-				return $_cache;
-			}
-
-			$scanned = array();
-			$skipped = array();
-			foreach ($baseContents as $file) { //Only include base files less than a meg that are files.
-				if ($file == '.' || $file == '..') {
+			$scanPaths = array();
+			$directoryConstants = array(
+				'WP_PLUGIN_DIR' => '/wp-content/plugins',
+				'UPLOADS' => '/wp-content/uploads',
+				'WP_CONTENT_DIR' => '/wp-content',
+			);
+			foreach ($directoryConstants as $constant => $wordpressPath) {
+				if (!defined($constant))
 					continue;
-				}
-				$fullFile = rtrim(ABSPATH, '/') . '/' . $file;
-				if (!wfUtils::fileTooBig($fullFile)) { //Silently ignore files that are too large for the purposes of inclusion in the scan issue
-					if (in_array($file, $base_abspath_relative) || in_array($fullFile, $base_absolute) || (@is_file($fullFile) && @is_readable($fullFile))) {
-						$scanned[] = realpath($fullFile);
-					} else {
-						$skipped[] = $fullFile;
+				$path = constant($constant);
+				if (!empty($path)) {
+					if ($constant === 'UPLOADS')
+						$path = ABSPATH . $path;
+					try {
+						$scanPaths[] = new wfScanPath(
+							ABSPATH,
+							$path,
+							$wordpressPath
+						);
+					}
+					catch (wfInvalidPathException $e) {
+						//Ignore invalid scan paths
+						wordfence::status(4, 'info', sprintf(/* translators: filesystem path */ __("Ignoring invalid scan path: %s", 'wordfence'), $e->getPath()));
 					}
 				}
 			}
-			foreach ($base_absolute as $fullFile) {
-				$realFile = realpath($fullFile);
-				if ($realFile && !in_array($realFile, $scanned)) {
-					$scanned[] = $realFile;
+			$scanPaths[] = new wfScanPath(
+				ABSPATH,
+				ABSPATH,
+				'/',
+				array('.htaccess', 'index.php', 'license.txt', 'readme.html', 'wp-activate.php', 'wp-admin', 'wp-app.php', 'wp-blog-header.php', 'wp-comments-post.php', 'wp-config-sample.php', 'wp-content', 'wp-cron.php', 'wp-includes', 'wp-links-opml.php', 'wp-load.php', 'wp-login.php', 'wp-mail.php', 'wp-pass.php', 'wp-register.php', 'wp-settings.php', 'wp-signup.php', 'wp-trackback.php', 'xmlrpc.php', '.well-known', 'cgi-bin')
+			);
+			if (WF_IS_FLYWHEEL && !empty($_SERVER['DOCUMENT_ROOT'])) {
+				$scanPaths[] = new wfScanPath(
+					ABSPATH,
+					$_SERVER['DOCUMENT_ROOT'],
+					'/../'
+				);
+			}
+			$scanOutside = $this->scanController->scanOutsideWordPress();
+			$entrypoints = array();
+			foreach ($scanPaths as $scanPath) {
+				if (!$scanOutside && $scanPath->hasExpectedFiles()) {
+					try {
+						foreach ($scanPath->getContents() as $fileName) {
+							try {
+								$file = $scanPath->createScanFile($fileName);
+								if (wfUtils::fileTooBig($file->getRealPath()))
+									continue;
+								$entrypoint = new wfScanEntrypoint($file);
+								if ($scanPath->expectsFile($fileName) || wfFileUtils::isReadableFile($file->getRealPath())) {
+									$entrypoint->setIncluded();
+								}
+								$entrypoint->addTo($entrypoints);
+							}
+							catch (wfInvalidPathException $e) {
+								wordfence::status(4, 'info', sprintf(/* translators: filesystem path */ __("Ignoring invalid expected scan file: %s", 'wordfence'), $e->getPath()));
+							}
+						}
+					}
+					catch (wfInaccessibleDirectoryException $e) {
+						throw new Exception(__("Wordfence could not read the content of your WordPress directory. This usually indicates your permissions are so strict that your web server can't read your WordPress directory.", 'wordfence'));
+					}
+				}
+				else {
+					try {
+						$entrypoint = new wfScanEntrypoint($scanPath->createScanFile('/'), true);
+						$entrypoint->addTo($entrypoints);
+					}
+					catch (wfInvalidPathException $e) {
+						wordfence::status(4, 'info', sprintf(/* translators: filesystem path */ __("Ignoring invalid base scan file: %s", 'wordfence'), $e->getPath()));
+					}
 				}
 			}
-			$_cache = array('scanned' => $scanned, 'skipped' => $skipped);
+			$_cache = wfScanEntrypoint::getScannedSkippedFiles($entrypoints);
 		}
 		return $_cache;
 	}
 
 	private function scan_checkSkippedFiles() {
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$status = wfIssues::statusStart(__("Checking for paths skipped due to scan settings", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_SERVER_STATE);
 
 		$paths = $this->_scannedSkippedPaths();
 		if (!empty($paths['skipped'])) {
 			$skippedList = '';
-			foreach ($paths['skipped'] as $index => $fullPath) {
-				$path = esc_html($fullPath);
-				if (strpos($fullPath, ABSPATH) === 0) {
-					$path = '~/' . esc_html(substr($fullPath, strlen(ABSPATH)));
-				}
+			foreach ($paths['skipped'] as $index => $file) {
+				$path = esc_html($file->getDisplayPath());
 
 				if ($index >= 10) {
 					$skippedList .= sprintf(/* translators: Number of paths skipped in scan. */ __(', and %d more.', 'wordfence'), count($paths['skipped']) - 10);
@@ -993,8 +1032,8 @@ class wfScanEngine {
 				sprintf(
 				/* translators: 1. Number of paths skipped in scan. 2. Support URL. 3. List of skipped paths. */
 					_n(
-						'The option "Scan files outside your WordPress installation" is off by default, which means %1$d path and its file(s) will not be scanned for malware or unauthorized changes. To continue skipping this path, you may ignore this issue. Or to start scanning it, enable the option and subsequent scans will include it. Some paths may not be necessary to scan, so this is optional. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn More</a><br><br>The path skipped is %3$s',
-						'The option "Scan files outside your WordPress installation" is off by default, which means %1$d paths and their file(s) will not be scanned for malware or unauthorized changes. To continue skipping these paths, you may ignore this issue. Or to start scanning them, enable the option and subsequent scans will include them. Some paths may not be necessary to scan, so this is optional. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn More</a><br><br>The paths skipped are %3$s',
+						'The option "Scan files outside your WordPress installation" is off by default, which means %1$d path and its file(s) will not be scanned for malware or unauthorized changes. To continue skipping this path, you may ignore this issue. Or to start scanning it, enable the option and subsequent scans will include it. Some paths may not be necessary to scan, so this is optional. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn More<span class="screen-reader-text"> (opens in new tab)</span></a><br><br>The path skipped is %3$s',
+						'The option "Scan files outside your WordPress installation" is off by default, which means %1$d paths and their file(s) will not be scanned for malware or unauthorized changes. To continue skipping these paths, you may ignore this issue. Or to start scanning them, enable the option and subsequent scans will include them. Some paths may not be necessary to scan, so this is optional. <a href="%2$s" target="_blank" rel="noopener noreferrer">Learn More<span class="screen-reader-text"> (opens in new tab)</span></a><br><br>The paths skipped are %3$s',
 						$c,
 						'wordfence'
 					),
@@ -1006,9 +1045,9 @@ class wfScanEngine {
 			);
 
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_PROBLEM;
+			} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		}
 
@@ -1031,7 +1070,7 @@ class wfScanEngine {
 		$knownFilesThemes = $this->getThemes();
 		$this->status(2, 'info', sprintf(/* translators: Number of themes. */ _n("Found %d theme", "Found %d themes", sizeof($knownFilesThemes), 'wordfence'), sizeof($knownFilesThemes)));
 
-		$this->hasher = new wordfenceHash(strlen(ABSPATH), ABSPATH, $includeInKnownFilesScan, $knownFilesThemes, $knownFilesPlugins, $this, wfUtils::hex2bin($this->malwarePrefixesHash), $this->coreHashesHash, $this->scanMode);
+		$this->hasher = new wordfenceHash($includeInKnownFilesScan, $this, wfUtils::hex2bin($this->malwarePrefixesHash), $this->coreHashesHash, $this->scanMode);
 	}
 
 	private function scan_knownFiles_main() {
@@ -1082,23 +1121,23 @@ class wfScanEngine {
 				throw new Exception($this->scanner->errorMsg);
 			}
 			$this->scanner = null;
-			$haveIssues = wfIssues::STATUS_SECURE;
-			$haveIssuesGSB = wfIssues::STATUS_SECURE;
+			$haveIssues = wfIssues::STATE_SECURE;
+			$haveIssuesGSB = wfIssues::STATE_SECURE;
 			foreach ($this->fileContentsResults as $issue) {
 				$this->status(2, 'info', sprintf(/* translators: Scan result description. */ __("Adding issue: %s", 'wordfence'), $issue['shortMsg']));
 				$added = $this->addIssue($issue['type'], $issue['severity'], $issue['ignoreP'], $issue['ignoreC'], $issue['shortMsg'], $issue['longMsg'], $issue['data']);
 
 				if (isset($issue['data']['gsb'])) {
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssuesGSB = wfIssues::STATUS_PROBLEM;
-					} else if ($haveIssuesGSB != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-						$haveIssuesGSB = wfIssues::STATUS_IGNORED;
+						$haveIssuesGSB = wfIssues::STATE_PROBLEM;
+					} else if ($haveIssuesGSB != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+						$haveIssuesGSB = wfIssues::STATE_IGNORED;
 					}
 				} else {
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssues = wfIssues::STATUS_PROBLEM;
-					} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-						$haveIssues = wfIssues::STATUS_IGNORED;
+						$haveIssues = wfIssues::STATE_PROBLEM;
+					} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+						$haveIssues = wfIssues::STATE_IGNORED;
 					}
 				}
 			}
@@ -1117,7 +1156,7 @@ class wfScanEngine {
 	}
 
 	private function scan_suspectedFiles() {
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$status = wfIssues::statusStart(__("Scanning for publicly accessible quarantined files", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_PUBLIC_FILES);
 
@@ -1132,10 +1171,10 @@ class wfScanEngine {
 						wfIssues::SEVERITY_HIGH,
 						$key,
 						$key,
-						sprintf(/* translators: File path. */ __('Publicly accessible quarantined file found: %s', 'wordfence'), esc_html($file)),
+						sprintf(/* translators: File path. */ __('Publicly accessible quarantined file found: %s', 'wordfence'), $file),
 						sprintf(
 						/* translators: URL to publicly accessible file. */
-							__('<a href="%1$s" target="_blank" rel="noopener noreferrer">%1$s</a> is publicly accessible and may expose source code or sensitive information about your site. Files such as this one are commonly checked for by scanners and should be removed or made inaccessible.', 'wordfence'),
+							__('<a href="%1$s" target="_blank" rel="noopener noreferrer">%1$s<span class="screen-reader-text"> (opens in new tab)</span></a> is publicly accessible and may expose source code or sensitive information about your site. Files such as this one are commonly checked for by scanners and should be removed or made inaccessible.', 'wordfence'),
 							$test->getUrl()
 						),
 						array(
@@ -1146,9 +1185,9 @@ class wfScanEngine {
 					);
 
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssues = wfIssues::STATUS_PROBLEM;
-					} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-						$haveIssues = wfIssues::STATUS_IGNORED;
+						$haveIssues = wfIssues::STATE_PROBLEM;
+					} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+						$haveIssues = wfIssues::STATE_IGNORED;
 					}
 				}
 			}
@@ -1198,12 +1237,12 @@ class wfScanEngine {
 			$row = $wfdb->querySingleRec("select ID, post_title, post_type, post_date, post_content from {$table} where ID = %d", $postID);
 			$found = $this->hoover->hoover($blogID . '-' . $row['ID'], $row['post_title'] . ' ' . $row['post_content'], wordfenceURLHoover::standardExcludedHosts());
 			$this->scanController->incrementSummaryItem(wfScanner::SUMMARY_SCANNED_URLS, $found);
-			if (preg_match('/(?:<[\s\n\r\t]*script[\r\s\n\t]+.*>|<[\s\n\r\t]*meta.*refresh)/i', $row['post_title'])) {
+			if (preg_match('/(?:<\s*script[^>]*>|<\s*meta.*refresh)/i', $row['post_title'])) {
 				$this->addIssue(
 					'postBadTitle',
 					wfIssues::SEVERITY_HIGH,
-					$row['ID'],
-					md5($row['post_title']),
+					'postBadTitle-' . $blogID . '-' . $row['ID'],
+					'postBadTitle-' . $blogID . '-' . $row['ID'] . '-' . md5(wfUtils::ifnull($row['post_title'])),
 					__("Post title contains suspicious code", 'wordfence'),
 					__("This post contains code that is suspicious. Please check the title of the post and confirm that the code in the title is not malicious.", 'wordfence'),
 					array(
@@ -1236,7 +1275,7 @@ class wfScanEngine {
 			throw new Exception($this->hoover->errorMsg);
 		}
 		$this->hoover->cleanup();
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		foreach ($hooverResults as $idString => $hresults) {
 			$arr = explode('-', $idString);
 			$blogID = $arr[0];
@@ -1245,7 +1284,7 @@ class wfScanEngine {
 			$blog = null;
 			$post = null;
 			foreach ($hresults as $result) {
-				if ($result['badList'] != 'goog-malware-shavar' && $result['badList'] != 'googpub-phish-shavar' && $result['badList'] != 'wordfence-dbl') {
+				if ($result['badList'] != 'wordfence-dbl') {
 					continue; //A list type that may be new and the plugin has not been upgraded yet.
 				}
 
@@ -1260,35 +1299,13 @@ class wfScanEngine {
 					$uctype = ucfirst($type);
 					$postDate = $post['post_date'];
 					$title = $post['post_title'];
-					$contentMD5 = md5($post['post_content']);
+					$contentMD5 = md5(wfUtils::ifnull($post['post_content']));
 				}
 
-				if ($result['badList'] == 'goog-malware-shavar') {
-					$shortMsg = sprintf(
-					/* translators: 1. WordPress Post type. 2. URL. */
-						__('%1$s contains a suspected malware URL: %2$s', 'wordfence'),
-						$uctype,
-						esc_html($title)
-					);
+				if ($result['badList'] == 'wordfence-dbl') {
+					$shortMsg = sprintf(/* translators: 1. WordPress Post type. 2. URL. */ __('%1$s contains a suspected malware URL: %2$s', 'wordfence'), $uctype, $title);
 					$longMsg = sprintf(
-					/* translators: 1. WordPress Post type. 2. URL. 3. URL. */
-						__('This %1$s contains a suspected malware URL listed on Google\'s list of malware sites. The URL is: %2$s - More info available at <a href="http://safebrowsing.clients.google.com/safebrowsing/diagnostic?site=%3$s&client=googlechrome&hl=en-US" target="_blank" rel="noopener noreferrer">Google Safe Browsing diagnostic page</a>.', 'wordfence'),
-						esc_html($type),
-						esc_html($result['URL']),
-						urlencode($result['URL'])
-					);
-				} else if ($result['badList'] == 'googpub-phish-shavar') {
-					$shortMsg = sprintf(/* translators: 1. WordPress Post type. 2. URL. */ __('%1$s contains a suspected phishing site URL: %2$s', 'wordfence'), $uctype, esc_html($title));
-					$longMsg = sprintf(
-					/* translators: 1. WordPress Post type. 2. URL. */
-						__('This %1$s contains a URL that is a suspected phishing site that is currently listed on Google\'s list of known phishing sites. The URL is: %2$s', 'wordfence'),
-						esc_html($type),
-						esc_html($result['URL'])
-					);
-				} else if ($result['badList'] == 'wordfence-dbl') {
-					$shortMsg = sprintf(/* translators: 1. WordPress Post type. 2. URL. */ __('%1$s contains a suspected malware URL: %2$s', 'wordfence'), $uctype, esc_html($title));
-					$longMsg = sprintf(
-					/* translators: 1. WordPress Post type. 2. URL. */
+					/* translators: 1. WordPress post type. 2. URL. */
 						__('This %1$s contains a URL that is currently listed on Wordfence\'s domain blocklist. The URL is: %2$s', 'wordfence'),
 						esc_html($type),
 						esc_html($result['URL'])
@@ -1302,8 +1319,8 @@ class wfScanEngine {
 				if (is_multisite()) {
 					switch_to_blog($blogID);
 				}
-				$ignoreP = $idString;
-				$ignoreC = $idString . $contentMD5;
+				$ignoreP = 'postBadURL-' . $idString;
+				$ignoreC = 'postBadURL-' . $idString . $contentMD5;
 				$added = $this->addIssue('postBadURL', wfIssues::SEVERITY_HIGH, $ignoreP, $ignoreC, $shortMsg, $longMsg, array(
 					'postID'       => $postID,
 					'badURL'       => $result['URL'],
@@ -1319,9 +1336,9 @@ class wfScanEngine {
 					'blog_id'      => $blogID
 				));
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 				if (is_multisite()) {
 					restore_current_blog();
@@ -1342,7 +1359,7 @@ class wfScanEngine {
 		$blogsToScan = self::getBlogsToScan('comments');
 		$wfdb = new wfDB();
 		foreach ($blogsToScan as $blog) {
-			$q1 = $wfdb->querySelect("select comment_ID from " . $blog['table'] . " where comment_approved=1");
+			$q1 = $wfdb->querySelect("select comment_ID from " . $blog['table'] . " where comment_approved=1 and not comment_type = 'order_note'");
 			foreach ($q1 as $idRow) {
 				$this->scanQueue .= pack('LL', $blog['blog_id'], $idRow['comment_ID']);
 			}
@@ -1383,7 +1400,7 @@ class wfScanEngine {
 			throw new Exception($this->hoover->errorMsg);
 		}
 		$this->hoover->cleanup();
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		foreach ($hooverResults as $idString => $hresults) {
 			$arr = explode('-', $idString);
 			$blogID = $arr[0];
@@ -1391,7 +1408,7 @@ class wfScanEngine {
 			$blog = null;
 			$comment = null;
 			foreach ($hresults as $result) {
-				if ($result['badList'] != 'goog-malware-shavar' && $result['badList'] != 'googpub-phish-shavar' && $result['badList'] != 'wordfence-dbl') {
+				if ($result['badList'] != 'wordfence-dbl') {
 					continue; //A list type that may be new and the plugin has not been upgraded yet.
 				}
 
@@ -1406,29 +1423,10 @@ class wfScanEngine {
 					$uctype = ucfirst($type);
 					$author = $comment['comment_author'];
 					$date = $comment['comment_date'];
-					$contentMD5 = md5($comment['comment_content'] . $comment['comment_author'] . $comment['comment_author_url']);
+					$contentMD5 = md5(wfUtils::ifnull($comment['comment_content'] . $comment['comment_author'] . $comment['comment_author_url']));
 				}
 
-				if ($result['badList'] == 'goog-malware-shavar') {
-					$shortMsg = sprintf(
-					/* translators: 1. WordPress post type. 2. WordPress author username. */
-						__('%1$s with author %2$s contains a suspected malware URL.', 'wordfence'), $uctype, esc_html($author));
-					$longMsg = sprintf(
-					/* translators: 1. WordPress post type. 2. URL. 3. URL. */
-						__('This %$1s contains a suspected malware URL listed on Google\'s list of malware sites. The URL is: %2$s - More info available at <a href="http://safebrowsing.clients.google.com/safebrowsing/diagnostic?site=%3$s&client=googlechrome&hl=en-US" target="_blank" rel="noopener noreferrer">Google Safe Browsing diagnostic page</a>.', 'wordfence'),
-						esc_html($type),
-						esc_html($result['URL']),
-						urlencode($result['URL'])
-					);
-				} else if ($result['badList'] == 'googpub-phish-shavar') {
-					$shortMsg = sprintf(/* translators: WordPress post type. */ __("%s contains a suspected phishing site URL.", 'wordfence'), $uctype);
-					$longMsg = sprintf(
-					/* translators: 1. WordPress post type. 2. URL. */
-						__('This %1$s contains a URL that is a suspected phishing site that is currently listed on Google\'s list of known phishing sites. The URL is: %2$s', 'wordfence'),
-						esc_html($type),
-						esc_html($result['URL'])
-					);
-				} else if ($result['badList'] == 'wordfence-dbl') {
+				if ($result['badList'] == 'wordfence-dbl') {
 					$shortMsg = sprintf(/* translators: URL. */ __("%s contains a suspected malware URL.", 'wordfence'), $uctype);
 					$longMsg = sprintf(
 					/* translators: 1. WordPress post type. 2. URL. */
@@ -1442,8 +1440,8 @@ class wfScanEngine {
 					switch_to_blog($blogID);
 				}
 
-				$ignoreP = $idString;
-				$ignoreC = $idString . '-' . $contentMD5;
+				$ignoreP = 'commentBadURL-' . $idString;
+				$ignoreC = 'commentBadURL-' . $idString . '-' . $contentMD5;
 				$added = $this->addIssue('commentBadURL', wfIssues::SEVERITY_LOW, $ignoreP, $ignoreC, $shortMsg, $longMsg, array(
 					'commentID'       => $commentID,
 					'badURL'          => $result['URL'],
@@ -1458,9 +1456,9 @@ class wfScanEngine {
 					'blog_id'         => $blogID
 				));
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 
 				if (is_multisite()) {
@@ -1562,11 +1560,12 @@ class wfScanEngine {
 	private function scan_passwds_init() {
 		$this->statusIDX['passwds'] = wfIssues::statusStart(__('Scanning for weak passwords', 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_PASSWORD_STRENGTH);
+		
 		global $wpdb;
 		$counter = 0;
 		$query = "select ID from " . $wpdb->users;
 		$dbh = $wpdb->dbh;
-		$useMySQLi = (is_object($dbh) && $wpdb->use_mysqli && wfConfig::get('allowMySQLi', true) && WORDFENCE_ALLOW_DIRECT_MYSQLI);
+		$useMySQLi = wfUtils::useMySQLi();
 		if ($useMySQLi) { //If direct-access MySQLi is available, we use it to minimize the memory footprint instead of letting it fetch everything into an array first
 			$result = $dbh->query($query);
 			if (!is_object($result)) {
@@ -1609,10 +1608,10 @@ class wfScanEngine {
 			$this->userPasswdQueue = substr($this->userPasswdQueue, 4);
 			$state = $this->scanUserPassword($userID);
 			$this->scanController->incrementSummaryItem(wfScanner::SUMMARY_SCANNED_USERS);
-			if ($state == wfIssues::STATUS_PROBLEM) {
-				$this->passwdHasIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($this->passwdHasIssues != wfIssues::STATUS_PROBLEM && $state == wfIssues::STATUS_IGNORED) {
-				$this->passwdHasIssues = wfIssues::STATUS_IGNORED;
+			if ($state == wfIssues::STATE_PROBLEM) {
+				$this->passwdHasIssues = wfIssues::STATE_PROBLEM;
+			} else if ($this->passwdHasIssues != wfIssues::STATE_PROBLEM && $state == wfIssues::STATE_IGNORED) {
+				$this->passwdHasIssues = wfIssues::STATE_IGNORED;
 			}
 
 			$this->forkIfNeeded();
@@ -1625,10 +1624,9 @@ class wfScanEngine {
 	}
 
 	public function scanUserPassword($userID) {
+		$haveIssues = wfIssues::STATE_SECURE;
 		$suspended = wp_suspend_cache_addition();
 		wp_suspend_cache_addition(true);
-		require_once(ABSPATH . 'wp-includes/class-phpass.php');
-		$passwdHasher = new PasswordHash(8, TRUE);
 		$userDat = get_userdata($userID);
 		if ($userDat === false) {
 			wordfence::status(2, 'error', sprintf(/* translators: WordPress user ID. */ __("Could not get username for user with ID %d when checking password strength.", 'wordfence'), $userID));
@@ -1641,13 +1639,29 @@ class wfScanEngine {
 				$userDat->user_login,
 				$userID
 			) . (function_exists('memory_get_usage') ? " (Mem:" . sprintf('%.1f', memory_get_usage(true) / (1024 * 1024)) . "M)" : ""));
-		$highCap = $this->highestCap($userDat->wp_capabilities);
-		if ($this->isEditor($userDat->wp_capabilities)) {
+		$capabilities = $userDat->get_role_caps();
+		$highCap = $this->highestCap($capabilities);
+		$isAdmin = $highCap === "administrator";
+		// bcrypt takes significantly longer than md5 to check so it's impractical to check the extended list
+		$usesBcrypt = strpos($userDat->user_pass, '$wp') === 0;
+		$emailLocalPart = explode("@", $userDat->user_email, 2)[0];
+		$words = [
+			$userDat->user_login => true,
+			$userDat->user_email => true,
+			$emailLocalPart => true
+		];
+		if ($usesBcrypt && !$isAdmin) {
+			$this->status(10, 'info', sprintf(/* translators: WordPress username. */ __('Skipping password scan for non-admin user %s with bcrypt password', 'wordfence'), $userDat->user_login));
+			// When using bcrypt, only admins are checked
+			return $haveIssues;
+		}
+		if ($isAdmin || $this->isEditor($capabilities)) {
+			wfCommonPasswords::addToKeyedList($words, !$usesBcrypt);
 			$shortMsg = sprintf(
 			/* translators: 1. WordPress username. 2. WordPress capability. */
 				__('User "%1$s" with "%2$s" access has an easy password.', 'wordfence'),
-				esc_html($userDat->user_login),
-				esc_html($highCap)
+				$userDat->user_login,
+				$highCap
 			);
 			$longMsg = sprintf(
 			/* translators: WordPress capability. */
@@ -1655,18 +1669,16 @@ class wfScanEngine {
 				esc_html($highCap)
 			);
 			$level = wfIssues::SEVERITY_CRITICAL;
-			$words = $this->dictWords;
-		} else {
+		}
+		else {
 			$shortMsg = sprintf(
 			/* translators: WordPress username. */
-				__("User \"%s\" with 'subscriber' access has a very easy password.", 'wordfence'), esc_html($userDat->user_login));
+				__("User \"%s\" with 'subscriber' access has a very easy password.", 'wordfence'), $userDat->user_login);
 			$longMsg = __("A user with 'subscriber' access has a password that is very easy to guess. Please either change it or ask the user to change their password.", 'wordfence');
 			$level = wfIssues::SEVERITY_HIGH;
-			$words = array($userDat->user_login);
 		}
-		$haveIssues = wfIssues::STATUS_SECURE;
-		for ($i = 0; $i < sizeof($words); $i++) {
-			if ($passwdHasher->CheckPassword($words[$i], $userDat->user_pass)) {
+		foreach (array_keys($words) as $word) {
+			if (wp_check_password($word, $userDat->user_pass, $userDat->ID)) {
 				$this->status(2, 'info', sprintf(/* translators: Scan result description. */ __('Adding issue %s', 'wordfence'), $shortMsg));
 				$added = $this->addIssue('easyPassword', $level, $userDat->ID, $userDat->ID . '-' . $userDat->user_pass, $shortMsg, $longMsg, array(
 					'ID'           => $userDat->ID,
@@ -1677,9 +1689,9 @@ class wfScanEngine {
 					'editUserLink' => wfUtils::editUserLink($userDat->ID)
 				));
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 				break;
 			}
@@ -1688,45 +1700,18 @@ class wfScanEngine {
 		wp_suspend_cache_addition($suspended);
 		return $haveIssues;
 	}
-
-	/*
-	private function scan_sitePages(){
-		if(is_multisite()){ return; } //Multisite not supported by this function yet
-		$this->statusIDX['sitePages'] = wordfence::statusStart("Scanning externally for malware");
-		$resp = wp_remote_get(site_url());
-		if(is_array($resp) && isset($resp['body']) && strlen($rep['body']) > 0){
-			$this->hoover = new wordfenceURLHoover($this->apiKey, $this->wp_version);
-			$this->hoover->hoover(1, $rep['body']);
-			$hooverResults = $this->hoover->getBaddies();
-			if($this->hoover->errorMsg){
-				wordfence::statusEndErr();
-				throw new Exception($this->hoover->errorMsg);
-			}
-			$badURLs = array();
-			foreach($hooverResults as $idString => $hresults){
-				foreach($hresults as $result){
-					if(! in_array($result['URL'], $badURLs)){
-						$badURLs[] = $result['URL'];
-					}
-				}
-			}
-			if(sizeof($badURLs) > 0){
-				$this->addIssue('badSitePage', 1, 'badSitePage1', 'badSitePage1', "Your home page contains a malware URL");
-			}
-		}
-	}
-	*/
+	
 	private function scan_diskSpace() {
 		$this->statusIDX['diskSpace'] = wfIssues::statusStart(__('Scanning to check available disk space', 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_SERVER_STATE);
 		wfUtils::errorsOff();
-		$total = function_exists('disk_total_space')?@disk_total_space('.'):false;
-		$free = function_exists('disk_free_space')?@disk_free_space('.'):false; //Normally false if unreadable but can return 0 on some hosts even when there's space available
+		$total = wfUtils::funcEnabled('disk_total_space') ? disk_total_space('.') : false;
+		$free = wfUtils::funcEnabled('disk_free_space') ? disk_free_space('.') : false; //Normally false if unreadable but can return 0 on some hosts even when there's space available
 		wfUtils::errorsOn();
 		if (!$total || !$free) {
 			$this->status(2, 'info', __('Unable to access available disk space information', 'wordfence'));
-			wfIssues::statusEnd($this->statusIDX['diskSpace'], wfIssues::STATUS_SECURE);
-			$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, wfIssues::STATUS_SECURE);
+			wfIssues::statusEnd($this->statusIDX['diskSpace'], wfIssues::STATE_SECURE);
+			$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, wfIssues::STATE_SECURE);
 			return;
 		}
 
@@ -1744,11 +1729,11 @@ class wfScanEngine {
 		} else if ($freeMegs < 20) {
 			$level = wfIssues::SEVERITY_HIGH;
 		} else {
-			wfIssues::statusEnd($this->statusIDX['diskSpace'], wfIssues::STATUS_SECURE);
-			$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, wfIssues::STATUS_SECURE);
+			wfIssues::statusEnd($this->statusIDX['diskSpace'], wfIssues::STATE_SECURE);
+			$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, wfIssues::STATE_SECURE);
 			return;
 		}
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$added = $this->addIssue('diskSpace',
 			$level,
 			'diskSpace',
@@ -1758,9 +1743,9 @@ class wfScanEngine {
 			array('spaceLeft' => wfUtils::formatBytes($free))
 		);
 		if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-			$haveIssues = wfIssues::STATUS_PROBLEM;
-		} else if ($haveIssues != wfIssues::STATUS_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-			$haveIssues = wfIssues::STATUS_IGNORED;
+			$haveIssues = wfIssues::STATE_PROBLEM;
+		} else if ($haveIssues != wfIssues::STATE_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+			$haveIssues = wfIssues::STATE_IGNORED;
 		}
 		wfIssues::statusEnd($this->statusIDX['diskSpace'], $haveIssues);
 		$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, $haveIssues);
@@ -1770,7 +1755,7 @@ class wfScanEngine {
 		$this->statusIDX['wafStatus'] = wfIssues::statusStart(__('Checking Web Application Firewall status', 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_SERVER_STATE);
 
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 		$added = false;
 		$firewall = new wfFirewall();
 		if (wfConfig::get('waf_status') !== $firewall->firewallMode() && $firewall->firewallMode() == wfFirewall::FIREWALL_MODE_DISABLED) {
@@ -1779,15 +1764,15 @@ class wfScanEngine {
 				'wafStatus',
 				'wafStatus' . $firewall->firewallMode(),
 				__('Web Application Firewall is disabled', 'wordfence'),
-				sprintf(/* translators: Support URL. */ __('Wordfence\'s Web Application Firewall has been unexpectedly disabled. If you see a notice at the top of the Wordfence admin pages that says "The Wordfence Web Application Firewall cannot run," click the link in that message to rebuild the configuration. If this does not work, you may need to fix file permissions. <a href="%s" target="_blank" rel="noopener noreferrer">More Details</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_WAF_DISABLED)),
+				sprintf(/* translators: Support URL. */ __('Wordfence\'s Web Application Firewall has been unexpectedly disabled. If you see a notice at the top of the Wordfence admin pages that says "The Wordfence Web Application Firewall cannot run," click the link in that message to rebuild the configuration. If this does not work, you may need to fix file permissions. <a href="%s" target="_blank" rel="noopener noreferrer">More Details<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_WAF_DISABLED)),
 				array('wafStatus' => $firewall->firewallMode(), 'wafStatusDisplay' => $firewall->displayText())
 			);
 		}
 
 		if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-			$haveIssues = wfIssues::STATUS_PROBLEM;
-		} else if ($haveIssues != wfIssues::STATUS_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-			$haveIssues = wfIssues::STATUS_IGNORED;
+			$haveIssues = wfIssues::STATE_PROBLEM;
+		} else if ($haveIssues != wfIssues::STATE_SECURE && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+			$haveIssues = wfIssues::STATE_IGNORED;
 		}
 		wfIssues::statusEnd($this->statusIDX['wafStatus'], $haveIssues);
 		$this->scanController->completeStage(wfScanner::STAGE_SERVER_STATE, $haveIssues);
@@ -1798,12 +1783,10 @@ class wfScanEngine {
 		$this->scanController->startStage(wfScanner::STAGE_VULNERABILITY_SCAN);
 
 		$this->updateCheck = new wfUpdateCheck();
-		if ($this->isFullScan()) {
-			$this->updateCheck->checkAllUpdates(false);
-			$this->updateCheck->checkAllVulnerabilities();
-		} else {
-			$this->updateCheck->checkAllUpdates();
-		}
+		$this->updateCheck->checkCoreVulnerabilities();
+		$this->updateCheck->checkPluginVulnerabilities();
+		$this->updateCheck->checkThemeVulnerabilities();
+		$this->updateCheck->checkAllUpdates(!$this->isFullScan());
 
 		foreach ($this->updateCheck->getPluginSlugs() as $slug) {
 			$this->pluginRepoStatus[$slug] = false;
@@ -1830,81 +1813,201 @@ class wfScanEngine {
 
 		foreach ($this->pluginRepoStatus as $slug => $status) {
 			if ($status === false) {
-				$result = plugins_api('plugin_information', array(
-					'slug'   => $slug,
-					'fields' => array(
-						'short_description' => false,
-						'description'       => false,
-						'sections'          => false,
-						'tested'            => true,
-						'requires'          => true,
-						'rating'            => false,
-						'ratings'           => false,
-						'downloaded'        => false,
-						'downloadlink'      => false,
-						'last_updated'      => true,
-						'added'             => false,
-						'tags'              => false,
-						'compatibility'     => true,
-						'homepage'          => true,
-						'versions'          => false,
-						'donate_link'       => false,
-						'reviews'           => false,
-						'banners'           => false,
-						'icons'             => false,
-						'active_installs'   => false,
-						'group'             => false,
-						'contributors'      => false,
-					),
-				));
-				unset($result->versions);
-				unset($result->screenshots);
-				$this->pluginRepoStatus[$slug] = $result;
+				try {
+					$result = plugins_api('plugin_information', array(
+						'slug'   => $slug,
+						'fields' => array(
+							'short_description' => false,
+							'description'       => false,
+							'sections'          => false,
+							'tested'            => true,
+							'requires'          => true,
+							'rating'            => false,
+							'ratings'           => false,
+							'downloaded'        => false,
+							'downloadlink'      => false,
+							'last_updated'      => true,
+							'added'             => false,
+							'tags'              => false,
+							'compatibility'     => true,
+							'homepage'          => true,
+							'versions'          => false,
+							'donate_link'       => false,
+							'reviews'           => false,
+							'banners'           => false,
+							'icons'             => false,
+							'active_installs'   => false,
+							'group'             => false,
+							'contributors'      => false,
+						),
+					));
+					unset($result->versions);
+					unset($result->screenshots);
+					$this->pluginRepoStatus[$slug] = $result;
+				}
+				catch (Exception $e) {
+					error_log(sprintf('Caught exception while attempting to refresh update status for slug %s: %s', $slug, $e->getMessage()));
+					$this->pluginRepoStatus[$slug] = false;
+					wfConfig::set(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_KEY, sprintf('%s [%s]', $e->getMessage(), $slug), false);
+					wfConfig::set(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_SLUG_KEY, $slug, false);
+				}
+				catch (Throwable $t) {
+					error_log(sprintf('Caught error while attempting to refresh update status for slug %s: %s', $slug, $t->getMessage()));
+					$this->pluginRepoStatus[$slug] = false;
+					wfConfig::set(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_KEY, sprintf('%s [%s]', $t->getMessage(), $slug), false);
+					wfConfig::set(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_SLUG_KEY, $slug, false);
+				}
 
 				$this->forkIfNeeded();
 			}
 		}
 	}
 
+	private static function get_cvss_metrics($record) {
+		$vector = $record["cvssVector"];
+		$metrics = [];
+		if (!is_string($vector))
+			return $metrics;
+		$components = explode("/", $vector);
+		foreach ($components as $component) {
+			$pair = explode(":", $component, 2);
+			if (count($pair) == 2) {
+				$metrics[$pair[0]] = $pair[1];
+			}
+		}
+		return $metrics;
+	}
+
+	private static function get_record_severity($record) {
+		if (isset($record["vulnerable"]) && !$record["vulnerable"])
+			return wfIssues::SEVERITY_MEDIUM;
+		$metrics = self::get_cvss_metrics($record);
+		// Vulnerabilities with high attack complexity or privileges required can be downgraded
+		if ($metrics["AC"] == "H" || $metrics["PR"] == "H")
+			return wfIssues::SEVERITY_HIGH;
+		return wfIssues::SEVERITY_CRITICAL;
+	}
+
 	private function scan_oldVersions_finish() {
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 
 		if (!$this->isFullScan()) {
-			$this->deleteNewIssues(array('wfUpgrade', 'wfPluginUpgrade', 'wfThemeUpgrade'));
+			$this->deleteNewIssues(array('wfUpgradeError', 'wfUpgrade', 'wfPluginUpgrade', 'wfThemeUpgrade'));
+		}
+		
+		if ($lastError = wfConfig::get(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_KEY)) {
+			$lastSlug = wfConfig::get(wfUpdateCheck::LAST_UPDATE_CHECK_ERROR_SLUG_KEY);
+			$longMsg = sprintf(/* translators: error message. */ __("The update check performed during the scan encountered an error: %s", 'wordfence'), esc_html($lastError));
+			if ($lastSlug === false) {
+				$longMsg .= ' ' . __('Wordfence cannot detect if the installed plugins and themes are up to date. This might be caused by a PHP compatibility issue in one or more plugins/themes.', 'wordfence');
+			}
+			else {
+				$longMsg .= ' ' . __('Wordfence cannot detect if this plugin/theme is up to date. This might be caused by a PHP compatibility issue in the plugin.', 'wordfence');
+			}
+			$longMsg .= ' ' . sprintf(
+				/* translators: Support URL. */
+					__('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_UPDATE_CHECK_FAILED));
+			
+			$ignoreKey = ($lastSlug === false ? 'wfUpgradeErrorGeneral' : sprintf('wfUpgradeError-%s', $lastSlug));
+			
+			$added = $this->addIssue(
+				'wfUpgradeError',
+				wfIssues::SEVERITY_MEDIUM,
+				$ignoreKey,
+				$ignoreKey,
+				($lastSlug === false ? __("Update Check Encountered Error", 'wordfence') : sprintf(/* translators: plugin/theme slug. */ __("Update Check Encountered Error on '%s'", 'wordfence'), $lastSlug)),
+				$longMsg,
+				array()
+			);
+			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
+				$haveIssues = wfIssues::STATE_PROBLEM;
+			}
+			else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+				$haveIssues = wfIssues::STATE_IGNORED;
+			}
 		}
 
 		// WordPress core updates needed
 		if ($this->updateCheck->needsCoreUpdate()) {
-			$added = $this->addIssue(
-				'wfUpgrade',
-				wfIssues::SEVERITY_HIGH,
-				'wfUpgrade' . $this->updateCheck->getCoreUpdateVersion(),
-				'wfUpgrade' . $this->updateCheck->getCoreUpdateVersion(),
-				__("Your WordPress version is out of date", 'wordfence'),
-				sprintf(/* translators: Software version. */ __("WordPress version %s is now available. Please upgrade immediately to get the latest security updates from WordPress.", 'wordfence'), esc_html($this->updateCheck->getCoreUpdateVersion())),
-				array(
-					'currentVersion' => $this->wp_version,
-					'newVersion'     => $this->updateCheck->getCoreUpdateVersion(),
-				)
-			);
-			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+			$updateVersion = $this->updateCheck->getCoreUpdateVersion();
+			$severity = wfIssues::SEVERITY_HIGH;
+			$shortMsg = __("Your WordPress version is out of date", 'wordfence');
+			$longMsg = sprintf(/* translators: Software version. */ __("WordPress version %s is now available. Please upgrade immediately to get the latest security updates from WordPress.", 'wordfence'), esc_html($updateVersion));
+			
+			$currentVulnerable = $this->updateCheck->isCoreVulnerable('current');
+			$edgeVulnerable = $this->updateCheck->isCoreVulnerable('edge');
+			if ($this->updateCheck->coreUpdatePatchAvailable()) { //Non-edge branch with available backported update
+				$updateVersion = $this->updateCheck->getCoreUpdatePatchVersion();
+				$patchVulnerable = $this->updateCheck->isCoreVulnerable('patch');
+				if (!$currentVulnerable && !$patchVulnerable) { //Non-edge branch, neither the current version or patch version have a known vulnerability
+					$severity = wfIssues::SEVERITY_MEDIUM;
+					$longMsg = sprintf(/* translators: Software version. */ __("WordPress version %s is now available for your site's current branch. Please upgrade immediately to get the latest fixes and compatibility updates from WordPress.", 'wordfence'), esc_html($updateVersion));
+				}
+				else if ($currentVulnerable && !$patchVulnerable) { //Non-edge branch, current version is vulnerable but patch version is not
+					$longMsg = sprintf(/* translators: Software version. */ __("WordPress version %s is now available for your site's current branch. Please upgrade immediately to get the latest security updates from WordPress.", 'wordfence'), esc_html($updateVersion));
+					//keep existing $severity already set
+				}
+				else { //Non-edge branch, unpatched vulnerability -- shift recommendation from patch update to edge update
+					$updateVersion = $this->updateCheck->getCoreUpdateVersion();
+					//keep existing $severity and $longMsg already set
+				}
+			}
+			else { //Edge branch or newest version of an older branch
+				if (!$currentVulnerable && !$edgeVulnerable) { //Neither the current version or edge version have a known vulnerability
+					if ($this->updateCheck->getCoreEarlierBranch()) { //Update available on the edge branch, but the older branch in current use is up-to-date for its patches
+						$severity = wfIssues::SEVERITY_LOW;
+					}
+					else {
+						$severity = wfIssues::SEVERITY_MEDIUM;
+					}
+					$longMsg = sprintf(/* translators: Software version. */ __("WordPress version %s is now available. Please upgrade immediately to get the latest fixes and compatibility updates from WordPress.", 'wordfence'), esc_html($updateVersion));
+				}
+				//else vulnerability fixed or unpatched vulnerability, keep the existing values already set
+			}
+			
+			$longMsg .= ' <a href="' . wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_CORE_UPGRADE) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Learn more', 'wordfence') . '<span class="screen-reader-text"> (opens in new tab)</span></a>';
+			
+			if ($updateVersion) {
+				$added = $this->addIssue(
+					'wfUpgrade',
+					$severity,
+					'wfUpgrade' . $updateVersion,
+					'wfUpgrade' . $updateVersion,
+					$shortMsg,
+					$longMsg,
+					array(
+						'currentVersion' => $this->wp_version,
+						'newVersion'     => $updateVersion,
+					)
+				);
+				
+				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
+				}
 			}
 		}
 
 		$allPlugins = $this->updateCheck->getAllPlugins();
 
+		if (wordfence::hasWordfenceAssistant($allPlugins)) {
+			$key = "wfAssistantPresent";
+			$added = $this->addIssue(
+				$key,
+				wfIssues::SEVERITY_LOW,
+				$key,
+				$key,
+				__("Wordfence Assistant is currently installed and is not needed unless instructed by Wordfence support", "wordfence"),
+				__("The Wordfence Assistant plugin is currently installed. It should only be retained during use and should be removed once it's no longer needed.", "wordfence"),
+				[]
+			);
+		}
+
 		// Plugin updates needed
 		if (count($this->updateCheck->getPluginUpdates()) > 0) {
 			foreach ($this->updateCheck->getPluginUpdates() as $plugin) {
-				$severity = wfIssues::SEVERITY_CRITICAL;
-				if (isset($plugin['vulnerable'])) {
-					if (!$plugin['vulnerable']) {
-						$severity = wfIssues::SEVERITY_MEDIUM;
-					}
-				}
+				$severity = self::get_record_severity($plugin);
 				$key = 'wfPluginUpgrade' . ' ' . $plugin['pluginFile'] . ' ' . $plugin['newVersion'] . ' ' . $plugin['Version'];
 				$shortMsg = sprintf(
 				/* translators: 1. Plugin name. 2. Software version. 3. Software version. */
@@ -1919,9 +2022,9 @@ class wfScanEngine {
 						empty($plugin['Name']) ? $plugin['pluginFile'] : $plugin['Name']
 					), $plugin);
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 
 				if (isset($plugin['slug'])) {
@@ -1933,12 +2036,7 @@ class wfScanEngine {
 		// Theme updates needed
 		if (count($this->updateCheck->getThemeUpdates()) > 0) {
 			foreach ($this->updateCheck->getThemeUpdates() as $theme) {
-				$severity = wfIssues::SEVERITY_CRITICAL;
-				if (isset($theme['vulnerable'])) {
-					if (!$theme['vulnerable']) {
-						$severity = wfIssues::SEVERITY_MEDIUM;
-					}
-				}
+				$severity = self::get_record_severity($theme);
 				$key = 'wfThemeUpgrade' . ' ' . $theme['Name'] . ' ' . $theme['version'] . ' ' . $theme['newVersion'];
 				$shortMsg = sprintf(
 				/* translators: 1. Theme name. 2. Software version. 3. Software version. */
@@ -1953,9 +2051,9 @@ class wfScanEngine {
 					esc_html($theme['Name'])
 				), $theme);
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 			}
 		}
@@ -1968,11 +2066,25 @@ class wfScanEngine {
 					$hasVersion = array_key_exists('version', $statusArray);
 					if (!$hasVersion) {
 						$statusArray['version'] = null;
-						wordfence::status(3, 'error', "Unable to determine version for plugin $slug");
+						wordfence::status(3, 'error', sprintf(/* translators: slug */ __('Unable to determine version for plugin %s', 'wordfence'), $slug));
 					}
-					$lastUpdateTimestamp = strtotime($statusArray['last_updated']);
-					if ($lastUpdateTimestamp > 0 && (time() - $lastUpdateTimestamp) > 63072000 /* ~2 years */) {
-						$statusArray['dateUpdated'] = wfUtils::formatLocalTime(get_option('date_format'), $lastUpdateTimestamp);
+					
+					if (array_key_exists('last_updated', $statusArray) && 
+						is_string($statusArray['last_updated']) && 
+						($lastUpdateTimestamp = strtotime($statusArray['last_updated'])) && 
+						(time() - $lastUpdateTimestamp) > 63072000 /* ~2 years */) {
+						
+						try {
+							$statusArray['dateUpdated'] = wfUtils::formatLocalTime(get_option('date_format'), $lastUpdateTimestamp);
+						}
+						catch (Exception $e) { //DateMalformedStringException in PHP >= 8.3, Exception previously
+							wordfence::status(3, 'error', sprintf(
+							/* translators: 1. Plugin slug. 2. Malformed date string. */
+								__('Encountered bad date string for plugin "%1$s" in abandoned plugin check: %2$s', 'wordfence'),
+								$slug, 
+								$statusArray['last_updated']));
+							continue;
+						}
 						$severity = wfIssues::SEVERITY_MEDIUM;
 						$statusArray['abandoned'] = true;
 						$statusArray['vulnerable'] = false;
@@ -1980,9 +2092,9 @@ class wfScanEngine {
 						if ($vulnerable) {
 							$severity = wfIssues::SEVERITY_CRITICAL;
 							$statusArray['vulnerable'] = true;
-							if (is_string($vulnerable)) {
-								$statusArray['vulnerabilityLink'] = $vulnerable;
-							}
+							if (is_array($vulnerable) && isset($vulnerable['vulnerabilityLink'])) { $statusArray['vulnerabilityLink'] = $vulnerable['vulnerabilityLink']; }
+							if (is_array($vulnerable) && isset($vulnerable['cvssScore'])) { $statusArray['cvssScore'] = $vulnerable['cvssScore']; }
+							if (is_array($vulnerable) && isset($vulnerable['cvssVector'])) { $statusArray['cvssVector'] = $vulnerable['cvssVector']; }
 						}
 
 						if (isset($allPlugins[$slug]) && isset($allPlugins[$slug]['wpURL'])) {
@@ -1995,7 +2107,7 @@ class wfScanEngine {
 							/* translators: 1. Plugin name. 2. Software version. 3. Software version.  */
 								__('The Plugin "%1$s" appears to be abandoned (updated %2$s, tested to WP %3$s).', 'wordfence'),
 								(empty($statusArray['name']) ? $slug : $statusArray['name']),
-								wfUtils::formatLocalTime(get_option('date_format'), $lastUpdateTimestamp),
+								$statusArray['dateUpdated'],
 								$statusArray['tested']
 							);
 							$longMsg = sprintf(
@@ -2009,7 +2121,7 @@ class wfScanEngine {
 							/* translators: 1. Plugin name. 2. Software version. */
 								__('The Plugin "%1$s" appears to be abandoned (updated %2$s).', 'wordfence'),
 								(empty($statusArray['name']) ? $slug : $statusArray['name']),
-								wfUtils::formatLocalTime(get_option('date_format'), $lastUpdateTimestamp)
+								$statusArray['dateUpdated']
 							);
 							$longMsg = sprintf(
 							/* translators: Time duration. */
@@ -2021,16 +2133,16 @@ class wfScanEngine {
 						if ($statusArray['vulnerable']) {
 							$longMsg .= ' ' . __('It has unpatched security issues and may have compatibility problems with the current version of WordPress.', 'wordfence');
 						} else {
-							$longMsg .= ' ' . __('Plugins can be removed from wordpress.org for various reasons. This can include benign issues like a plugin author discontinuing development or moving the plugin distribution to their own site, but some might also be due to security issues. In any case, future updates may or may not be available, so it is worth investigating the cause and deciding whether to temporarily or permanently replace or remove the plugin.', 'wordfence');
+							$longMsg .= ' ' . __('It may have compatibility problems with the current version of WordPress or unknown security issues.', 'wordfence');
 						}
 						$longMsg .= ' ' . sprintf(
 							/* translators: Support URL. */
-								__('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PLUGIN_ABANDONED));
+								__('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PLUGIN_ABANDONED));
 						$added = $this->addIssue('wfPluginAbandoned', $severity, $key, $key, $shortMsg, $longMsg, $statusArray);
 						if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-							$haveIssues = wfIssues::STATUS_PROBLEM;
-						} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-							$haveIssues = wfIssues::STATUS_IGNORED;
+							$haveIssues = wfIssues::STATE_PROBLEM;
+						} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+							$haveIssues = wfIssues::STATE_IGNORED;
 						}
 
 						unset($allPlugins[$slug]);
@@ -2048,28 +2160,28 @@ class wfScanEngine {
 								$vulnerable = $this->updateCheck->isPluginVulnerable($slug, $pluginData['Version']);
 								if ($vulnerable) {
 									$pluginData['vulnerable'] = true;
-									if (is_string($vulnerable)) {
-										$pluginData['vulnerabilityLink'] = $vulnerable;
-									}
+									if (is_array($vulnerable) && isset($vulnerable['vulnerabilityLink'])) { $statusArray['vulnerabilityLink'] = $vulnerable['vulnerabilityLink']; }
+									if (is_array($vulnerable) && isset($vulnerable['cvssScore'])) { $statusArray['cvssScore'] = $vulnerable['cvssScore']; }
+									if (is_array($vulnerable) && isset($vulnerable['cvssVector'])) { $statusArray['cvssVector'] = $vulnerable['cvssVector']; }
 								}
 
 								$key = "wfPluginRemoved {$slug} {$pluginData['Version']}";
 								$shortMsg = sprintf(
 								/* translators: Plugin name. */
-									__('The Plugin "%s" has been removed from wordpress.org.', 'wordfence'), (empty($pluginData['Name']) ? $slug : $pluginData['Name']));
+									__('The Plugin "%s" has been removed from wordpress.org but is still installed on your site.', 'wordfence'), (empty($pluginData['Name']) ? $slug : $pluginData['Name']));
 								if ($pluginData['vulnerable']) {
 									$longMsg = __('It has unpatched security issues and may have compatibility problems with the current version of WordPress.', 'wordfence');
 								} else {
-									$longMsg = __('Plugins can be removed from wordpress.org for various reasons. This can include benign issues like a plugin author discontinuing development or moving the plugin distribution to their own site, but some might also be due to security issues. In any case, future updates may or may not be available, so it is worth investigating the cause and deciding whether to temporarily or permanently replace or remove the plugin.', 'wordfence');
+									$longMsg = __('Your site is still using this plugin, but it is not currently available on wordpress.org. Plugins can be removed from wordpress.org for various reasons. This can include benign issues like a plugin author discontinuing development or moving the plugin distribution to their own site, but some might also be due to security issues. In any case, future updates may or may not be available, so it is worth investigating the cause and deciding whether to temporarily or permanently replace or remove the plugin.', 'wordfence');
 								}
 								$longMsg .= ' ' . sprintf(
 									/* translators: Support URL. */
-										__('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PLUGIN_REMOVED));
+										__('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PLUGIN_REMOVED));
 								$added = $this->addIssue('wfPluginRemoved', wfIssues::SEVERITY_CRITICAL, $key, $key, $shortMsg, $longMsg, $pluginData);
 								if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-									$haveIssues = wfIssues::STATUS_PROBLEM;
-								} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-									$haveIssues = wfIssues::STATUS_IGNORED;
+									$haveIssues = wfIssues::STATE_PROBLEM;
+								} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+									$haveIssues = wfIssues::STATE_IGNORED;
 								}
 
 								unset($allPlugins[$slug]);
@@ -2079,26 +2191,39 @@ class wfScanEngine {
 				}
 			}
 
-			//Other vulnerable plugins
-			//Disabled until we improve the data source to weed out false positives
-			/*if (count($allPlugins) > 0) {
-				foreach ($allPlugins as $plugin) {
-					if (!isset($plugin['vulnerable']) || !$plugin['vulnerable']) {
-						continue;
-					}
+			//Handle plugins that either do not exist in the repo or do not have updates available
+			foreach ($allPlugins as $slug => $plugin) {
+				if ($plugin['vulnerable']) {
+					$key = implode(' ', array('wfPluginVulnerable', $plugin['pluginFile'], $plugin['Version']));
+					$shortMsg = sprintf(/* translators: plugin name */ __('The Plugin "%s" has a security vulnerability.', 'wordfence'), $plugin['Name']);
+					$longMsg = sprintf(
+						wp_kses(
+						/* translators: 1. Plugin name; 2. Support URL */ __('To protect your site from this vulnerability, the safest option is to deactivate and completely remove "%1$s" until a patched version is available. <a href="%2$s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'),
+							array(
+								'a' => array(
+									'href' => array(),
+									'target' => array(),
+									'rel' => array(),
+								),
+								'span' => array(
+									'class' => array()
+								)
+							)
+						),
+						$plugin['Name'],
+						wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_PLUGIN_VULNERABLE)
+					);
+					if (is_array($plugin['vulnerable']) && isset($plugin['vulnerable']['vulnerabilityLink'])) { $statusArray['vulnerabilityLink'] = $plugin['vulnerable']['vulnerabilityLink']; }
+					if (is_array($plugin['vulnerable']) && isset($plugin['vulnerable']['cvssScore'])) { $statusArray['cvssScore'] = $plugin['vulnerable']['cvssScore']; }
+					if (is_array($plugin['vulnerable']) && isset($plugin['vulnerable']['cvssVector'])) { $statusArray['cvssVector'] = $plugin['vulnerable']['cvssVector']; }
+					$plugin['updatedAvailable'] = false;
+					$added = $this->addIssue('wfPluginVulnerable', wfIssues::SEVERITY_CRITICAL, $key, $key, $shortMsg, $longMsg, $plugin);
+					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) { $haveIssues = wfIssues::STATE_PROBLEM; }
+					else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) { $haveIssues = wfIssues::STATE_IGNORED; }
 					
-					$key = 'wfPluginVulnerable' . ' ' . $plugin['pluginFile'] . ' ' . $plugin['Version'];
-					$shortMsg = "The Plugin \"" . $plugin['Name'] . "\" has an unpatched security vulnerability.";
-					$longMsg = 'To protect your site from this vulnerability, the safest option is to deactivate and completely remove ' . esc_html($plugin['Name']) . ' until the developer releases a security fix. <a href="https://docs.wordfence.com/en/Understanding_scan_results#Plugin_has_an_unpatched_security_vulnerability" target="_blank" rel="noopener noreferrer">Get more information.</a>';
-					$added = $this->addIssue('wfPluginVulnerable', 1, $key, $key, $shortMsg, $longMsg, $plugin);
-					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) { $haveIssues = wfIssues::STATUS_PROBLEM; }
-					else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) { $haveIssues = wfIssues::STATUS_IGNORED; }
-					
-					if (isset($plugin['slug'])) {
-						unset($allPlugins[$plugin['slug']]);
-					}
+					unset($allPlugins[$slug]);
 				}
-			}*/
+			}
 		}
 
 		$this->updateCheck = false;
@@ -2111,7 +2236,7 @@ class wfScanEngine {
 	public function scan_suspiciousAdminUsers() {
 		$this->statusIDX['suspiciousAdminUsers'] = wfIssues::statusStart(__("Scanning for admin users not created through WordPress", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_OPTIONS_AUDIT);
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 
 		$adminUsers = new wfAdminUserMonitor();
 		if ($adminUsers->isEnabled()) {
@@ -2129,17 +2254,17 @@ class wfScanEngine {
 				foreach ($suspiciousAdmins as $userID) {
 					$this->scanController->incrementSummaryItem(wfScanner::SUMMARY_SCANNED_USERS);
 					$user = new WP_User($userID);
-					$key = 'suspiciousAdminUsers' . $userID;
+					$key = 'suspiciousAdminUsers-outsideWordPress-' . $userID;
 					$added = $this->addIssue('suspiciousAdminUsers', wfIssues::SEVERITY_HIGH, $key, $key,
-						sprintf(/* translators: WordPress username. */ __("An admin user with the username %s was created outside of WordPress.", 'wordfence'), esc_html($user->user_login)),
+						sprintf(/* translators: WordPress username. */ __("An admin user with the username %s was created outside of WordPress.", 'wordfence'), $user->user_login),
 						sprintf(/* translators: WordPress username. */ __("An admin user with the username %s was created outside of WordPress. It's possible a plugin could have created the account, but if you do not recognize the user, we suggest you remove it.", 'wordfence'), esc_html($user->user_login)),
 						array(
 							'userID' => $userID,
 						));
 					if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-						$haveIssues = wfIssues::STATUS_PROBLEM;
-					} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-						$haveIssues = wfIssues::STATUS_IGNORED;
+						$haveIssues = wfIssues::STATE_PROBLEM;
+					} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+						$haveIssues = wfIssues::STATE_IGNORED;
 					}
 				}
 			}
@@ -2150,7 +2275,7 @@ class wfScanEngine {
 			 */
 			foreach ($admins as $userID => $adminUser) {
 				$added = false;
-				$key = 'suspiciousAdminUsers' . $userID;
+				$key = 'suspiciousAdminUsers-username-' . $userID;
 
 				// Check against user name list here.
 				$suspiciousAdminUsernames = wfConfig::get_ser('suspiciousAdminUsernames');
@@ -2158,7 +2283,7 @@ class wfScanEngine {
 					foreach ($suspiciousAdminUsernames as $usernamePattern) {
 						if (preg_match($usernamePattern, $adminUser->user_login)) {
 							$added = $this->addIssue('suspiciousAdminUsers', wfIssues::SEVERITY_HIGH, $key, $key,
-								sprintf(/* translators: WordPress username. */ __("An admin user with a suspicious username %s was found.", 'wordfence'), esc_html($adminUser->user_login)),
+								sprintf(/* translators: WordPress username. */ __("An admin user with a suspicious username %s was found.", 'wordfence'), $adminUser->user_login),
 								sprintf(/* translators: WordPress username. */ __("An admin user with a suspicious username %s was found. Administrators accounts with usernames similar to this are commonly seen created by hackers. It's possible a plugin could have created the account, but if you do not recognize the user, we suggest you remove it.", 'wordfence'), esc_html($adminUser->user_login)),
 								array(
 									'userID' => $userID,
@@ -2168,9 +2293,9 @@ class wfScanEngine {
 				}
 
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 			}
 		}
@@ -2182,7 +2307,7 @@ class wfScanEngine {
 	public function scan_suspiciousOptions() {
 		$this->statusIDX['suspiciousOptions'] = wfIssues::statusStart(__("Scanning for suspicious site options", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_OPTIONS_AUDIT);
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 
 		$blogsToScan = self::getBlogsToScan('options');
 		$wfdb = new wfDB();
@@ -2238,21 +2363,15 @@ class wfScanEngine {
 					$blog = array_shift($blogs);
 				}
 
-				if ($result['badList'] == 'goog-malware-shavar') {
-					$shortMsg = sprintf(/* translators: URL. */ __("Option contains a suspected malware URL: %s", 'wordfence'), esc_html($optionKey));
-					$longMsg = sprintf(/* translators: URL. */ __("This option contains a suspected malware URL listed on Google's list of malware sites. It may indicate your site is infected with malware. The URL is: %s", 'wordfence'), esc_html($result['URL']));
-				} else if ($result['badList'] == 'googpub-phish-shavar') {
-					$shortMsg = sprintf(/* translators: URL. */ __("Option contains a suspected phishing site URL: %s", 'wordfence'), esc_html($optionKey));
-					$longMsg = sprintf(/* translators: URL. */ __("This option contains a URL that is a suspected phishing site that is currently listed on Google's list of known phishing sites. It may indicate your site is infected with malware. The URL is: %s", 'wordfence'), esc_html($result['URL']));
-				} else if ($result['badList'] == 'wordfence-dbl') {
-					$shortMsg = sprintf(/* translators: URL. */ __("Option contains a suspected malware URL: %s", 'wordfence'), esc_html($optionKey));
+				if ($result['badList'] == 'wordfence-dbl') {
+					$shortMsg = sprintf(/* translators: URL. */ __("Option contains a suspected malware URL: %s", 'wordfence'), $optionKey);
 					$longMsg = sprintf(/* translators: URL. */ __("This option contains a URL that is currently listed on Wordfence's domain blocklist. It may indicate your site is infected with malware. The URL is: %s", 'wordfence'), esc_html($result['URL']));
 				} else {
 					//A list type that may be new and the plugin has not been upgraded yet.
 					continue;
 				}
 
-				$longMsg .= ' - ' . sprintf(/* translators: Support URL. */ __('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_OPTION_MALWARE_URL));
+				$longMsg .= ' - ' . sprintf(/* translators: Support URL. */ __('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_OPTION_MALWARE_URL));
 
 				$this->status(2, 'info', sprintf(/* translators: Scan result description. */ __("Adding issue: %s", 'wordfence'), $shortMsg));
 
@@ -2271,9 +2390,9 @@ class wfScanEngine {
 					'blog_id'     => $blogID
 				));
 				if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-					$haveIssues = wfIssues::STATUS_PROBLEM;
-				} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-					$haveIssues = wfIssues::STATUS_IGNORED;
+					$haveIssues = wfIssues::STATE_PROBLEM;
+				} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+					$haveIssues = wfIssues::STATE_IGNORED;
 				}
 				if (is_multisite()) {
 					restore_current_blog();
@@ -2288,13 +2407,13 @@ class wfScanEngine {
 	public function scan_geoipSupport() {
 		$this->statusIDX['geoipSupport'] = wfIssues::statusStart(__("Checking for future GeoIP support", 'wordfence'));
 		$this->scanController->startStage(wfScanner::STAGE_SERVER_STATE);
-		$haveIssues = wfIssues::STATUS_SECURE;
+		$haveIssues = wfIssues::STATE_SECURE;
 
 		if (version_compare(phpversion(), '5.4') < 0 && wfConfig::get('isPaid') && wfBlock::hasCountryBlock()) {
 			$shortMsg = __('PHP Update Needed for Country Blocking', 'wordfence');
 			$longMsg = sprintf(/* translators: Software version. */ __('The GeoIP database that is required for country blocking has been updated to a new format. This new format requires sites to run PHP 5.4 or newer, and this site is on PHP %s. To ensure country blocking continues functioning, please update PHP.', 'wordfence'), wfUtils::cleanPHPVersion());
 
-			$longMsg .= ' ' . sprintf(/* translators: Support URL. */ __('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.</a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_GEOIP_UPDATE));
+			$longMsg .= ' ' . sprintf(/* translators: Support URL. */ __('<a href="%s" target="_blank" rel="noopener noreferrer">Get more information.<span class="screen-reader-text"> (opens in new tab)</span></a>', 'wordfence'), wfSupportController::esc_supportURL(wfSupportController::ITEM_SCAN_RESULT_GEOIP_UPDATE));
 
 			$this->status(2, 'info', sprintf(/* translators: Scan result description. */ __("Adding issue: %s", 'wordfence'), $shortMsg));
 
@@ -2302,9 +2421,9 @@ class wfScanEngine {
 			$ignoreC = $ignoreP;
 			$added = $this->addIssue('geoipSupport', wfIssues::SEVERITY_MEDIUM, $ignoreP, $ignoreC, $shortMsg, $longMsg, array());
 			if ($added == wfIssues::ISSUE_ADDED || $added == wfIssues::ISSUE_UPDATED) {
-				$haveIssues = wfIssues::STATUS_PROBLEM;
-			} else if ($haveIssues != wfIssues::STATUS_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
-				$haveIssues = wfIssues::STATUS_IGNORED;
+				$haveIssues = wfIssues::STATE_PROBLEM;
+			} else if ($haveIssues != wfIssues::STATE_PROBLEM && ($added == wfIssues::ISSUE_IGNOREP || $added == wfIssues::ISSUE_IGNOREC)) {
+				$haveIssues = wfIssues::STATE_IGNORED;
 			}
 		}
 
@@ -2335,6 +2454,7 @@ class wfScanEngine {
 	}
 
 	public static function requestKill() {
+		wfScanMonitor::endMonitoring();
 		wfConfig::set('wfKillRequested', time(), wfConfig::DONT_AUTOLOAD);
 	}
 
@@ -2346,7 +2466,7 @@ class wfScanEngine {
 		}
 	}
 
-	public static function startScan($isFork = false, $scanMode = false) {
+	public static function startScan($isFork = false, $scanMode = false, $isResume = false) {
 		if (!defined('DONOTCACHEDB')) {
 			define('DONOTCACHEDB', true);
 		}
@@ -2360,31 +2480,48 @@ class wfScanEngine {
 			wfConfig::set('wfKillRequested', 0, wfConfig::DONT_AUTOLOAD);
 			wordfence::status(4, 'info', __("Entering start scan routine", 'wordfence'));
 			if (wfScanner::shared()->isRunning()) {
-				wfUtils::getScanFileError();
 				return __("A scan is already running. Use the stop scan button if you would like to terminate the current scan.", 'wordfence');
 			}
 			wfConfig::set('currentCronKey', ''); //Ensure the cron key is cleared
+			if (!$isResume)
+				wfScanMonitor::handleScanStart($scanMode);
 		}
+		wfScanMonitor::logLastAttempt($isFork);
 		$timeout = self::getMaxExecutionTime() - 2; //2 seconds shorter than max execution time which ensures that only 2 HTTP processes are ever occupied
 		$testURL = admin_url('admin-ajax.php?action=wordfence_testAjax');
+		$forceIpv4 = wfConfig::get('scan_force_ipv4_start');
+		$interceptor = new wfCurlInterceptor($forceIpv4);
+		if ($forceIpv4)
+			$interceptor->setOption(CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 		if (!wfConfig::get('startScansRemotely', false)) {
-			try {
-				$testResult = wp_remote_post($testURL, array(
-					'timeout'   => $timeout,
-					'blocking'  => true,
-					'sslverify' => false,
-					'headers'   => array()
-				));
-			} catch (Exception $e) {
-				//Fall through to the remote start test below
+			if ($isFork) {
+				$testSuccessful = (bool) wfConfig::get('scanAjaxTestSuccessful');
+				wordfence::status(4, 'info', sprintf(/* translators: test result */ __("Cached result for scan start test: %s", 'wordfence'), var_export($testSuccessful, true)));
 			}
+			else {
+				try {
+					$testResult = $interceptor->intercept(function () use ($testURL, $timeout) {
+						return wp_remote_post($testURL, array(
+							'timeout'   => $timeout,
+							'blocking'  => true,
+							'sslverify' => false,
+							'headers'   => array()
+						));
+					});
+				} catch (Exception $e) {
+					//Fall through to the remote start test below
+				}
 
-			wordfence::status(4, 'info', sprintf(/* translators: Support URL. */ __("Test result of scan start URL fetch: %s", 'wordfence'), var_export($testResult, true)));
+				wordfence::status(4, 'info', sprintf(/* translators: Scan start test result data. */ __("Test result of scan start URL fetch: %s", 'wordfence'), var_export($testResult, true)));
+
+				$testSuccessful = !is_wp_error($testResult) && (is_array($testResult) || $testResult instanceof ArrayAccess) && strstr($testResult['body'], 'WFSCANTESTOK') !== false;
+				wfConfig::set('scanAjaxTestSuccessful', $testSuccessful);
+			}
 		}
 
 		$cronKey = wfUtils::bigRandomHex();
 		wfConfig::set('currentCronKey', time() . ',' . $cronKey);
-		if ((!wfConfig::get('startScansRemotely', false)) && (!is_wp_error($testResult)) && (is_array($testResult) || $testResult instanceof ArrayAccess) && strstr($testResult['body'], 'WFSCANTESTOK') !== false) {
+		if ((!wfConfig::get('startScansRemotely', false)) && $testSuccessful) {
 			//ajax requests can be sent by the server to itself
 			$cronURL = self::_localStartURL($isFork, $scanMode, $cronKey);
 			$headers = array('Referer' => false/*, 'Cookie' => 'XDEBUG_SESSION=1'*/);
@@ -2392,12 +2529,14 @@ class wfScanEngine {
 
 			try {
 				wfConfig::set('scanStartAttempt', time());
-				$response = wp_remote_get($cronURL, array(
-					'timeout'   => 0.01,
-					'blocking'  => false,
-					'sslverify' => false,
-					'headers'   => $headers
-				));
+				$response = $interceptor->intercept(function () use ($cronURL, $headers) {
+					return wp_remote_get($cronURL, array(
+						'timeout'   => 0.01,
+						'blocking'  => false,
+						'sslverify' => false,
+						'headers'   => $headers
+					));
+				});
 				if (wfCentral::isConnected()) {
 					wfCentral::updateScanStatus();
 				}
@@ -2445,7 +2584,7 @@ class wfScanEngine {
 			if (is_wp_error($response)) {
 				$error_message = $response->get_error_message();
 				if ($error_message) {
-					$lastScanCompletedMessage = sprintf(/* translators: WordPress admin panel URL. */ __("There was an error starting the scan: %s.", 'wordfence'), $error_message);
+					$lastScanCompletedMessage = sprintf(/* translators: Error message. */ __("There was an error starting the scan: %s.", 'wordfence'), $error_message);
 				} else {
 					$lastScanCompletedMessage = __("There was an unknown error starting the scan.", 'wordfence');
 				}
@@ -2512,24 +2651,27 @@ class wfScanEngine {
 		if (!$staySilent) {
 			wordfence::status(4, 'info', sprintf(/* translators: PHP ini value. */ __("Got max_execution_time value from ini: %s", 'wordfence'), $ini));
 		}
-		if (is_numeric($ini) && $ini >= WORDFENCE_SCAN_MIN_EXECUTION_TIME) {
-			if ($ini > WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME) {
-				if (!$staySilent) {
-					wordfence::status(4, 'info', sprintf(
-					/* translators: 1. PHP ini setting. 2. Time in seconds. */
-						__('ini value of %1$d is higher than value for WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME (%2$d), reducing', 'wordfence'),
-						$ini,
-						WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME
-					));
+		if (is_numeric($ini)) {
+			$ini = (int) $ini;
+			if ($ini >= WORDFENCE_SCAN_MIN_EXECUTION_TIME) {
+				if ($ini > WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME) {
+					if (!$staySilent) {
+						wordfence::status(4, 'info', sprintf(
+						/* translators: 1. PHP ini setting. 2. Time in seconds. */
+							__('ini value of %1$d is higher than value for WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME (%2$d), reducing', 'wordfence'),
+							$ini,
+							WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME
+						));
+					}
+					$ini = WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME;
 				}
-				$ini = WORDFENCE_SCAN_MAX_INI_EXECUTION_TIME;
+				
+				$ini = floor($ini / 2);
+				if (!$staySilent) {
+					wordfence::status(4, 'info', sprintf(/* translators: PHP ini setting. */ __("getMaxExecutionTime() returning half ini value: %d", 'wordfence'), $ini));
+				}
+				return $ini;
 			}
-
-			$ini = floor($ini / 2);
-			if (!$staySilent) {
-				wordfence::status(4, 'info', sprintf(/* translators: PHP ini setting. */ __("getMaxExecutionTime() returning half ini value: %d", 'wordfence'), $ini));
-			}
-			return $ini;
 		}
 
 		if (!$staySilent) {
@@ -2570,7 +2712,8 @@ class wfScanEngine {
 					'Name'     => $data['Name'],
 					'Version'  => $data['Version'],
 					'ShortDir' => $pluginDir,
-					'FullDir'  => $pluginFullDir
+					'FullDir'  => $pluginFullDir,
+					'UpdateURI' => isset($data['UpdateURI']) ? $data['UpdateURI'] : '', //WP 5.8+
 				);
 			}
 			if (!$this->pluginsCounted) {
@@ -2599,12 +2742,13 @@ class wfScanEngine {
 		foreach ($themeData as $themeName => $themeVal) {
 			if (preg_match('/\/([^\/]+)$/', $themeVal['Stylesheet Dir'], $matches)) {
 				$shortDir = $matches[1]; //e.g. evo4cms
-				$fullDir = substr($themeVal['Stylesheet Dir'], strlen(ABSPATH)); //e.g. wp-content/themes/evo4cms
+				$fullDir = "wp-content/themes/{$shortDir}"; //e.g. wp-content/themes/evo4cms
 				$themes[$themeName] = array(
 					'Name'     => $themeVal['Name'],
 					'Version'  => $themeVal['Version'],
 					'ShortDir' => $shortDir,
-					'FullDir'  => $fullDir
+					'FullDir'  => $fullDir,
+					'UpdateURI' => $themeVal->get('UpdateURI') === false ? '' : $themeVal->get('UpdateURI'), //WP 6.1+
 				);
 			}
 			if (!$this->themesCounted) {
@@ -2630,6 +2774,25 @@ class wfScanEngine {
 		} else {
 			$this->metrics[$type][$key][] = $value;
 		}
+	}
+
+	/**
+	 * Queries the is_safe_file endpoint. If provided an array, it does a bulk check and returns an array containing the
+	 * hashes that were marked as safe. If provided a string, it returns a boolean to indicate the safeness of the file.
+	 *
+	 * @param string|array $shac
+	 * @return array|bool
+	 */
+	public function isSafeFile($shac) {
+		if (is_array($shac)) {
+			$result = $this->api->call('is_safe_file', array(), array('multipleSHAC' => json_encode($shac)));
+			if (isset($result['isSafe'])) {
+				return $result['isSafe'];
+			}
+			return array();
+		}
+		$result = $this->api->call('is_safe_file', array(), array('shac' => strtoupper($shac)));
+		return isset($result['isSafe']) && $result['isSafe'] == 1;
 	}
 }
 

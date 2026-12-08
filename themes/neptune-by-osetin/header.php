@@ -58,11 +58,17 @@ $mobile_logo_image_width = osetin_get_field('mobile_logo_image_width', 'option',
 
 ?>
 <body <?php body_class(); ?> style="<?php echo osetin_get_css_prop('background-color', osetin_get_field('background_color_option', 'option')); ?><?php if(($is_parallax_background != 'yes') && $body_bg_image_url) echo osetin_get_css_prop('background-image', $body_bg_image_url, false, 'background-repeat: repeat; background-position: top center;'.$background_contain); ?>">
+  <?php 
+  if ( function_exists( 'wp_body_open' ) ) {
+    wp_body_open();
+  } else {
+    do_action( 'wp_body_open' );
+  } ?>
   <?php if(osetin_get_field('custom_css_styles', 'option')){ ?>
     <?php echo '<style type="text/css">'.osetin_get_field('custom_css_styles', 'option').'</style>'; ?>
   <?php } ?>
   <?php if(($is_parallax_background == 'yes') && $body_bg_image_url){ ?>
-    <div class="os-parallax" data-width="<?php echo esc_attr($body_bg_image_width); ?>" data-height="<?php echo esc_attr($body_bg_image_height); ?>"><img src="<?php echo esc_attr($body_bg_image_url); ?>" alt=""></div>
+    <div class="os-parallax" data-width="<?php echo esc_attr($body_bg_image_width); ?>" data-height="<?php echo esc_attr($body_bg_image_height); ?>"><img src="<?php echo esc_attr($body_bg_image_url); ?>" alt="<?php _e('Background Image', 'neptune-by-osetin') ?>"></div>
   <?php } ?>
   <div class="all-wrapper with-animations">
     <div class="print-w">
@@ -83,8 +89,8 @@ $mobile_logo_image_width = osetin_get_field('mobile_logo_image_width', 'option',
                 global $userpro;
                 if(isset($userpro)){
                   $os_current_user = wp_get_current_user(); ?>
-                  <li><span><?php _e("Logged in as", 'osetin'); ?> <strong><?php echo $os_current_user->display_name; ?></strong></span></li>
-                  <li><a href="<?php echo $userpro->permalink(get_current_user_id()); ?>"><i class="os-icon os-icon-head"></i> <span><?php _e('My Profile', 'osetin') ?></span></a></li>
+                  <li><span><?php _e("Logged in as", 'neptune-by-osetin'); ?> <strong><?php echo $os_current_user->display_name; ?></strong></span></li>
+                  <li><a href="<?php echo $userpro->permalink(get_current_user_id()); ?>"><i class="os-icon os-icon-head"></i> <span><?php _e('My Profile', 'neptune-by-osetin') ?></span></a></li>
                   <?php
 
                     $user_has_posts_query = array(
@@ -95,37 +101,37 @@ $mobile_logo_image_width = osetin_get_field('mobile_logo_image_width', 'option',
                     );
                     $user_has_posts = new WP_Query($user_has_posts_query);
                     if (isset($user_has_posts->posts) && count($user_has_posts->posts) > 0){ ?>
-                    <li><a href="<?php echo get_author_posts_url( get_current_user_id() ); ?>"><i class="os-icon os-icon-home-03"></i> <span><?php _e('My Recipes', 'osetin') ?></span></a></li>  
+                    <li><a href="<?php echo get_author_posts_url( get_current_user_id() ); ?>"><i class="os-icon os-icon-home-03"></i> <span><?php _e('My Recipes', 'neptune-by-osetin') ?></span></a></li>  
                     <?php 
                     }
                   ?>
                   <?php if(get_page_by_title( 'Bookmarks' )){ ?>
-                    <li><a href="<?php echo get_permalink( get_page_by_title( 'Bookmarks' ) ); ?>"><i class="os-icon os-icon-ui-33"></i> <span><?php _e('My Bookmarks', 'osetin') ?></span></a></li>
+                    <li><a href="<?php echo get_permalink( get_page_by_title( 'Bookmarks' ) ); ?>"><i class="os-icon os-icon-ui-33"></i> <span><?php _e('My Bookmarks', 'neptune-by-osetin') ?></span></a></li>
                   <?php } ?>
                   <?php 
                     // try to see if there is a page with meal plans list template
                     $user_meal_plans_permalink = get_user_meal_plans_permalink();
                     if($user_meal_plans_permalink){
-                      echo '<li><a href="'.$user_meal_plans_permalink.'"><i class="os-icon os-icon-phone-21"></i> <span>'.__('My Meal Plans', 'osetin').'</span></a></li>';
+                      echo '<li><a href="'.$user_meal_plans_permalink.'"><i class="os-icon os-icon-phone-21"></i> <span>'.__('My Meal Plans', 'neptune-by-osetin').'</span></a></li>';
                     }
                    ?>
-                  <li><a href="<?php echo wp_logout_url(); ?>"><i class="os-icon os-icon-signs-12"></i> <span><?php _e('Logout', 'osetin') ?></span></a></li>
+                  <li><a href="<?php echo wp_logout_url(); ?>"><i class="os-icon os-icon-signs-12"></i> <span><?php _e('Logout', 'neptune-by-osetin') ?></span></a></li>
                 <?php } ?>
               <?php }else{ ?>
-                <li><a href="#" class="popup-login"><i class="os-icon os-icon-head"></i> <span><?php _e('Login', 'osetin'); ?></span></a></li>
-                <li><a href="#" class="popup-register"><i class="os-icon os-icon-home-03"></i> <span><?php _e('Register', 'osetin'); ?></span></a></li>
+                <li><a href="#" class="popup-login"><i class="os-icon os-icon-head"></i> <span><?php _e('Login', 'neptune-by-osetin'); ?></span></a></li>
+                <li><a href="#" class="popup-register"><i class="os-icon os-icon-home-03"></i> <span><?php _e('Register', 'neptune-by-osetin'); ?></span></a></li>
               <?php } ?>
             <?php } ?>
             <?php if(osetin_top_bar_cart_button_visible()){ ?>
               <?php if(WC()->cart->cart_contents_count > 0){ ?>
-              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart', 'osetin' ); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php echo sprintf (_n( '%d item', '%d items', WC()->cart->cart_contents_count, 'osetin' ), WC()->cart->cart_contents_count ); ?> - <?php echo WC()->cart->get_cart_total(); ?></span></a></li>
+              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'View your shopping cart', 'neptune-by-osetin' ); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php echo sprintf (_n( '%d item', '%d items', WC()->cart->cart_contents_count, 'neptune-by-osetin' ), WC()->cart->cart_contents_count ); ?> - <?php echo WC()->cart->get_cart_total(); ?></span></a></li>
               <?php }else{ ?>
-              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php _e('Cart is empty', 'osetin'); ?></span></a></li>
+              <li><a href="<?php echo WC()->cart->get_cart_url(); ?>"><i class="os-icon os-icon-finance-28"></i> <span><?php _e('Cart is empty', 'neptune-by-osetin'); ?></span></a></li>
               <?php } ?>
             <?php } ?>
             <?php if(osetin_top_bar_checkout_button_visible()){ ?>
               <?php if(WC()->cart->cart_contents_count > 0){ ?>
-                <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'Checkout Now', 'osetin' ); ?>"><i class="os-icon os-icon-flag"></i> <span><?php _e( 'Checkout', 'osetin' ); ?></span></a></li>
+                <li><a href="<?php echo WC()->cart->get_cart_url(); ?>" title="<?php _e( 'Checkout Now', 'neptune-by-osetin' ); ?>"><i class="os-icon os-icon-flag"></i> <span><?php _e( 'Checkout', 'neptune-by-osetin' ); ?></span></a></li>
               <?php } ?>
             <?php } ?>
           </ul>

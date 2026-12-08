@@ -7,7 +7,7 @@
 
 
 // Set the version for the theme
-if (!defined('OSETIN_THEME_VERSION')) define('OSETIN_THEME_VERSION', '6.3.3');
+if (!defined('OSETIN_THEME_VERSION')) define('OSETIN_THEME_VERSION', '6.3.4');
 if (!defined('OSETIN_THEME_UNIQUE_ID')) define('OSETIN_THEME_UNIQUE_ID', 'neptune');
 
 /**
@@ -44,9 +44,9 @@ if ( ! function_exists( 'osetin_setup' ) ) :
      * Make theme available for translation.
      * Translations can be filed in the /languages/ directory.
      * If you're building a theme based on _s, use a find and replace
-     * to change 'osetin' to the name of your theme in all the template files
+     * to change 'neptune-by-osetin' to the name of your theme in all the template files
      */
-    load_theme_textdomain( 'osetin', get_template_directory() . '/languages' );
+    load_theme_textdomain( 'neptune-by-osetin', get_template_directory() . '/languages' );
 
     // Add default posts and comments RSS feed links to head.
     add_theme_support( 'automatic-feed-links' );
@@ -68,6 +68,7 @@ if ( ! function_exists( 'osetin_setup' ) ) :
       // code that requires WooCommerce
       remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
     }
+
     /*
      * Enable support for Post Thumbnails on posts and pages.
      *
@@ -77,8 +78,8 @@ if ( ! function_exists( 'osetin_setup' ) ) :
 
     // This theme uses wp_nav_menu() in one location.
     register_nav_menus( array(
-      'header' => esc_html__( 'Top Menu', 'osetin' ),
-      'footer' => esc_html__( 'Footer Menu', 'osetin' ),
+      'header' => esc_html__( 'Top Menu', 'neptune-by-osetin' ),
+      'footer' => esc_html__( 'Footer Menu', 'neptune-by-osetin' ),
     ) );
 
 
@@ -184,76 +185,6 @@ include_once( get_template_directory() . '/inc/osetin-laza.php' );
 
 
 
-/*
-* Add theme settings links to toolbar
-*/
-
-function osetin_add_custom_toolbar_links($wp_admin_bar) {
-
-    $args = array(
-        'id' => 'theme-settings',
-        'title' => 'Theme Settings', 
-        'href' => admin_url('admin.php?page=acf-options-get-started'), 
-        'meta' => array(
-            'class' => 'theme-settings-link', 
-            'title' => 'Theme Settings'
-            )
-    );
-    $wp_admin_bar->add_node($args);
- 
-    $args = array(
-        'id' => 'theme-settings-get-started',
-        'title' => 'Get Started', 
-        'href' => admin_url('admin.php?page=acf-options-get-started'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
-
-
-    $args = array(
-        'id' => 'theme-settings-general',
-        'title' => 'General', 
-        'href' => admin_url('admin.php?page=acf-options-general'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
-
-    $args = array(
-        'id' => 'theme-settings-appearance',
-        'title' => 'Appearance', 
-        'href' => admin_url('admin.php?page=acf-options-appearance'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
-
-    $args = array(
-        'id' => 'theme-settings-fonts',
-        'title' => 'Fonts', 
-        'href' => admin_url('admin.php?page=acf-options-fonts'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
-
-    $args = array(
-        'id' => 'theme-settings-header',
-        'title' => 'Header', 
-        'href' => admin_url('admin.php?page=acf-options-header'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
-
-    $args = array(
-        'id' => 'theme-settings-footer',
-        'title' => 'Footer', 
-        'href' => admin_url('admin.php?page=acf-options-footer'), 
-        'parent' => 'theme-settings'
-    );
-    $wp_admin_bar->add_node($args);
- 
-}
-add_action('admin_bar_menu', 'osetin_add_custom_toolbar_links', 999);
-
-
 
 if ( ! function_exists( 'osetin_admin_setup' ) ) :
 
@@ -351,7 +282,7 @@ add_action( 'after_setup_theme', 'osetin_content_width', 0 );
 if ( ! function_exists( 'osetin_widgets_init' ) ) :
   function osetin_widgets_init() {
     register_sidebar( array(
-      'name'          => esc_html__( 'Woocommerce - Index Sidebar', 'osetin' ),
+      'name'          => esc_html__( 'Woocommerce - Index Sidebar', 'neptune-by-osetin' ),
       'id'            => 'sidebar-shop',
       'description'   => '',
       'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -360,7 +291,7 @@ if ( ! function_exists( 'osetin_widgets_init' ) ) :
       'after_title'   => '</span></h3>',
     ) );
     register_sidebar( array(
-      'name'          => esc_html__( 'Archives/Index Sidebar', 'osetin' ),
+      'name'          => esc_html__( 'Archives/Index Sidebar', 'neptune-by-osetin' ),
       'id'            => 'sidebar-index',
       'description'   => '',
       'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -369,7 +300,7 @@ if ( ! function_exists( 'osetin_widgets_init' ) ) :
       'after_title'   => '</span></h3>',
     ) );
     register_sidebar(array(
-      'name'          => esc_html__( 'Footer Sidebar', 'osetin' ),
+      'name'          => esc_html__( 'Footer Sidebar', 'neptune-by-osetin' ),
       'id'            => 'sidebar-footer',
       'description'   => '',
       'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -378,7 +309,7 @@ if ( ! function_exists( 'osetin_widgets_init' ) ) :
       'after_title'   => '</span></h3>',
     ) );
     register_sidebar(array(
-      'name'          => esc_html__( 'Single Recipe Sidebar', 'osetin' ),
+      'name'          => esc_html__( 'Single Recipe Sidebar', 'neptune-by-osetin' ),
       'id'            => 'sidebar-single',
       'description'   => '',
       'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -387,7 +318,7 @@ if ( ! function_exists( 'osetin_widgets_init' ) ) :
       'after_title'   => '</span></h3>',
     ) );
     register_sidebar(array(
-      'name'          => esc_html__( 'Single Recipe Comments Area Sidebar', 'osetin' ),
+      'name'          => esc_html__( 'Single Recipe Comments Area Sidebar', 'neptune-by-osetin' ),
       'id'            => 'sidebar-single-comments',
       'description'   => '',
       'before_widget' => '<aside id="%1$s" class="widget %2$s">',
@@ -507,7 +438,7 @@ if ( ! function_exists( 'osetin_google_fonts_url' ) ) :
       Translators: If there are characters in your language that are not supported
       by chosen font(s), translate this to 'off'. Do not translate into your own language.
        */
-      if ( 'off' !== _x( 'on', 'Google font: on or off', 'osetin' ) ) {
+      if ( 'off' !== _x( 'on', 'Google font: on or off', 'neptune-by-osetin' ) ) {
           $font_url = add_query_arg( 'family', $font_names, "//fonts.googleapis.com/css" );
       }
       return $font_url;
@@ -575,6 +506,10 @@ if ( ! function_exists( 'osetin_scripts' ) ) :
     // ------------//
     // FONTS //
     // ------------//
+    // 
+    // Preload fonts that are defined in css
+    
+    wp_enqueue_style( 'osetin-font-in-css', get_template_directory_uri() . '/assets/fonts/osfont/osfont.woff2', array(), OSETIN_THEME_VERSION );
 
     // Add typekit font support
     if(osetin_get_field('font_library', 'option') == "adobe_typekit_fonts"){
@@ -706,6 +641,15 @@ if ( ! function_exists( 'osetin_get_google_font_names' ) ) :
 endif;
 
 
+add_filter('style_loader_tag', 'osetin_preload_in_css_fonts_filter', 10, 2);
+
+function osetin_preload_in_css_fonts_filter($html, $handle) {
+  if($handle === 'osetin-font-in-css') {
+    $html = str_replace("type='text/css'", '', $html);
+    return str_replace("rel='stylesheet'", "rel='preload' as='font' type='font/woff2' crossorigin='anonymous'", $html);
+  }
+  return $html;
+}
 
 
 // This is done to make sure acf fields are loaded in a child theme 

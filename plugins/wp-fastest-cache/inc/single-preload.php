@@ -3,8 +3,13 @@
 		public static $id = 0;
 		public static $urls = array();
 
-		public static function init(){
-			SinglePreloadWPFC::set_id();
+		public static function init($id = false){
+			if($id){
+	            self::set_id($id);
+	        }else if(isset($_GET["post"]) && $_GET["post"]){
+	            self::set_id($_GET["post"]);
+	        }
+
 			SinglePreloadWPFC::set_urls();
 			SinglePreloadWPFC::set_urls_with_terms();
 		}
@@ -45,7 +50,7 @@
 	        </p>
 
 	        <p id="wpfc-single-preload-process" style="display: none;">
-	        	<label>Status: <span id="wpfc-single-preload-status-runnig">Running...</span><span id="wpfc-single-preload-status-completed" style="display: none; color: #33CD32; font-weight: bold;">Completed</span></label><br>
+	        	<label>Status: <span id="wpfc-single-preload-status-runnig">Running</span><span id="wpfc-single-preload-status-completed" style="display: none; color: #33CD32; font-weight: bold;">Completed</span></label><br>
 		        <label>Total: <span id="wpfc-single-preload-total-number"><?php echo count(self::$urls); ?></span></label><br>
 		        <label>Cached: <span id="wpfc-single-preload-cached-number">0</span></label><br>
 		        <label>Errors: <span id="wpfc-single-preload-error-number">0</span></label>
@@ -67,7 +72,7 @@
 	                    jQuery.ajax({
 	                      type: 'POST',
 	                      url: ajaxurl,
-	                      data: {"action": "wpfc_preload_single_save_settings", "is_enable": jQuery(this).val()},
+	                      data: {"action": "wpfc_preload_single_save_settings", "is_enable": jQuery(this).val(), "nonce" : wpfc_nonce},
 	                      dataType: "json",
 	                      cache: false, 
 	                      success: function(data){
@@ -96,14 +101,14 @@
 	        // Add the HTML for the post meta
 	    }
 
-	    public function save_settings(){
+	    public static function save_settings(){
 	        if(current_user_can('manage_options')){
 	            $res = array("success" => true);
 
 	            if(get_option("WpFastestCache_autocache")){
-	                update_option("WpFastestCache_autocache", $_POST["is_enable"]);
+	                update_option("WpFastestCache_autocache", sanitize_text_field($_POST["is_enable"]));
 	            }else{
-	                add_option("WpFastestCache_autocache", $_POST["is_enable"], null, "yes");
+	                add_option("WpFastestCache_autocache", sanitize_text_field($_POST["is_enable"]), null, "yes");
 	            }
 
 	            wp_send_json($res);
@@ -112,15 +117,33 @@
 	        wp_die("Must be admin");
 	    }
 
-		public static function set_id(){
-			if(isset($_GET["post"]) && $_GET["post"]){
-				static::$id = esc_sql($_GET["post"]);
+		public static function set_id($id) {
+	        $id = (int)$id;
 
-				if(get_post_status(static::$id) != "publish"){
-					static::$id = 0;
-				}
-			}
-		}
+	        if(get_post_status($id) === "publish"){
+	            self::$id = $id;
+	        }
+	    }
+	    
+	    public static function create_cache_for_all_urls(){
+	    	if(preg_match("/include\s*\(\s*[\'\"]\/themes\//i", wp_debug_backtrace_summary())){
+	    		return array("success" => false, "error_message" => "You cannot call this function in any theme file");
+	    	}
+
+	    	if(empty(self::$urls)){
+	    		return false;
+	    	}
+
+	    	$res_arr = array();
+
+	    	foreach (self::$urls as $url) {
+	    		$res = $GLOBALS["wp_fastest_cache"]->wpfc_remote_get($url["url"], $url["user-agent"]);
+
+	    		array_push($res_arr, array("url" => $url["url"], "success" => $res));
+	    	}
+
+	    	return $res_arr;
+	    }
 
 		public static function create_cache(){
 			$res = $GLOBALS["wp_fastest_cache"]->wpfc_remote_get($_GET["url"], $_GET["user_agent"]);
@@ -225,47 +248,95 @@
 
 	        			WpfcSinglePreload.change_status();
 	        		},
-	        		create_cache: function(url, user_agent){
-	        			var self = this;
-	        			jQuery("#wpfc-single-preload").show();
+	        		running_animation: function(){
+	        			let label = jQuery("#wpfc-single-preload-status-runnig");
+						let text = label.text();
+						let dot = 0;
 
-		        		jQuery.ajax({
-							type: 'GET',
-							url: ajaxurl,
-							data: {"action": "wpfc_preload_single", "url": url, "user_agent": user_agent},
-							dataType: "html",
-							timeout: 10000,
-							cache: false, 
-							success: function(data){
-								if(data == "true"){
-									WpfcSinglePreload.increase_cached();
+						label.text(text + ".");
+
+						self.interval = setInterval(function(){
+							text = label.text();
+							dot = text.match(/\./g);
+
+							if(dot){
+								if(dot.length < 3){
+									label.text(text + ".");
 								}else{
-									self.error_message = data;
-									WpfcSinglePreload.increase_error();
+									label.text(text.replace(/\.+$/, ""));
 								}
-							},
-							error: function(error){
-								self.error_message = error.statusText;
-								WpfcSinglePreload.increase_error();
+							}else{
+								label.text(text + ".");
 							}
-						});
+						}, 300);
+	        		},
+	        		create_cache: function(list){
+	        			var action = function(url, user_agent, list){
+		        			var self = this;
+		        			jQuery("#wpfc-single-preload").show();
+
+			        		jQuery.ajax({
+								type: 'GET',
+								url: ajaxurl,
+								data: {"action": "wpfc_preload_single", "url": url, "user_agent": user_agent, "nonce" : wpfc_nonce},
+								dataType: "html",
+								timeout: 10000,
+								cache: false, 
+								success: function(data){
+									if(data == "true"){
+										WpfcSinglePreload.increase_cached();
+									}else{
+										self.error_message = data;
+										WpfcSinglePreload.increase_error();
+									}
+
+									if(typeof list == "object"){
+										WpfcSinglePreload.create_cache(list);
+									}
+								},
+								error: function(error){
+									self.error_message = error.statusText;
+									WpfcSinglePreload.increase_error();
+
+									if(typeof list == "object"){
+										WpfcSinglePreload.create_cache(list);
+									}
+								}
+							});
+
+	        			};
+
+	        			let number_to_used = 3;
+	        			let sliced = list.slice(0, number_to_used);
+
+	        			list.splice(0, number_to_used);
+
+	        			jQuery.each(sliced, function( index, value ) {
+	        				console.log( value["url"] );
+
+	        				if(index == (number_to_used-1)){
+	        					setTimeout(function(){
+		        					action(value["url"], value["user-agent"], list);
+		        				}, 500);
+	        				}else{
+		        				setTimeout(function(){
+		        					action(value["url"], value["user-agent"], false);
+		        				}, 500);
+	        				}
+	        			});
 	        		}
 	        	};
 
 
 	        	jQuery(document).ready(function(){
+	        		if(!jQuery("#auto_cache_custom_meta_box").is(":visible")){
+	        			return;
+	        		}
+	        		
 	        		if(jQuery("#message").find("a").attr("href")){
 			        	WpfcSinglePreload.init();
-
-			        	<?php
-			        		foreach (self::$urls as $key => $value) {
-			        			?>
-			        			setTimeout(function(){
-			        				WpfcSinglePreload.create_cache("<?php echo $value["url"]; ?>", "<?php echo $value["user-agent"]; ?>");
-								}, <?php echo $key*500;?>);
-			        			<?php
-			        		}
-			        	?>
+			        	WpfcSinglePreload.running_animation();
+			        	WpfcSinglePreload.create_cache(<?php echo json_encode(self::$urls); ?>);
 	        		}
 	        	});
 	        </script>

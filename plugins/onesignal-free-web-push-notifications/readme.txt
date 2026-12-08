@@ -2,19 +2,20 @@
 Contributors: OneSignal
 Donate link: https://onesignal.com
 Tags: push notification, push notifications, desktop notifications, mobile notifications, chrome push, android, android notification, android notifications, android push, desktop notification, firefox, firefox push, mobile, mobile notification, notification, notifications, notify, onesignal, push, push messages, safari, safari push, web push, chrome
-Requires at least: 3.8
-Tested up to: 5.7
-Stable tag: 2.2.1
+Requires at least: 6.0
+Tested up to: 7.0
+Requires PHP: 7.4
+Stable tag: 3.9.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Increase engagement and drive more repeat traffic to your WordPress site with push notifications. Now a Wordpress VIP Gold Partner.
+Increase engagement and drive more repeat traffic to your WordPress site with push notifications. Now a WordPress VIP Gold Partner.
 
 == Description ==
 
 [OneSignal](https://onesignal.com) is an easy way to increase user engagement. Use OneSignal to send visitors targeted push notifications so they keep coming back. It takes just a few minutes to install.
 
-As a Wordpress VIP Gold Partner, OneSignal has been rigorously tested to handle even the highest volume use cases with reliability and ease of use.
+As a WordPress VIP Gold Partner, OneSignal has been rigorously tested to handle even the highest volume use cases with reliability and ease of use.
 
 After setup, your visitors opt-in to receive push notifications when you publish a new post. Visitors receive these notifications even after they’ve left your website, thus driving re-engagement.
 
@@ -23,7 +24,7 @@ You can configure notification delivery at preset intervals, create user segment
 OneSignal’s free plan allows targeting up to 10,000 subscribers with push notifications. Contact support@onesignal.com if you have any questions. We’d love to hear from you!
 
 = Company =
-OneSignal is trusted by over 1,189,788 developers and marketing strategists. We power push notifications for everyone from early stage startups to Fortune 500 Companies, sending over 6 billion notifications per day. It is the most popular push notification plugin on Wordpress with 100,000+ installations.
+OneSignal is trusted by over 1.8M+ developers and marketing strategists. We power push notifications for everyone from early stage startups to Fortune 500 Companies, sending over 6 billion notifications per day. It is the most popular push notification plugin on WordPress with 100,000+ installations.
 
 = Features =
 * **Supports Chrome** (Desktop & Android), **Safari** (Mac OS X), **Microsoft Edge** (Desktop & Android), **Opera** (Desktop & Android) and **Firefox** (Desktop & Android) on both HTTP and HTTPS sites.
@@ -54,18 +55,180 @@ OneSignal is trusted by over 1,189,788 developers and marketing strategists. We 
 4. Our OneSignal dashboard users page, where you can see your subscribed users.
 5. Our OneSignal dashboard sent notifications page, where you can see the status of your sent notifications.
 6. Our OneSignal dashboard notification creation page, with show some of the browser settings available.
-7. Our OneSignal Wordpress welcome notification options.
-8. Our OneSignal Wordpress setting for prompting options.
+7. Our OneSignal WordPress welcome notification options.
+8. Our OneSignal WordPress setting for prompting options.
 
 == Frequently Asked Questions ==
 
-= HTTP Site Setup Video =
-[youtube https://www.youtube.com/watch?v=j8qO9gDr9Wg]
-
-= HTTPS Site Setup Video =
-HTTPS Setup Video: [youtube https://www.youtube.com/watch?v=BeTZ2KgytC0]
+= OneSignal WordPress Plugin Setup Video =
+[youtube https://www.youtube.com/watch?v=q1mH2kCK7LQ]
 
 == Changelog ==
+
+= 3.9.2 =
+- fix: derive web_push_topic from the post ID (#431)
+
+= 3.9.1 =
+- fix: cancel scheduled notification when reverting a post to draft. (#427)
+
+= 3.9.0 =
+- fix: [SDK-4340] skip enqueueing metabox assets for disallowed post types (#418)
+- feat: show toast with notification feedback (#417)
+- chore: bump "Tested up to" WordPress core version
+
+= 3.8.1 =
+- Improve AJAX handler validation
+
+= 3.8.0 =
+- add HTML meta tag for improved debugging
+
+= 3.7.1 =
+- avoid falling back to saved post metadata for notifications options
+
+= 3.7.0 =
+- add `SDK-Wrapper` header to all OneSignal API requests
+
+= 3.6.3 =
+- prevent conflict with other "Save Settings" requests on admin
+
+= 3.6.2 =
+- improve validation on wp action hooks
+
+= 3.6.1 =
+- gate the quick-edit so a notification isn't scheduled
+
+= 3.6.0 =
+- UTM fixes: Preserve reserved query string characters while properly encoding parameters according to RFC 3986
+- Added support for rich media notifications:
+  - Android: Added `big_picture` parameter for large image display
+  - iOS: Added `ios_attachments` parameter for media attachments
+
+= 3.5.1 =
+- add null check for navigator.serviceWorker when attempting to unregister
+
+= 3.5.0 =
+- cancel scheduled notifications when a post/page is marked as trash
+
+= 3.4.0 =
+- distinguish between sending notifications on publish vs update
+
+= 3.3.1 =
+- cancel previous scheduled notifications when posts are updated via quick-edit
+
+= 3.3.0 =
+- cancel previous scheduled notifications when posts are updated
+
+= 3.2.1 =
+- Bug fix: uncheck the "Send Notification" checkbox after a post/page is published
+
+= 3.2.0 =
+- Allow users to opt into sending notification on WP pages
+- Bug fix: hide metabox on non-allowed custom post types
+- Bug fix: use os_meta array instead of accessing from post data directly
+
+= 3.1.2 =
+- Bug fix: only run form submit logic when saving admin settings
+
+= 3.1.1 =
+- Bug fix: add more robust checks to prevent error in Classic editor
+
+= 3.1.0 =
+- Support sending notifications from custom post types.
+- Uncheck the "Send notification" checkbox when a post is published
+- Bug fix: guard against cached or undefined admin values.
+
+= 3.0.6 =
+- Bug fix: prevent caching of old plugin versions
+- Bug fix: guard against Undefined array key "REQUEST_METHOD" error
+
+= 3.0.5 =
+- Change push title and content to match 2.X version
+- Bugfix: handle missing UTM parameters
+- Update documentation links
+
+= 3.0.4 =
+- Added features: auto-send on publish, UTM tags
+- Bug fixes: validation issues on settings form
+
+= 3.0.3 =
+- Bug fix: fix service worker registration issue.
+
+= 3.0.2 =
+- Adding an admin notice and updated styles to encourage settings migration.
+
+= 3.0.1 =
+WARNING: this update contains changes that may break specific setups, as detailed below:
+
+If you have made any code modifications to your Wordpress installation to directly interact with the OneSignal SDK, this version will break your implementation. Please revert your code modifications prior to upgrading and use our improved dashboard functionality to configure your OneSignal integration instead.
+
+Learn more: https://documentation.onesignal.com/docs/wordpress
+
+- Support migration to new configuration flow.
+- Simpler configuration interface.
+- Ability to target specific segments.
+- Automatically send Push Notifications when a WordPress post is published.
+- Update "Tested up to" WP 6.7.
+- Upgrades the OneSignal Web SDK (v15 --> v16).
+- Web Topics are included by default.
+- Send to mobile app subscribers, with an option to direct them to a different URL (Deep Link).
+
+= 2.4.4 =
+- Update "Tested up to" Wordpress version to 6.5
+- Update OneSignal plugin menu icon
+
+= 2.4.3 =
+- Update async attribute
+- Update setup video link
+
+= 2.4.2 =
+- Update OneSignal icons
+
+= 2.4.1 =
+- Update "Tested up to" Wordpress version 6.2
+- Fixed "OneSignal Push:There were no recipients..." error when there are subscribers
+- Fixed "OneSignal Slide Prompt" disabled setting not being respected
+
+= 2.4.0 =
+- Remove recipient count after post publishing.
+
+= 2.3.3 =
+- Update "Tested up to" Wordpress version 6.1
+
+= 2.3.2 =
+- Add nofollow robots HTML tag to prevent search engine crawling service worker scope
+
+= 2.3.1 =
+- jQuery bug fix
+
+= 2.3.0 =
+- Use `onesignal_is_amp` to allow filtering
+- Add additional sanitization to post titles
+- Add `post_id` in notification data payload
+- Fix jQuery issue leading to not showing the notice after post publish when automatic notifs are turned off
+
+= 2.2.7 =
+
+- Update tested up to tag (6.0)
+
+= 2.2.6 =
+
+- Add missing style sheets that should have been in previous version.
+
+= 2.2.5 =
+
+- Adds AMP Support. Now works with the official AMP Wordpress Plugin.
+
+= 2.2.4 =
+
+- Update tested up to tag (5.9)
+
+= 2.2.3 =
+
+- Includes minor (non-critical) security improvements to notification customization functionality
+
+= 2.2.2 =
+
+- Update tested up to version to WP 5.8
 
 = 2.2.1 =
 

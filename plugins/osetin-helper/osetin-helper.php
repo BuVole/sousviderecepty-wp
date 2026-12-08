@@ -385,21 +385,27 @@ class Osetin_Cuisines_Widget extends WP_Widget {
    * @param array $args     Widget arguments.
    * @param array $instance Saved values from database.
    */
-  public function widget( $args, $instance ) {
+public function widget( $args, $instance ) {
     echo $args['before_widget'];
     if ( ! empty( $instance['title'] ) ) {
-      echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ). $args['after_title'];
+        echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
     }
     $limit = osetin_get_field('limit', 'widget_'.$args['widget_id']);
     $include_child_categories = osetin_get_field('include_child_categories', 'widget_'.$args['widget_id']);
     $specific_ids = osetin_get_field('specific_ids', 'widget_'.$args['widget_id'], false, true);
     $attr_string = '';
-    if($limit) $attr_string.= ' limit="'.$limit.'"';
-    if($include_child_categories) $attr_string.= ' include_child_categories="true"';
-    if($specific_ids) $attr_string.= ' specific_ids="'.implode($specific_ids, ',').'"';
-    echo do_shortcode('[osetin_cuisines_icons'.$attr_string.']');
+    if ($limit) {
+        $attr_string .= ' limit="'.$limit.'"';
+    }
+    if ($include_child_categories) {
+        $attr_string .= ' include_child_categories="true"';
+    }
+    if (is_array($specific_ids) && !empty($specific_ids)) {
+        $attr_string .= ' specific_ids="'.implode(',', $specific_ids).'"';
+    }
+    echo do_shortcode('[osetin_cuisines_icons' . $attr_string . ']');
     echo $args['after_widget'];
-  }
+}
 
   /**
    * Back-end widget form.
@@ -461,21 +467,22 @@ class Osetin_Categories_Widget extends WP_Widget {
    * @param array $args     Widget arguments.
    * @param array $instance Saved values from database.
    */
-  public function widget( $args, $instance ) {
+public function widget( $args, $instance ) {
     echo $args['before_widget'];
     if ( ! empty( $instance['title'] ) ) {
-      echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ). $args['after_title'];
+        echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
     }
     $limit = osetin_get_field('limit', 'widget_'.$args['widget_id']);
     $include_child_categories = osetin_get_field('include_child_categories', 'widget_'.$args['widget_id']);
     $specific_ids = osetin_get_field('specific_ids', 'widget_'.$args['widget_id'], false, true);
     $attr_string = '';
-    if($limit) $attr_string.= ' limit="'.$limit.'"';
-    if($include_child_categories) $attr_string.= ' include_child_categories="true"';
-    if($specific_ids) $attr_string.= ' specific_ids="'.implode($specific_ids, ',').'"';
-    echo do_shortcode('[osetin_categories_icons'.$attr_string.']');
+    if($limit) $attr_string .= ' limit="'.$limit.'"';
+    if($include_child_categories) $attr_string .= ' include_child_categories="true"';
+    if($specific_ids) $attr_string .= ' specific_ids="'.implode(',', $specific_ids).'"';
+    echo do_shortcode('[osetin_categories_icons' . $attr_string . ']');
     echo $args['after_widget'];
-  }
+}
+
 
   /**
    * Back-end widget form.

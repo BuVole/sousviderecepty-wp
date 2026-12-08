@@ -5,6 +5,8 @@
  * @package WPSEO\Admin\Menu
  */
 
+use Yoast\WP\SEO\Promotions\Application\Promotion_Manager;
+
 /**
  * Admin menu base class.
  */
@@ -36,17 +38,15 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 	/**
 	 * Creates a submenu formatted array.
 	 *
-	 * @param string     $page_title Page title to use.
-	 * @param string     $page_slug  Page slug to use.
-	 * @param callable   $callback   Optional. Callback which handles the page request.
-	 * @param callable[] $hook       Optional. Hook to trigger when the page is registered.
+	 * @param string          $page_title Page title to use.
+	 * @param string          $page_slug  Page slug to use.
+	 * @param callable|null   $callback   Optional. Callback which handles the page request.
+	 * @param callable[]|null $hook       Optional. Hook to trigger when the page is registered.
 	 *
 	 * @return array Formatted submenu.
 	 */
 	protected function get_submenu_page( $page_title, $page_slug, $callback = null, $hook = null ) {
-		if ( $callback === null ) {
-			$callback = $this->get_admin_page_callback();
-		}
+		$callback ??= $this->get_admin_page_callback();
 
 		return [
 			$this->get_page_identifier(),
@@ -92,13 +92,6 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 
 		// Loop through submenu pages and add them.
 		array_walk( $submenu_pages, [ $this, 'register_submenu_page' ] );
-
-		// Set the first submenu title to the title of the first submenu page.
-		global $submenu;
-		if ( isset( $submenu[ $this->get_page_identifier() ] ) && $this->check_manage_capability() ) {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride -- This is a deliberate action.
-			$submenu[ $this->get_page_identifier() ][0][0] = $submenu_pages[0][2];
-		}
 	}
 
 	/**
@@ -138,7 +131,7 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 			$submenu_page[4],
 			$submenu_page[5],
 			$this->get_icon_svg(),
-			'99.31337'
+			99,
 		);
 
 		// If necessary, add hooks for the submenu page.
@@ -171,11 +164,6 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 	protected function register_submenu_page( $submenu_page ) {
 		$page_title = $submenu_page[2];
 
-		// We cannot use $submenu_page[1] because add-ons define that, so hard-code this value.
-		if ( $submenu_page[4] === 'wpseo_licenses' ) {
-			$page_title = $this->get_license_page_title();
-		}
-
 		/*
 		 * Handle the Google Search Console special case by passing a fake parent
 		 * page slug. This way, the sub-page is stil registered and can be accessed
@@ -188,9 +176,6 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 
 		$page_title .= ' - Yoast SEO';
 
-		// Force the general manage capability to be used.
-		$submenu_page[3] = $this->get_manage_capability();
-
 		// Register submenu page.
 		$hook_suffix = add_submenu_page(
 			$submenu_page[0],
@@ -198,7 +183,7 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 			$submenu_page[2],
 			$submenu_page[3],
 			$submenu_page[4],
-			$submenu_page[5]
+			$submenu_page[5],
 		);
 
 		// If necessary, add hooks for the submenu page.
@@ -259,13 +244,20 @@ abstract class WPSEO_Base_Menu implements WPSEO_WordPress_Integration {
 	/**
 	 * Returns the page title to use for the licenses page.
 	 *
+	 * @deprecated 25.5
+	 * @codeCoverageIgnore
+	 *
 	 * @return string The title for the license page.
 	 */
 	protected function get_license_page_title() {
 		static $title = null;
 
-		if ( $title === null ) {
-			$title = __( 'Premium', 'wordpress-seo' );
+		_deprecated_function( __METHOD__, 'Yoast SEO 25.5' );
+
+		$title ??= __( 'Upgrades', 'wordpress-seo' );
+
+		if ( YoastSEO()->classes->get( Promotion_Manager::class )->is( 'black-friday-promotion' ) && ! YoastSEO()->helpers->product->is_premium() ) {
+			$title = __( 'Upgrades', 'wordpress-seo' ) . '<span class="yoast-menu-bf-sale-badge">' . __( '30% OFF', 'wordpress-seo' ) . '</span>';
 		}
 
 		return $title;

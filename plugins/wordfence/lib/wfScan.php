@@ -74,7 +74,7 @@ class wfScan {
 		if ($expired) {
 			self::errorExit(sprintf(
 			/* translators: 1. Unix timestamp. 2. WordPress nonce. 3. Unix timestamp. */
-				__('The key used to start a scan expired. The value is: %1$s and split is: %2$s and time is: %3$d'), $expired, $storedCronKey, time()));
+				__('The key used to start a scan expired. The value is: %1$s and split is: %2$s and time is: %3$d', 'wordfence'), $expired, $storedCronKey, time()));
 		} //keys only last 60 seconds and are used within milliseconds of creation
 		
 		if (!$storedCronKey) {
@@ -96,7 +96,9 @@ class wfScan {
 		}
 		wfConfig::set('currentCronKey', '');
 		/* --------- end cronkey check ---------- */
-		
+
+		wfScanMonitor::logLastSuccess();
+
 		$scanMode = wfScanner::SCAN_TYPE_STANDARD;
 		if (isset($_GET['scanMode']) && wfScanner::isValidScanType($_GET['scanMode'])) {
 			$scanMode = $_GET['scanMode'];
@@ -105,6 +107,8 @@ class wfScan {
 
 		wfConfig::remove('scanStartAttempt');
 		$isFork = ($_GET['isFork'] == '1' ? true : false);
+
+		wfScanMonitor::handleStageStart($isFork);
 
 		if(! $isFork){
 			self::status(4, 'info', __("Checking if scan is already running", 'wordfence'));
@@ -178,7 +182,7 @@ class wfScan {
 					if ($scanController->schedulingMode() == wfScanner::SCAN_SCHEDULING_MODE_AUTOMATIC && $isScheduled) {
 						if (isset($response['defer'])) {
 							$defer = (int) $response['defer'];
-							wordfence::status(2, 'info', sprintf(/* translators: Time until. */ __("Deferring scheduled scan by %s"), wfUtils::makeDuration($defer)));
+							wordfence::status(2, 'info', sprintf(/* translators: Time until. */ __("Deferring scheduled scan by %s", 'wordfence'), wfUtils::makeDuration($defer)));
 							wfConfig::set('lastScheduledScanStart', 0);
 							wfConfig::set('lastScanCompleted', 'ok');
 							wfConfig::set('lastScanFailureType', false);
@@ -210,6 +214,7 @@ class wfScan {
 			wfUtils::clearScanLock();
 			$peakMemory = self::logPeakMemory();
 			self::status(2, 'info', sprintf(
+				/* translators: 1. Bytes of memory. 2. Bytes of memory. */
 				__('Wordfence used %1$s of memory for scan. Server peak memory usage was: %2$s', 'wordfence'),
 				wfUtils::formatBytes($peakMemory - self::$peakMemAtStart),
 				wfUtils::formatBytes($peakMemory)
@@ -228,7 +233,7 @@ class wfScan {
 			));
 			self::status(2, 'error', sprintf(/* translators: Error message. */ __("Scan terminated with error: %s", 'wordfence'), $e->getMessage()));
 			
-			$nextScheduledScan = wordfence::getNextScanStartTimestamp();
+			$nextScheduledScan = wfScanner::shared()->nextScheduledScanTime();
 			if ($nextScheduledScan !== false && $nextScheduledScan - time() > 21600 /* 6 hours */) {
 				$nextScheduledScan = time() + 3600;
 				wfScanner::shared()->scheduleSingleScan($nextScheduledScan);

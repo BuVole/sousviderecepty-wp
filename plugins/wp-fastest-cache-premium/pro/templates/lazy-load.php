@@ -121,110 +121,116 @@
 	</div>
 </div>
 <script type="text/javascript">
-	jQuery("#wpFastestCacheLazyLoad").click(function(e){
-		if(jQuery(this).is(':checked')){
-			if(jQuery("div[id^='wpfc-modal-lazyload-']").length === 0){
-				Wpfc_New_Dialog.dialog("wpfc-modal-lazyload", {
-						next: function(){
-							if(Wpfc_New_Dialog.clone.find("div.wiz-cont:visible").attr("wpfc-page") == 1){
-								var custom_url_el = Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']");
 
-								if(custom_url_el.is(":visible")){
-									if(custom_url_el.val().trim().length > 0){
-										Wpfc_New_Dialog.hide_button("next");
-										Wpfc_New_Dialog.show_button("back");
-										Wpfc_New_Dialog.show_button("finish");
-										Wpfc_New_Dialog.show_page(2);
+	function open_lazy_load_modal(){
+		if(jQuery("div[id^='wpfc-modal-lazyload-']").length === 0){
+			Wpfc_New_Dialog.dialog("wpfc-modal-lazyload", {
+					next: function(){
+						if(Wpfc_New_Dialog.clone.find("div.wiz-cont:visible").attr("wpfc-page") == 1){
+							var custom_url_el = Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']");
 
-										custom_url_el.css("background-color", "white");
-									}else{
-										custom_url_el.css("background-color", "red");
-									}
-								}else{
+							if(custom_url_el.is(":visible")){
+								if(custom_url_el.val().trim().length > 0){
 									Wpfc_New_Dialog.hide_button("next");
 									Wpfc_New_Dialog.show_button("back");
 									Wpfc_New_Dialog.show_button("finish");
 									Wpfc_New_Dialog.show_page(2);
-								}
-								
-							}
-						},
-						back: "default",
-						finish: function(e){
-							jQuery("#wpFastestCacheLazyLoad_keywords").val(jQuery("div[id^='wpfc-modal-lazyload']").find(".keyword-item-list li.keyword-item a.keyword-label").map(function(){return this.text;}).get().join(","));
-							
-							if(jQuery("#wpFastestCacheLazyLoad_placeholder").length > 0){
-								var placeholder_value = Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val();
-								if(placeholder_value.match(/^custom/)){
-									placeholder_value = "custom_" + Wpfc_New_Dialog.clone.find("input[name='custom-url']").val();
-								}
 
-								jQuery("#wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
-							}
-
-							if(jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").length){
-								var exclude_full_size_img = jQuery("div[id^='wpfc-modal-lazyload']").find("input[id^='wpFastestCacheLazyLoad_exclude_full_size_img']").prop("checked");
-
-								if(exclude_full_size_img){
-									jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").attr('checked', true);
+									custom_url_el.css("background-color", "white");
 								}else{
-									jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").remove();
+									custom_url_el.css("background-color", "red");
 								}
-							}
-
-							Wpfc_New_Dialog.remove(e);
-
-						}
-					}, function(dialog){
-						if(jQuery("#wpFastestCacheLazyLoad_placeholder").length == 0){
-							Wpfc_New_Dialog.show_page(2);
-							Wpfc_New_Dialog.show_button("finish");
-						}else{
-							var placeholder_value = jQuery("#wpFastestCacheLazyLoad_placeholder").val();
-
-							if(placeholder_value.match(/^custom/)){
-								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val("custom");
-								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").hide();
-								Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").show();
-								Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
-								Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").val(placeholder_value.replace(/^custom_/, ""));
 							}else{
-								Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
+								Wpfc_New_Dialog.hide_button("next");
+								Wpfc_New_Dialog.show_button("back");
+								Wpfc_New_Dialog.show_button("finish");
+								Wpfc_New_Dialog.show_page(2);
+							}
+							
+						}
+					},
+					back: "default",
+					finish: function(e){
+						jQuery("#wpFastestCacheLazyLoad_keywords").val(jQuery("div[id^='wpfc-modal-lazyload']").find(".keyword-item-list li.keyword-item a.keyword-label").map(function(){return this.text;}).get().join(","));
+						
+						if(jQuery("#wpFastestCacheLazyLoad_placeholder").length > 0){
+							var placeholder_value = Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val();
+							if(placeholder_value.match(/^custom/)){
+								placeholder_value = "custom_" + Wpfc_New_Dialog.clone.find("input[name='custom-url']").val();
 							}
 
-							Wpfc_New_Dialog.show_page(1);
-							Wpfc_New_Dialog.show_button("next");
+							jQuery("#wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
 						}
 
-						Wpfc_New_Dialog.insert_keywords("wpfc-modal-lazyload", jQuery("#wpFastestCacheLazyLoad_keywords").val());
+						if(jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").length){
+							var exclude_full_size_img = jQuery("div[id^='wpfc-modal-lazyload']").find("input[id^='wpFastestCacheLazyLoad_exclude_full_size_img']").prop("checked");
 
-						// to show custom placeholder text
-						Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").change(function(e){
-							if(jQuery(e.target).val() == "custom"){
-								Wpfc_New_Dialog.clone.find("input[name='custom-url']").show();
-								Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
-								jQuery(e.target).hide();
+							if(exclude_full_size_img){
+								jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").attr('checked', true);
+							}else{
+								jQuery("#wpFastestCacheLazyLoad_exclude_full_size_img").remove();
 							}
-						});
+						}
 
-						// to hide custom placeholder text
-						Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").click(function(){
-							Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").val("default");
-							Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").show();
-							Wpfc_New_Dialog.clone.find("input[name='custom-url'], .dashicons.dashicons-trash").hide();
-						});
-
-						// to disable the space for the custom placeholder
-						Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").keypress(function(e){
-							if(e.which == 32){
-								return false;
-							}
-						});
-
+						Wpfc_New_Dialog.remove(e);
 
 					}
-				);
-			}
+				}, function(dialog){
+					if(jQuery("#wpFastestCacheLazyLoad_placeholder").length == 0){
+						Wpfc_New_Dialog.show_page(2);
+						Wpfc_New_Dialog.show_button("finish");
+					}else{
+						var placeholder_value = jQuery("#wpFastestCacheLazyLoad_placeholder").val();
+
+						if(placeholder_value.match(/^custom/)){
+							Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val("custom");
+							Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").hide();
+							Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").show();
+							Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
+							Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").val(placeholder_value.replace(/^custom_/, ""));
+						}else{
+							Wpfc_New_Dialog.clone.find("div.window-content select.wpFastestCacheLazyLoad_placeholder").val(placeholder_value);
+						}
+
+						Wpfc_New_Dialog.show_page(1);
+						Wpfc_New_Dialog.show_button("next");
+					}
+
+					Wpfc_New_Dialog.insert_keywords("wpfc-modal-lazyload", jQuery("#wpFastestCacheLazyLoad_keywords").val());
+
+					// to show custom placeholder text
+					Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").change(function(e){
+						if(jQuery(e.target).val() == "custom"){
+							Wpfc_New_Dialog.clone.find("input[name='custom-url']").show();
+							Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").show();
+							jQuery(e.target).hide();
+						}
+					});
+
+					// to hide custom placeholder text
+					Wpfc_New_Dialog.clone.find(".dashicons.dashicons-trash").click(function(){
+						Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").val("default");
+						Wpfc_New_Dialog.clone.find(".wpFastestCacheLazyLoad_placeholder").show();
+						Wpfc_New_Dialog.clone.find("input[name='custom-url'], .dashicons.dashicons-trash").hide();
+					});
+
+					// to disable the space for the custom placeholder
+					Wpfc_New_Dialog.clone.find("div.window-content input[name='custom-url']").keypress(function(e){
+						if(e.which == 32){
+							return false;
+						}
+					});
+
+
+				}
+			);
+		}
+
+	}
+
+	jQuery("#wpFastestCacheLazyLoad").click(function(e){
+		if(jQuery(this).is(':checked')){
+			open_lazy_load_modal();
 		}
 	});
 </script>

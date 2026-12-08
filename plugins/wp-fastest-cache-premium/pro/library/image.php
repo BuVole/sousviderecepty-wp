@@ -15,6 +15,10 @@
 				$this->id = intval($_GET["id"]);
 			}
 
+			if(isset($_GET["id_manually"]) && $_GET["id_manually"]){
+				$this->id = intval($_GET["id_manually"]);
+			}
+
 			$this->create_api_key();
 			$this->uploadDir = wp_upload_dir();
 		}
@@ -23,6 +27,96 @@
 			if(!get_option("WpFc_api_key")){
 				update_option("WpFc_api_key", md5(microtime(true)));
 			}
+		}
+
+		public function get_country_list(){
+			$countries = '{
+				"america" : "AI, AR, AW, BS, BB, BZ, BM, BO, BR, VG, CA, KY, CL, CO, CR, CU, CW, DM, DO, EC, SV, FK, GL, GP, GT, GY, HT, HN, JM, MX, MS, NI, PA, PY, PE, PR, BL, KN, LC, MF, PM, VC, SR, TT, US, UY, VE",
+				"oceania" : "AS, AU, CK, TL, FJ, PF, GU, KI, MH, FM, NR, NC, NZ, NU, NF, MP, PW, PG, PN, WS, SB, TK, TV, VU",
+				"asia" : "AF, AM, AZ, BH, BD, BT, BN, KH, CN, GE, HK, IN, ID, IR, IQ, JP, JO, KW, KG, LA, LB, MO, MY, MV, MN, MM, NP, KP, OM, PK, PH, QA, SA, SG, KR, LK, SY, TW, TJ, TH, TM, AE, UZ, VN, YE",
+				"w_europe" : "AD, AT, BE, DK, FO, FR, DE, GI, IS, IE, IM, IT, LI, LU, MT, MC, NL, PT, SM, ES, CH, GB, VA",
+				"e_europe" : "AL, BY, BA, BG, HR, CY, CZ, EE, FI, GR, HU, KZ, IL, XK, LV, LT, MK, MD, ME, NO, PL, RO, RU, RS, SK, SI, SE, TR, UA",
+				"africa" : "DZ, AO, BJ, BW, BF, BI, CM, CV, CF, KM, CD, DJ, EG, GQ, ER, ET, GA, GM, GH, GN, GW, CI, KE, LS, LR, LY, MG, MW, ML, MR, MU, MA, MZ, NA, NE, NG, CG, RE, RW, SH, ST, SN, SC, SL, SO, ZA, SS, SD, SZ, TZ, TG, TN, UG, EH, ZM, ZW"
+			}';
+
+			return $countries;
+		}
+
+		public function get_server_list(){
+			$servers = '{
+
+
+					   "na": [
+							   {"key": "la", "time":0,"flag":"us","location":"Los Ang","color":"red", "url":"https://la.wpfastestcache.com"},
+					   		   {"key": "dal", "time":0,"flag":"us","location":"Dallas","color":"red", "url":"https://dallas.wpfastestcache.com"},
+					   		   {"key": "dc", "time":0,"flag":"us","location":"New York","color":"red", "url":"https://dc.wpfastestcache.com"},
+							   {"key": "stlo", "time":0,"flag":"us","location":"St. Louis","color":"red", "url":"https://stlouis.wpfastestcache.com"}
+					   		 ],
+
+					   "euw": [
+					   		   {"key": "fran", "time":0,"flag":"de","location":"Frankfurt","color":"red", "url":"https://frankfurt.wpfastestcache.com"},
+					   		   {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
+							   {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+							   {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+							   {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+							   {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"}
+					   		 ],
+
+					   	"eue": [
+					   		   {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+							   {"key": "pl", "time":0,"flag":"de","location":"Poland","color":"red", "url":"https://pl.wpfastestcache.com"},
+							   {"key": "cz", "time":0,"flag":"de","location":"Czech Republic","color":"red", "url":"https://cz.wpfastestcache.com"},
+							   {"key": "tr", "time":0,"flag":"de","location":"Turkey","color":"red", "url":"https://tr.wpfastestcache.com"}
+					   		 ],
+
+					   	"AT": [
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+						        {"key": "pl", "time":0,"flag":"de","location":"Poland","color":"red", "url":"https://pl.wpfastestcache.com"}
+						    ],
+						    
+					   	"CH": [
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"}
+						    ],
+
+					   	"DE": [
+						        {"key": "fran", "time":0,"flag":"de","location":"Frankfurt","color":"red", "url":"https://frankfurt.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
+						        {"key": "cz", "time":0,"flag":"de","location":"Czech Republic","color":"red", "url":"https://cz.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"}
+						    ],
+
+						"GB": [
+						        {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"}
+						    ],
+
+						"FR": [
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"}
+						    ],
+
+
+						"IT": [
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"}
+						    ],
+
+					   "as": [
+							   {"key": "au", "time":0,"flag":"sg","location":"Australia","color":"red", "url":"https://au.wpfastestcache.com"},
+							   {"key": "jp", "time":0,"flag":"jp","location":"Japan","color":"red", "url":"https://jp.wpfastestcache.com"}
+							 ]
+					}';
+
+			return $servers;
 		}
 
 
@@ -63,26 +157,28 @@
 			return $this->get_count_only($query_images_args);
 		}
 
-		public function get_total_image_error_number(){
-			$query_images_args = array();
-			
-			$query_images_args['post_type'] = 'attachment';
-			$query_images_args['post_mime_type'] = array('image/jpeg', 'image/png');
-			$query_images_args['post_status'] = 'inherit';
-			$query_images_args['posts_per_page'] = -1;
-			$query_images_args['meta_query'] = array(
-										array(
-											'key' => 'wpfc_optimisation',
-											'compare' => 'EXISTS'
-											),
-										array(
-											'key' => 'wpfc_optimisation',
-											'value' => base64_encode('"error_code"'),
-											'compare' => 'LIKE'
-											)
-										);
-			return $this->get_count_only($query_images_args);
+		public function get_total_image_error_number() {
+		    global $wpdb;
+
+		    $meta_key   = 'wpfc_optimisation';
+		    $meta_value = '%' . $wpdb->esc_like( base64_encode('"error_code"') ) . '%';
+
+		    $sql = "
+		        SELECT COUNT(DISTINCT p.ID)
+		        FROM {$wpdb->posts} p
+		        INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID
+		        WHERE p.post_type = 'attachment'
+		          AND p.post_status = 'inherit'
+		          AND p.post_mime_type IN ('image/jpeg', 'image/png')
+		          AND pm.meta_key = %s
+		          AND pm.meta_value LIKE %s
+		    ";
+
+		    return (int) $wpdb->get_var(
+		        $wpdb->prepare($sql, $meta_key, $meta_value)
+		    );
 		}
+
 
 		public function null_posts_groupby(){
 			return "";
@@ -124,26 +220,109 @@
 			return $this->get_count_only($query_images_args);
 		}
 
-		public function get_total_pending_image_number(){
-			$query_images_args = array();
-			
-			$query_images_args['post_type'] = 'attachment';
-			$query_images_args['post_mime_type'] = array('image/jpeg', 'image/png');
-			$query_images_args['post_status'] = 'inherit';
-			$query_images_args['posts_per_page'] = -1;
-			$query_images_args['meta_query'] = array(
-										array(
-											'key' => '_wp_attachment_metadata',
-											'compare' => 'EXISTS'
-											),
-										array(
-											'key' => 'wpfc_optimisation',
-											'compare' => 'NOT EXISTS'
-											)
-										);
+		public function get_total_excluded_image_number() {
 
-			return $this->get_count_only($query_images_args);
+		    global $wpdb;
+
+		    $mime_types = array(
+		        'image/jpeg',
+		        'image/png'
+		    );
+
+		    // IN() için placeholder üret
+		    $placeholders = implode(',', array_fill(0, count($mime_types), '%s'));
+
+		    $sql = $wpdb->prepare(
+		        "
+		        SELECT COUNT(DISTINCT p.ID)
+		        FROM {$wpdb->posts} AS p
+
+		        /* _wp_attachment_metadata EXISTS */
+		        INNER JOIN {$wpdb->postmeta} AS pm_meta
+		            ON pm_meta.post_id = p.ID
+		            AND pm_meta.meta_key = %s
+
+		        /* wpfc_optimisation NOT EXISTS */
+		        LEFT JOIN {$wpdb->postmeta} AS pm_opt
+		            ON pm_opt.post_id = p.ID
+		            AND pm_opt.meta_key = %s
+
+		        /* _wpfc_optimize_exclude EXISTS */
+		        INNER JOIN {$wpdb->postmeta} AS pm_exclude
+		            ON pm_exclude.post_id = p.ID
+		            AND pm_exclude.meta_key = %s
+
+		        WHERE p.post_type = %s
+		          AND p.post_status = %s
+		          AND p.post_mime_type IN ($placeholders)
+		          AND pm_opt.post_id IS NULL
+		        ",
+		        array_merge(
+		            array(
+		                '_wp_attachment_metadata',
+		                'wpfc_optimisation',
+		                '_wpfc_optimize_exclude',
+		                'attachment',
+		                'inherit'
+		            ),
+		            $mime_types
+		        )
+		    );
+
+		    return (int) $wpdb->get_var($sql);
 		}
+
+
+		public function get_total_pending_image_number() {
+
+		    global $wpdb;
+
+		    $mime_types = array(
+		        'image/jpeg',
+		        'image/png'
+		    );
+
+		    // Prepare için IN() kısmını dinamik oluşturuyoruz
+		    $placeholders = implode(',', array_fill(0, count($mime_types), '%s'));
+
+		    $sql = $wpdb->prepare(
+		        "
+		        SELECT COUNT(DISTINCT p.ID)
+		        FROM {$wpdb->posts} AS p
+
+		        INNER JOIN {$wpdb->postmeta} AS pm_meta
+		            ON pm_meta.post_id = p.ID
+		            AND pm_meta.meta_key = %s
+
+		        LEFT JOIN {$wpdb->postmeta} AS pm_opt
+		            ON pm_opt.post_id = p.ID
+		            AND pm_opt.meta_key = %s
+
+		        LEFT JOIN {$wpdb->postmeta} AS pm_exclude
+		            ON pm_exclude.post_id = p.ID
+		            AND pm_exclude.meta_key = %s
+
+		        WHERE p.post_type = %s
+		          AND p.post_status = %s
+		          AND p.post_mime_type IN ($placeholders)
+		          AND pm_opt.post_id IS NULL
+		          AND pm_exclude.post_id IS NULL
+		        ",
+		        array_merge(
+		            array(
+		                '_wp_attachment_metadata',
+		                'wpfc_optimisation',
+		                '_wpfc_optimize_exclude',
+		                'attachment',
+		                'inherit'
+		            ),
+		            $mime_types
+		        )
+		    );
+
+		    return (int) $wpdb->get_var($sql);
+		}
+
 
 		public function hook(){
 			add_action('wp_ajax_wpfc_revert_image_ajax_request', array($this, "wpfc_revert_image_ajax_request"));
@@ -245,6 +424,8 @@
 				update_post_meta($this->id, 'wpfc_optimisation_reduction', 0);
 				update_post_meta($this->id, 'wpfc_optimisation', base64_encode(json_encode($metaOptimized)));
 
+				delete_option("WpFcLastImageId");
+
 				return array("Image has been optimizedxx", "success", $this->id, 100);
 			}else{
 				$this->setName();
@@ -261,6 +442,8 @@
 
 				update_post_meta($this->id, 'wpfc_optimisation_reduction', 0);
 				update_post_meta($this->id, 'wpfc_optimisation', base64_encode(json_encode($metaOptimized)));
+
+				delete_option("WpFcLastImageId");
 
 				return array("Image has been optimizedxx", "success", $this->id, 100);
 			}
@@ -287,6 +470,9 @@
 				$percentage = isset($optimized_before["percentage"]) && $optimized_before["percentage"] ? $optimized_before["percentage"] : 0;
 
 				if(count($this->images) == 0){
+
+					delete_option("WpFcLastImageId");
+
 					return array("Image has been optimizedxx", "success", "", 100);
 				}
 
@@ -333,7 +519,7 @@
 				// }
 
 				$percentage = $this->update_meta($total_reduction, $metaOptimized);
-
+				
 				return array("Image has been optimizedxx", "success", $this->id, $percentage);
 			}
 		}
@@ -369,9 +555,13 @@
 						$exist = false;
 
 						for($i=0; $i < count($meta_temp); $i++){
-							if($meta_temp["file"] == $m_value["file"]){
-								$exist = true;
+
+							if(isset($m_value["file"]) && isset($meta_temp["file"])){
+								if($meta_temp["file"] == $m_value["file"]){
+									$exist = true;
+								}
 							}
+							
 						}
 
 						if(!$exist){
@@ -537,7 +727,7 @@
 						if(@copy($destination_path, $destination_move_source_path)){
 
 							if(file_exists($destination_move_source_path)){
-								if(filesize($destination_move_source_path) > 0){
+								if(filesize($destination_move_source_path) > 50){
 									$diff = $this->compareSizes($source_path, $destination_path);
 									unlink($source_path);
 									unlink($destination_path);
@@ -586,6 +776,7 @@
 				$response = wp_remote_get($this->location."/image/webp/".$url, 
 							array('user-agent' => $_SERVER["HTTP_HOST"], 
 								'timeout' => 20,
+								'sslverify' => false,
 								'headers' => array(
 									// READ: cache-control causes an issue so removed => Notice:  Array to string conversion in /wp-includes/class-http.php on line 1484
 									//"cache-control" => array("no-store, no-cache, must-revalidate", "post-check=0, pre-check=0")
@@ -616,11 +807,14 @@
 			}
 
 
-
+			if(preg_match("/\s/", $url)){
+				$url = base64_encode($url);
+			}
 
 
 			$response = wp_remote_get($this->location."/image/compress/".$url, 
 						array('user-agent' => $_SERVER["HTTP_HOST"], 
+							'sslverify' => false,
 							'timeout' => 20,
 							'headers' => array(
 								// READ: cache-control causes an issue so removed => Notice:  Array to string conversion in /wp-includes/class-http.php on line 1484
@@ -699,19 +893,42 @@
 			return array("success" => true, "error_message" => "");
 		}
 
-		public function set_server_location(){
-			if(isset($_GET["server_url"]) && $_GET["server_url"]){
-				$this->location = $_GET["server_url"];
-			}else{
-				$this->location = "https://nuremberg.wpfastestcache.com";
-			}
+		public function set_server_location() {
+		    if (!empty($_GET["server_url"])) {
+		        $url = sanitize_text_field($_GET["server_url"]);
+
+		        // Sunucu URL'si beklenen domain formatında mı?
+		        if (filter_var($url, FILTER_VALIDATE_URL)) {
+		            $this->location = $url;
+		        }
+		    }
 		}
 
+
 		public function setId(){
-			if(isset($_GET["id"]) && $_GET["id"]){
+			global $wpdb;
+
+			$last_id = $wpdb->get_var("SELECT `option_value` FROM `$wpdb->options` WHERE option_name = 'WpFcLastImageId';");
+			//$last_id = get_option("WpFcLastImageId")
+			
+			if(isset($_GET["id_manually"]) && $_GET["id_manually"]){
+				$this->id = intval($_GET["id_manually"]);
+			}else if($last_id){
+				$this->id = $last_id;
+			}else if(isset($_GET["id"]) && $_GET["id"]){
 				$this->id = intval($_GET["id"]);
 			}else{
 				$this->id = $this->getFirstId();
+
+				if($this->id){
+					//add_option("WpFcLastImageId", $this->id, null, "yes");
+
+					$wpdb->insert($wpdb->options, array(
+					    'option_name' => 'WpFcLastImageId',
+					    'option_value' => $this->id,
+					    'autoload' => 'yes'
+					));
+				}
 			}
 		}
 
@@ -813,11 +1030,11 @@
 		}
 
 		public function setPath(){
-			$this->path = $this->uploadDir['basedir']."/".preg_replace("/".preg_quote($this->name, "/").".+/", "", $this->metadata["file"]);
+			$this->path = $this->uploadDir['basedir']."/".preg_replace("/".preg_quote($this->name, "/")."\..+/", "", $this->metadata["file"]);
 		}
 
 		public function setUrl(){
-			$this->url = $this->uploadDir['baseurl']."/".preg_replace("/".preg_quote($this->name, "/").".+/", "", $this->metadata["file"]);
+			$this->url = $this->uploadDir['baseurl']."/".preg_replace("/".preg_quote($this->name, "/")."\..+/", "", $this->metadata["file"]);
 		}
 
 		public function setName(){
@@ -887,7 +1104,11 @@
 					array(
 						'key' => '_wp_attachment_metadata',
 						'compare' => 'EXISTS'
-					)
+					),
+					array(
+		                'key'     => '_wpfc_optimize_exclude',
+		                'compare' => 'NOT EXISTS' // not excluded
+		            )
 				)
 			);
 
@@ -897,6 +1118,10 @@
 		}
 
 		public function wpfc_update_image_list_ajax_request(){
+			if(!wp_verify_nonce($_REQUEST["nonce"], 'wpfc-statics-nonce')){
+				die( 'Security check' );
+			}
+			
 			if(current_user_can('manage_options')){
 				$query_images_args = array();
 				
@@ -933,7 +1158,22 @@
 
 						array_push($query_images_args['meta_query'], $filter);
 						array_push($query_images_args['meta_query'], $filter_second);
+					}else if($_GET["filter"] == "excluded"){
+
+						$query_images_args['meta_query'] = array();
+
+					    $filter_excluded = array(
+					        'key'     => '_wpfc_optimize_exclude',
+					        'compare' => 'EXISTS'
+					    );
+
+
+					    // Add to meta query
+					    array_push($query_images_args['meta_query'], $filter_excluded);
+
+
 					}
+
 				}
 
 
@@ -947,50 +1187,86 @@
 			}
 		}
 
-		public function get_credit(){
-			if($credit = get_transient("WpFc_credit")){
-				if(isset($_GET["credit"]) && $_GET["credit"] && $_GET["credit"] == "true"){
-					$credit = $credit - 1;
-					
-					
-					set_transient("WpFc_credit", $credit, 100);
 
-					return $credit;
-				}else{
-					return $credit;
-				}
-			}else{
-				$domain = preg_replace("/^www\d*\./", "", $_SERVER["HTTP_HOST"]);
 
-				$response = wp_remote_get("https://api.wpfastestcache.net/user/".$domain."/xcredit/".get_option("WpFc_api_key"), 
-					array('timeout' => 5 ) 
-				);
 
-				if ( !$response || is_wp_error( $response ) ) {
-					return $response->get_error_message();
-				}else{
-					if(wp_remote_retrieve_response_code($response) == 200){
-						$credit = wp_remote_retrieve_body( $response );
 
-						if (!is_numeric($credit)) {
-							return "Error Occured"; 
-						}
 
-						set_transient("WpFc_credit", $credit, 100);
+		public function get_credit($current = false){
+			$option_key = "WpFc_credit";
 
-						return $credit;
-					}else{
-						if($credit = get_transient("WpFc_credit")){
-							return $credit;
-						}
+			if($current === false){			
+			    $cache_lifetime = 6 * 60 * 60; // 6 saat
 
-						return "Error Occured";
-					}
-				}
+			    $data = get_option($option_key);
+
+			    $credit     = isset($data['credit']) ? (int)$data['credit'] : false;
+			    $saved_time = isset($data['time']) ? (int)$data['time'] : 0;
+
+			    $is_expired = true;
+
+			    if ($credit !== false && $saved_time > 0) {
+			        if ((time() - $saved_time) < $cache_lifetime) {
+			            $is_expired = false;
+			        }
+			    }
+
+			    // ✅ CACHE GEÇERLİYSE
+			    if (!$is_expired) {
+			        return $credit;
+			    }
 			}
+
+		    // ❌ CACHE YOKSA VEYA 6 SAATTEN ESKİYSE → CURL
+		    $domain = preg_replace("/^www\d*\./", "", $_SERVER["HTTP_HOST"]);
+
+		    $response = wp_remote_get(
+		        "https://api.wpfastestcache.net/user/" . $domain . "/xcredit/" . get_option("WpFc_api_key"),
+		        [
+		            'timeout'   => 10,
+		            'sslverify' => false,
+		        ]
+		    );
+
+		    // ❌ CURL HATASI → ESKİ KAYIT VARSA ONU DÖN
+		    if (!$response || is_wp_error($response)) {
+		        return ($credit !== false) ? $credit : "Request failed";
+		    }
+
+		    // ✅ CURL BAŞARILI
+		    if (wp_remote_retrieve_response_code($response) == 200) {
+
+		        $credit = wp_remote_retrieve_body($response);
+
+		        if (!is_numeric($credit)) {
+		            return "Error Occured";
+		        }
+
+		        update_option($option_key, [
+		            'credit' => (int)$credit,
+		            'time'   => time()
+		        ]);
+
+		        return (int)$credit;
+		    }
+
+		    // ❌ API 200 dönmediyse → eski varsa onu döndür
+		    return ($credit !== false) ? $credit : "Error Occured";
 		}
 
+
+
+
+
+
+
+
+
 		public function wpfc_statics_ajax_request(){
+			if(!wp_verify_nonce($_REQUEST["nonce"], 'wpfc-statics-nonce')){
+				die( 'Security check' );
+			}
+
 			if(current_user_can('manage_options')){
 				$res = array(
 							"total_image_number" => $this->get_total_image_number(),
@@ -998,20 +1274,29 @@
 							"optimized" => 0,
 							//"optimized" => $this->get_total_optimized_image_number(),
 							"pending" => $this->get_total_pending_image_number(),
+							"excluded" => $this->get_total_excluded_image_number(),
 							"reduction" => $this->get_total_reduction_image_number(),
 							"percent" => 0,
 							"credit" => $this->get_credit()
 							);
-				$res["optimized"] = $res["total_image_number"] - $res["pending"] - $res["error"];
+				$res["optimized"] = $res["total_image_number"] - $res["pending"] - $res["error"] - $res["excluded"];
 
 				if($res["total_image_number"] > 0){
-					$res["percent"] = ($res["total_image_number"] - $res["pending"] - $res["error"])*100/$res["total_image_number"];
+					$res["percent"] = ($res["optimized"])*100/($res["total_image_number"] - $res["excluded"]);
 				}else{
 					$res["percent"] = 0;
 				}
 				
 				$res["percent"] = number_format($res["percent"], 2);
-				$res["reduction"] = $res["reduction"]/1000;
+				$res["reduction"] = $res["reduction"]/1024;
+
+
+				if ($res["reduction"] >= 1000) {
+				    $res["reduction"] = round($res["reduction"] / 1024, 2) . " MB";
+				} else {
+				    $res["reduction"] = round($res["reduction"], 2) . " KB";
+				}
+
 				
 				die(json_encode($res));
 			}else{
@@ -1020,6 +1305,10 @@
 		}
 
 		public function wpfc_optimize_image_ajax_request(){
+			if(!wp_verify_nonce($_REQUEST["nonce"], 'wpfc-statics-nonce')){
+				die( 'Security check' );
+			}
+			
 			if(current_user_can('manage_options')){
 				$res = $this->optimizeFirstImage();
 				$res[1] = isset($res[1]) ? $res[1] : "";
@@ -1042,7 +1331,13 @@
 		}
 
 		public function wpfc_revert_image_ajax_request(){
+			if(!wp_verify_nonce($_REQUEST["nonce"], 'wpfc-statics-nonce')){
+				die( 'Security check' );
+			}
+			
 			if(current_user_can('manage_options')){
+				delete_option("WpFcLastImageId");
+				
 				if($this->id){
 					$valueJson = get_post_meta($this->id, 'wpfc_optimisation', true);
 
@@ -1051,7 +1346,7 @@
 
 					if(count($std) == 1 && isset($std[0]) && $std[0]){
 						if(isset($std[0]->error_code) && $std[0]->error_code){
-							if($std[0]->error_code == 18){
+							if($std[0]->error_code == 18 || $std[0]->error_code == 5){
 								delete_post_meta($this->id, "wpfc_optimisation");
 								delete_post_meta($this->id, "wpfc_optimisation_reduction");
 
@@ -1199,108 +1494,142 @@
 			return $arr;
 		}
 
-		public function image_list_content($query_images_args = array()){
-			$query_image = new WP_Query( $query_images_args );
-
-			$return_output = "";
-
-			if(count($query_image->posts) > 0){
-				foreach ($query_image->posts as $key => $post) {
-					$valueJson = get_post_meta( $post->ID, 'wpfc_optimisation', true);
-
-					$tmpvalueJson = base64_decode($valueJson);
-					$std = json_decode($tmpvalueJson);
-
-					$revert = true;
-					// $revert = false;
-
-					// foreach ($std as $keyTmp => $valueTmp) {
-					// 	if (array_key_exists("error_code", $valueTmp)){
-					// 		$revert = true;
-					// 		break;
-					// 	}
-					// }
-
-					$std = $this->push_main_image($std);
-
-					foreach ($std as $stdKey => $stdValue){
-						$template_name = $stdKey === 0 ? "image_line_first.html" : "image_line.html";
-
-						if($content = @file_get_contents($this->get_template_path($template_name))){
-
-							$stdValue->destination_path = isset($stdValue->destination_path) ? $stdValue->destination_path : "";
-							$stdValue->reduction = isset($stdValue->reduction) ? $stdValue->reduction : 0;
-							
-							if($stdKey === 0 && $revert){
-								$revert_button = "";
-							}else{
-								$revert_button = "display:none;";
-							}
-
-							if(isset($stdValue->error_code) && $stdValue->error_code == 8){
-								$revert_button = "display:none;";
-							}
-
-							if(file_exists($stdValue->destination_path)){
-								$backup_url = str_replace($this->uploadDir['baseurl'], $this->uploadDir['baseurl']."/wpfc-backup",$stdValue->url)."?v=".time();
-								$backup_title = "Backup Image";
-								$backup_error_style = "";
-							}else{
-								if(isset($stdValue->error_code) && $stdValue->error_code){
-									$backup_url = get_edit_post_link($stdValue->id);
-									$backup_title = $this->getErrorText($stdValue->error_code);
-									$backup_error_style = "color: #FF0000;cursor:pointer;font-weight:bold;";
-								}else{
-									$backup_url = "#";
-									$backup_title = "";
-									$backup_error_style = "";
-								}
-							}
-
-							if(file_exists($stdValue->file)){
-								$stdValue->url = $stdValue->url."?v=".time();
-							}else{
-								$stdValue->url = plugins_url("wp-fastest-cache")."/images/no-image.gif";
-							}
+	
 
 
-							$short_code = array("{{post_id}}",
-											 "{{attachment}}",
-											 "{{post_title}}",
-											 "{{url}}",
-											 "{{width}}",
-											 "{{height}}",
-											 "{{reduction}}",
-											 "{{date}}",
-											 "{{revert_button}}",
-											 "{{backup_url}}",
-											 "{{backup_title}}",
-											 "{{backup_error_style}}"
-										);
-							$datas = array($stdValue->id,
-											 $stdValue->url,
-											 $post->post_title,
-											 $stdValue->url,
-											 $stdValue->width,
-											 $stdValue->height,
-											 $stdValue->reduction/1000,
-											 date("d-m-Y <br> H:i:s", $stdValue->time),
-											 $revert_button,
-											 $backup_url,
-											 $backup_title,
-											 $backup_error_style
-										);
 
-							$return_output .= str_replace($short_code, $datas, $content);
-						}
-					}
-				}
-			}else{
-				$return_output = @file_get_contents($this->get_template_path("empty_image_line.html"));
-			}
+public function image_list_content($query_images_args = array()){
+    $query_image = new WP_Query($query_images_args);
 
-			return $return_output;
-		}
+    $return_output = "";
+
+    if(count($query_image->posts) > 0){
+        foreach ($query_image->posts as $key => $post) {
+            // Check if excluded
+            $is_excluded = get_post_meta($post->ID, '_wpfc_optimize_exclude', true);
+
+            if($is_excluded){
+                // Render excluded image template
+                if($content = @file_get_contents($this->get_template_path("image_line_excluded.html"))){
+
+                    $url = get_edit_post_link($post->ID);
+
+                    $attachment = wp_get_attachment_url($post->ID);
+                    if(!$attachment){
+                        $attachment = plugins_url("wp-fastest-cache")."/images/no-image.gif";
+                    }
+
+                    $short_code = array(
+                        "{{post_id}}",
+                        "{{attachment}}",
+                        "{{post_title}}",
+                        "{{url}}",
+                        "{{date}}",
+                        "{{excluded_label}}"
+                    );
+
+                    $datas = array(
+                        $post->ID,
+                        $attachment,
+                        $post->post_title,
+                        $url,
+                        get_the_date("d-m-Y <br> H:i:s", $post),
+                        "Excluded from optimization"
+                    );
+
+                    $return_output .= str_replace($short_code, $datas, $content);
+                }
+            } else {
+                // Normal optimization handling
+                $valueJson = get_post_meta($post->ID, 'wpfc_optimisation', true);
+                $tmpvalueJson = base64_decode($valueJson);
+                $std = json_decode($tmpvalueJson);
+
+                $revert = true;
+                $std = $this->push_main_image($std);
+
+                foreach ($std as $stdKey => $stdValue){
+                    $template_name = $stdKey === 0 ? "image_line_first.html" : "image_line.html";
+
+                    if($content = @file_get_contents($this->get_template_path($template_name))){
+
+                        $stdValue->destination_path = isset($stdValue->destination_path) ? $stdValue->destination_path : "";
+                        $stdValue->reduction = isset($stdValue->reduction) ? $stdValue->reduction : 0;
+                        
+                        if($stdKey === 0 && $revert){
+                            $revert_button = "";
+                        }else{
+                            $revert_button = "display:none;";
+                        }
+
+                        if(isset($stdValue->error_code) && $stdValue->error_code == 8){
+                            $revert_button = "display:none;";
+                        }
+
+                        if(file_exists($stdValue->destination_path)){
+                            $backup_url = str_replace($this->uploadDir['baseurl'], $this->uploadDir['baseurl']."/wpfc-backup",$stdValue->url)."?v=".time();
+                            $backup_title = "Backup Image";
+                            $backup_error_style = "";
+                        }else{
+                            if(isset($stdValue->error_code) && $stdValue->error_code){
+                                $backup_url = get_edit_post_link($stdValue->id);
+                                $backup_title = $this->getErrorText($stdValue->error_code);
+                                $backup_error_style = "color: #FF0000;cursor:pointer;font-weight:bold;";
+                            }else{
+                                $backup_url = "#";
+                                $backup_title = "";
+                                $backup_error_style = "";
+                            }
+                        }
+
+                        if(file_exists($stdValue->file)){
+                            $stdValue->url = $stdValue->url."?v=".time();
+                        }else{
+                            $stdValue->url = plugins_url("wp-fastest-cache")."/images/no-image.gif";
+                        }
+
+                        $short_code = array("{{post_id}}",
+                                             "{{attachment}}",
+                                             "{{post_title}}",
+                                             "{{url}}",
+                                             "{{width}}",
+                                             "{{height}}",
+                                             "{{reduction}}",
+                                             "{{date}}",
+                                             "{{revert_button}}",
+                                             "{{backup_url}}",
+                                             "{{backup_title}}",
+                                             "{{backup_error_style}}"
+                                        );
+                        $datas = array($stdValue->id,
+                                         $stdValue->url,
+                                         $post->post_title,
+                                         $stdValue->url,
+                                         $stdValue->width,
+                                         $stdValue->height,
+                                         $stdValue->reduction/1000,
+                                         date("d-m-Y <br> H:i:s", $stdValue->time),
+                                         $revert_button,
+                                         $backup_url,
+                                         $backup_title,
+                                         $backup_error_style
+                                        );
+
+                        $return_output .= str_replace($short_code, $datas, $content);
+                    }
+                }
+            }
+        }
+    }else{
+        $return_output = @file_get_contents($this->get_template_path("empty_image_line.html"));
+    }
+
+    return $return_output;
+}
+
+
+
+
 
 		public function imageList(){ ?>
 			<div id="wpfc-image-list" style="display:none;">
@@ -1331,7 +1660,7 @@
 			<div id="revert-loader"></div>
 			<script type="text/javascript">
 				jQuery(document).ready(function() {
-					WpFcStatics.init("<?php echo admin_url(); ?>admin-ajax.php", "<?php echo plugins_url(); ?>", "<?php echo $this->get_country_code(); ?>");
+					WpFcStatics.init("<?php echo admin_url(); ?>admin-ajax.php", "<?php echo plugins_url(); ?>", "<?php echo $this->get_country_code(); ?>", "<?php echo get_locale(); ?>");
 					WpFcStatics.set_click_event_revert_image();
 					jQuery("#wpfc-imageOptimisation").change(function(e){
 						WpFcStatics.update_statics();
@@ -1341,31 +1670,48 @@
 			</script><?php
 		}
 
-		public function get_country_code(){
-			$country = get_transient("wpfc_country_code");
+		public function get_country_code($sslverify = false) {
+		    $data = get_option("wpfc_country_code");
 
-			if($country){
-				return $country;
-			}else{
-				$response = wp_remote_get("https://detect-country.ehlibeyt.workers.dev/", array('timeout' => 5, 'user-agent' => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:64.0) Gecko/20100101 Firefox/64.0"));
+		    if (is_array($data) && isset($data['country']) && isset($data['time'])) {
+		        if (time() - $data['time'] < 60*60*24*3) { // 3 gün
+		            return $data['country'];
+		        }
+		    }
 
-				if ( !$response || is_wp_error( $response ) ) {
-					return "";
-				}else{
-					if(wp_remote_retrieve_response_code($response) == 200){
-						$country = trim(wp_remote_retrieve_body($response));
-						
-						if(strlen($country) == 2){
-							set_transient("wpfc_country_code", $country, 60*60*24*3);
+		    $response = wp_remote_get("https://detect-country.ehlibeyt.workers.dev/",
+		        array(
+		            'timeout' => 5,
+		            'sslverify' => $sslverify,
+		            'user-agent' => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:64.0) Gecko/20100101 Firefox/64.0"
+		        )
+		    );
 
-							return $country;
-						}
-					}
-				}
+		    if (!$response || is_wp_error($response)) {
+		        if ($sslverify) {
+		            return "";
+		        } else {
+		            return $this->get_country_code(true);
+		        }
+		    }
 
-				return "";
-			}
+		    if (wp_remote_retrieve_response_code($response) == 200) {
+		        $country = trim(wp_remote_retrieve_body($response));
+
+		        if (strlen($country) == 2) {
+
+		            update_option("wpfc_country_code", array(
+		                'country' => $country,
+		                'time'    => time()
+		            ));
+
+		            return $country;
+		        }
+		    }
+
+		    return "";
 		}
+
 
 		public function paging(){
 			include_once($this->get_template_path("paging.html"));
@@ -1392,6 +1738,10 @@
 		    }else{
 		    	echo "not found mime_content_type";
 		    	exit;
+		    }
+
+		    if(preg_match("/\.webp$/i", $filename)){
+		    	return false;
 		    }
 
 		    if(preg_match("/jpg|jpeg|jpe|png/i", $mimetype)){

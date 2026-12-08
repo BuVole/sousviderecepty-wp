@@ -75,13 +75,15 @@ class Force_Rewrite_Title implements Integration_Interface {
 			return;
 		}
 
-		\add_action( 'template_redirect', [ $this, 'force_rewrite_output_buffer' ], 99999 );
+		\add_action( 'template_redirect', [ $this, 'force_rewrite_output_buffer' ], 99_999 );
 		\add_action( 'wp_footer', [ $this, 'flush_cache' ], -1 );
 	}
 
 	/**
 	 * Used in the force rewrite functionality this retrieves the output, replaces the title with the proper SEO
 	 * title and then flushes the output.
+	 *
+	 * @return bool
 	 */
 	public function flush_cache() {
 		if ( $this->ob_started !== true ) {
@@ -104,6 +106,7 @@ class Force_Rewrite_Title implements Integration_Interface {
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride -- The query gets reset here with the original query.
 		$GLOBALS['wp_query'] = $old_wp_query;
 
+		// phpcs:ignore WordPress.Security.EscapeOutput -- The output should already have been escaped, we are only filtering it.
 		echo $content;
 
 		return true;
@@ -111,6 +114,8 @@ class Force_Rewrite_Title implements Integration_Interface {
 
 	/**
 	 * Starts the output buffer so it can later be fixed by flush_cache().
+	 *
+	 * @return void
 	 */
 	public function force_rewrite_output_buffer() {
 		$this->ob_started = true;
@@ -156,6 +161,8 @@ class Force_Rewrite_Title implements Integration_Interface {
 	 * Starts the output buffering.
 	 *
 	 * @codeCoverageIgnore
+	 *
+	 * @return void
 	 */
 	protected function start_output_buffering() {
 		\ob_start();
@@ -166,7 +173,7 @@ class Force_Rewrite_Title implements Integration_Interface {
 	 *
 	 * @codeCoverageIgnore
 	 *
-	 * @return false|string The buffered output.
+	 * @return string|false The buffered output.
 	 */
 	protected function get_buffered_output() {
 		return \ob_get_clean();

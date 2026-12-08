@@ -26,7 +26,7 @@
     <div class="cerberus-code-w">
       <input placeholder="Enter your license key here..." type="text" value="<?php echo $cerberus->license_key; ?>" class="cerberus_code">
       <div class="cerberus-code-btn-w">
-        <a href="#" class="button button-primary button-large cerberus-trigger-code-btn"><?php _e("Activate",'sun'); ?></a>
+        <a href="#" class="button button-primary button-large cerberus-trigger-code-btn"><?php _e("Activate",'neptune-by-osetin'); ?></a>
         <div class="spinner"></div>
       </div>
     </div>

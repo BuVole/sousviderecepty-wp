@@ -79,9 +79,20 @@
 		}
 
 		public function set_info(){
-			$this->info = get_transient("wpfc_premium_update_info");
+			$tmp_arr = get_option("wpfc_premium_update_info");
+
+			if(!empty($tmp_arr) && !empty($tmp_arr["data"])){
+				$this->info = $tmp_arr["data"];
+				
+				if((time()-$tmp_arr["time"]) > 60*60*24){
+					$this->info = false;
+				}
+			}
+
 
 			if(empty($this->info)){
+				delete_option("wpfc_premium_update_info");
+				
 				$response = wp_remote_get('https://api.wpfastestcache.net/updateinfo.php?v='.$this->current_version, array(
 					'timeout' => 10,
 					'headers' => array(
@@ -95,7 +106,8 @@
 					if(wp_remote_retrieve_response_code($response) == 200){
 						if($json_data = wp_remote_retrieve_body($response)){
 							$this->info = json_decode($json_data);
-							set_transient("wpfc_premium_update_info", $this->info, 60*60*24*15);
+
+							add_option("wpfc_premium_update_info", array("data" => $this->info, "time" => time()), null, "yes");
 						}
 					}
 

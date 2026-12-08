@@ -184,6 +184,27 @@
 				}
 
 
+				if(preg_match("/^<script[^\>]*>\s*\!function\([fbevnts\,\s]+\)\s*\{(((?!\.insertBefore\().)+)\.insertBefore\([^\)]+\)\}\([^\)]+fbevents\.js[^\)]+\);\s*<\/script>/is", $value["text"])){
+					// <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+					// n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+					// n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+					// t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+					// document,'script','https://connect.facebook.net/en_US/fbevents.js?v=next');</script>
+					continue;
+				}
+
+				if(preg_match("/fbq\(\s*[\"\'][a-z]+[\"\']/i", $value["text"])){
+					// <script>
+					// var url = window.location.origin + '?ob=open-bridge';
+					// fbq('set', 'openbridge', '4011737065779972', url);
+					// </script>
+					// <script>fbq('init', '4011737065779972', {}, {"agent": "wordpress-6.7.2-4.1.1"})</script>
+					// <script>fbq('track', 'PageView', []);</script>
+
+					continue;
+				}
+
+
 
 
 				if(preg_match("/smarticon\.geotrust\.com\/si\.js/i", $value["text"])){
@@ -199,6 +220,10 @@
 				}
 
 				if(preg_match("/data-wpfc-render\=[\"\']false[\"\']/i", $value["text"])){
+					continue;
+				}
+
+				if(preg_match("/data-cfasync\=[\"\']false[\"\']/i", $value["text"])){
 					continue;
 				}
 
@@ -368,7 +393,8 @@
 
 				//<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/shell.js"></script>
 				//<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/v2.js"></script>
-				if(preg_match("/js\.hsforms\.net\/forms\//i", $value["text"])){
+				//<script charset="utf-8" type="text/javascript" src="//js-eu1.hsforms.net/forms/embed/v2.js"></script>
+				if(preg_match("/js[^\.\"\']*\.hsforms\.net\/forms\//i", $value["text"])){
 					continue;
 				}
 
@@ -400,7 +426,8 @@
 
 				//<script id='tmpl-nf-field-input' type='text/template'>
 				//<script type='text/html' class='av-video-tmpl'>
-				if(preg_match("/<script[^\>]+text\/(template|html)[^\>]+/i", $value["text"])){
+				//<script type="text/mf" class="mf-template">
+				if(preg_match("/<script[^\>]+text\/(template|html|mf)[^\>]+/i", $value["text"])){
 					continue;
 				}
 
@@ -458,7 +485,45 @@
 					continue;
 				}
 
+				/*
+				ConvertKit.com
+				<script async data-uid="b3bb8ec8aa" src="https://thoughtful-artisan-9376.ck.page/b3bb8ec8aa/index.js"></script>
+				*/
+				if(preg_match("/\.ck\.page\/[^\/]+\/index\.js/i", $value["text"])){
+					continue;
+				}
 
+				// <script src="//tp.media/content?currency=usd&promo_id=4044&shmarker=411367&campaign_id=100&trs=210595&target_host=%2Fsearch&locale=en&limit=5&powered_by=false&destination=LAS" charset="utf-8"></script>
+				if(preg_match("/tp\.media\/content/i", $value["text"])){
+					continue;
+				}
+
+				if(preg_match("/mediavine|social-pug/i", $value["text"])){
+					continue;
+				}
+
+				// <script id="infogram_0_16111-dc80-4d8a-be7e-ba8bd7328e" title="qqqqq" src="https://e.infogram.com/js/dist/embed.js?TLS" type="text/javascript"></script>
+				if(preg_match("/\/\/e\.infogram\.com\/js\/dist\/embed\.js/i", $value["text"])){
+					continue;
+				}
+
+				/*
+				<script type="text/javascript">
+					var blogherads = blogherads || {};
+					blogherads.adq = blogherads.adq || [];
+
+					blogherads.adq.push(function () {
+						blogherads.setTargeting("ci", "front");
+						blogherads.setTargeting("pt", "home");
+						if (blogherads.setADmantXData) {
+							blogherads.setADmantXData(null, "disabled");
+						}
+					});
+				</script>
+				*/
+				if(preg_match("/<script[^\>]*>\s*var\s+blogherads/i", $value["text"])){
+					continue;
+				}
 
 				$this->js_tags_text = $this->js_tags_text.$value["text"];
 
@@ -617,7 +682,7 @@
 						
 						if(preg_match("/\}\s*\)\s*\;\s*<\/script>$/i", $value["text"])){
 							$jqIsReady_func_name = "jqIsReady_".rand(100,999);
-							$value["text"] = preg_replace("/(<script[^\>]*>)/i", "$1"."(function ".$jqIsReady_func_name."(){if(typeof jQuery === \"undefined\"){".$jqIsReady_func_name."();}else{", $value["text"]);
+							$value["text"] = preg_replace("/(<script[^\>]*>)/i", "$1"."(function ".$jqIsReady_func_name."(){if(typeof jQuery === \"undefined\"){setTimeout(".$jqIsReady_func_name.", 100);}else{", $value["text"]);
 							$value["text"] = preg_replace("/\s*(<\/script>)/i", "}})();"."$1", $value["text"]);
 
 							unset($this->tags[$key]);
@@ -675,6 +740,11 @@
 	    					continue;
 	    				}
 
+	    				//<script>var dswcp_pre__=window._;</script>
+	    				if(preg_match("/var\s+dswcp_pre__\s*\=\s*window\.\_\;/i", $tmp)){
+	    					continue;
+	    				}
+
 	    				//$=jQuery.noConflict()
 	    				//var joblistin_caned_msgs=jQuery.parseJSON('[{\"title\":\"jobs description 1\",
 	    				if(preg_match("/\=\s*jQuery\.(noConflict|parseJSON)\(/i", $tmp)){
@@ -707,6 +777,28 @@
 	    				if(preg_match("/videojs\([^\)\(]+\)\.videoJsResolutionSwitcher/", $tmp)){
 	    					continue;
 	    				}
+
+	    				if(preg_match("/wp-data-js-after/i", $value["text"])){
+							// <script id="wp-data-js-after">(function(){
+							// var userId=0;
+							// var storageKey="WP_DATA_USER_" + userId;
+							// wp.data
+							// .use(wp.data.plugins.persistence, { storageKey: storageKey });
+							// })();</script>
+							continue;
+						}
+
+						if(preg_match("/wp-preferences-js-after/i", $value["text"])){
+							// <script id="wp-preferences-js-after">(function(){
+							// var serverData=false;
+							// var userId="0";
+							// var persistenceLayer=wp.preferencesPersistence.__unstableCreatePersistenceLayer(serverData, userId);
+							// var preferencesStore=wp.preferences.store;
+							// wp.data.dispatch(preferencesStore).setPersistenceLayer(persistenceLayer);
+							// }) ();
+							// </script>
+							continue;
+						}
 
 
 				    	unset($this->tags[$key]);
@@ -845,7 +937,7 @@
 							continue;
 						}
 
-						if(!preg_match("/\s+defer\s+/i", $value["text"])){
+						if(!preg_match("/<script[^\>]+defer[^\>]+>/i", $value["text"])){
 							$value["text"] = preg_replace("/<script\s+/", "<script defer ", $value["text"]);
 						}
 
@@ -981,6 +1073,32 @@
 			if(preg_match("/^<script[^\>]+>\s*<\/script>/i", $script)){
 				// to exclude empty inline source
 				// <script type="text/javascript" id="wpsp-script-frontend"></script>
+				return $script;
+			}
+
+			if(preg_match("/rs-initialisation-scripts/i", $script)){
+				// Slider Revolution init
+				return $script;
+			}
+
+			if(preg_match("/window\.RS_MODULES/i", $script)){
+				// Revolution Slider
+				if(preg_match("/var\s+tpj\s*\=\s*jQuery/i", $script)){
+					return $script;
+				}
+			}
+
+			if(preg_match("/wpforms-recaptcha-js-after/i", $script)){
+				return $script;
+			}
+
+			if(preg_match("/id\s*\=\s*[\"\']\s*cmplz-cookiebanner-js-after\s*[\"\']/", $script)){
+				// <script id="cmplz-cookiebanner-js-after">
+				return $script;
+			}
+
+			if(preg_match("/optimization-detective\\\\\/detect\.min\.js/i", $script)){
+				// import detect from "https:\/\/site.com\/wp-content\/plugins\/optimization-detective\/detect.min.js
 				return $script;
 			}
 

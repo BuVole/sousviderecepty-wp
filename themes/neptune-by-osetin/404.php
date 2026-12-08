@@ -14,8 +14,8 @@ get_header(); ?>
       <div class="page-content">
         <article>
           <div class="not-found-icon"><i class="os-icon os-icon-frown-o"></i></div>
-          <h1 class='page-title'><?php esc_html_e('No results found', 'osetin'); ?></h1>
-          <p><?php esc_html_e('Make sure the url is spelled correctly and try again:', 'osetin'); ?></p>
+          <h1 class='page-title'><?php esc_html_e('No results found', 'neptune-by-osetin'); ?></h1>
+          <p><?php esc_html_e('Make sure the url is spelled correctly and try again:', 'neptune-by-osetin'); ?></p>
         </article>
       </div>
     </div>

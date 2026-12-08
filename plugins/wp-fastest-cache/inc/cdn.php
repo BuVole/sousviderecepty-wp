@@ -124,6 +124,11 @@
 		}
 
 		public static function cloudflare_disable_minify($email = false, $key = false, $zoneid = false){
+			// Deprecated
+			// https://developers.cloudflare.com/speed/optimization/content/auto-minify/
+
+			return array("success" => true);
+
 			if($key && $zoneid){
 				$header = array("method" => "PATCH",
 								'timeout' => 10,
@@ -156,60 +161,67 @@
 		public static function cloudflare_get_zone_id($email = false, $key = false){
 			$cache_zone_id = CdnWPFC::cloudflare_get_zone_id_value();
 
-			if($cache_zone_id){
-				return $cache_zone_id;
-			}
+		    if($cache_zone_id){
+		        return $cache_zone_id;
+		    }
 
+		    if(substr_count($_SERVER["HTTP_HOST"], ".") == 1){
+		        $hostname = preg_replace("/^(https?\:\/\/)/", "", $_SERVER["HTTP_HOST"]);
+		    }else{
+		        $hostname = preg_replace("/^(https?\:\/\/)?(www\d*\.)?/", "", $_SERVER["HTTP_HOST"]);
+		    }
 
-			$hostname = preg_replace("/^(https?\:\/\/)?(www\d*\.)?/", "", $_SERVER["HTTP_HOST"]);
+		    if(extension_loaded('intl') && function_exists("idn_to_utf8")){
+		        $hostname = idn_to_utf8($hostname);
+		    }
 
-			if(function_exists("idn_to_utf8")){
-				$hostname = idn_to_utf8($hostname);
-			}
-			
-			$header = array("method" => "GET",
-							'headers' => self::cloudflare_generate_header($email, $key)
-							);
-			
-			/*
-			status=active has been removed because status may be "pending"
-			*/
-			$response = wp_remote_request('https://api.cloudflare.com/client/v4/zones/?page=1&per_page=1000', $header);
+		    $header = array(
+		        "method" => "GET",
+		        'headers' => self::cloudflare_generate_header($email, $key)
+		    );
 
-			if(!$response || is_wp_error($response)){
-				$res = array("success" => false, "error_message" => $response->get_error_message());
-			}else{
-				$zone = json_decode(wp_remote_retrieve_body($response));
+		    $all_zones = [];
 
-				if(isset($zone->errors) && isset($zone->errors[0])){
-					$res = array("success" => false, "error_message" => $zone->errors[0]->message);
+		    // Request page 1 and page 2
+		    for ($page = 1; $page <= 2; $page++) {
+		        $response = wp_remote_request("https://api.cloudflare.com/client/v4/zones/?page=$page&per_page=1000", $header);
 
-					if(isset($zone->errors[0]->error_chain) && isset($zone->errors[0]->error_chain[0])){
-						$res = array("success" => false, "error_message" => $zone->errors[0]->error_chain[0]->message);
-					}
-				}else{
-					if(isset($zone->result) && isset($zone->result[0])){
-						foreach ($zone->result as $zone_key => $zone_value) {
-							if(preg_match("/".$zone_value->name."/", $hostname)){
-								$res = array("success" => true, 
-											 "zoneid" => $zone_value->id,
-											 "plan" => $zone_value->plan->legacy_id);
+		        if (!$response || is_wp_error($response)) {
+		            return array("success" => false, "error_message" => $response->get_error_message());
+		        }
 
-								CdnWPFC::cloudflare_save_zone_id_value($res);
-							}
-						}
+		        $zone = json_decode(wp_remote_retrieve_body($response));
 
-						if(!$res["success"]){
-							$res = array("success" => false, "error_message" => "No zone name ".$hostname);
-						}
-					}else{
-						$res = array("success" => false, "error_message" => "There is no zone");
-					}
-				}
-			}
+		        if (isset($zone->errors) && isset($zone->errors[0])) {
+		            $error_message = $zone->errors[0]->message;
+		            if (isset($zone->errors[0]->error_chain[0])) {
+		                $error_message = $zone->errors[0]->error_chain[0]->message;
+		            }
+		            return array("success" => false, "error_message" => $error_message);
+		        }
 
-			return $res;
+		        if (isset($zone->result)) {
+		            $all_zones = array_merge($all_zones, $zone->result);
+		        }
+		    }
+
+		    // Search for the matching zone
+		    foreach ($all_zones as $zone_value) {
+		        if (preg_match("/" . preg_quote($zone_value->name, '/') . "/", $hostname)) {
+		            $res = array(
+		                "success" => true,
+		                "zoneid" => $zone_value->id,
+		                "plan" => $zone_value->plan->legacy_id
+		            );
+
+		            CdnWPFC::cloudflare_save_zone_id_value($res);
+		            return $res;
+		        }
+		    }
+
+		    return array("success" => false, "error_message" => "No zone name " . $hostname);
 		}
+
 
 		public static function cloudflare_get_zone_id_value(){
 			if($data = get_option("WpFastestCacheCDN")){
@@ -217,7 +229,7 @@
 
 				if(is_array($arr)){
 					foreach ($arr as $cdn_key => $cdn_value) {
-						if($cdn_value->id == "cloudflare"){
+						if($cdn_value->id == "cloudflare" && isset($cdn_value->zone_id)){
 							return unserialize($cdn_value->zone_id);
 						}
 					}
@@ -281,8 +293,8 @@
 			//admin OR author OR editor
 			if(current_user_can('manage_options') || current_user_can('delete_published_posts') || current_user_can('edit_published_posts')){
 				if(isset($_GET["url"]) && isset($_GET["origin_url"])){
-					$email = $_GET["url"];
-					$key = $_GET["origin_url"];
+					$email = sanitize_text_field($_GET["url"]);
+					$key = sanitize_text_field($_GET["origin_url"]);
 				}
 
 				$zone = CdnWPFC::cloudflare_get_zone_id($email, $key);
@@ -332,6 +344,24 @@
 					wp_send_json(array("success" => true));
 				}
 
+				if(
+					// IPv6
+					preg_match("/\:\:/", $_GET["url"]) || 
+					// decimal
+					(preg_match("/\d{10}/", $_GET["url"]) && !preg_match("/\./", $_GET["url"])) || 
+					// hex
+					(preg_match("/0x[0-9a-fA-F]{1,8}/", $_GET["url"]) && !preg_match("/\./", $_GET["url"])) || 
+					preg_match("/0x[0-9a-fA-F]{1,2}\.0x[0-9a-fA-F]{1,2}\.0x[0-9a-fA-F]{1,2}\.0x[0-9a-fA-F]{1,2}/", $_GET["url"]) || 
+					// octal
+					preg_match("/(https?\:\/\/)?[0-9]{4,5}\.[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}/", $_GET["url"]) || 
+					// localhost
+					preg_match("/(\/\/)?localhost/i", $_GET["url"]) || 
+					preg_match("/(https?\:\/\/)?(127|10|172|169|100|198|192)\.\d{1,3}\.\d{1,3}\.\d{1,3}/", $_GET["url"])
+				){
+					$res = array("success" => false, "error_message" => "Localhost is not allowed");
+					wp_send_json($res);
+				}
+
 				$host = str_replace("www.", "", $_SERVER["HTTP_HOST"]);
 				$_GET["url"] = esc_url_raw($_GET["url"]);				
 				
@@ -343,20 +373,20 @@
 					$_GET["url"] = preg_replace("/http\:\/\//i", "https://", $_GET["url"]);
 				}
 				
-				$response = wp_remote_get($_GET["url"], array('timeout' => 20, 'user-agent' => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.110 Safari/537.36"));
+				$response = wp_safe_remote_get($_GET["url"], array('timeout' => 20, 'redirection' => 0, 'user-agent' => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.110 Safari/537.36"));
 
 				$header = wp_remote_retrieve_headers($response);
 
 				if ( !$response || is_wp_error( $response ) ) {
-					$res = array("success" => false, "error_message" => $response->get_error_message());
+					$res = array("success" => false, "error_message" => esc_html($response->get_error_message()) );
 					
 					if($response->get_error_code() == "http_request_failed"){
-						if($response->get_error_message() == "Failure when receiving data from the peer"){
+						if(esc_html($response->get_error_message())  == "Failure when receiving data from the peer"){
 							$res = array("success" => true);
-						}else if(preg_match("/cURL\serror\s60/i", $response->get_error_message())){
+						}else if(preg_match("/cURL\serror\s60/i", esc_html($response->get_error_message()) )){
 							//cURL error 60: SSL: no alternative certificate subject name matches target host name
 							$res = array("success" => false, "error_message" => "<a href='https://www.wpfastestcache.com/warnings/how-to-use-cdn-on-ssl-sites/' target='_blank'>Please Read: https://www.wpfastestcache.com/warnings/how-to-use-cdn-on-ssl-sites/</a>");
-						}else if(preg_match("/cURL\serror\s6/i", $response->get_error_message())){
+						}else if(preg_match("/cURL\serror\s6/i", esc_html($response->get_error_message()) )){
 							//cURL error 6: Couldn't resolve host
 							if(preg_match("/".preg_quote($host, "/")."/i", $_GET["url"])){
 								$res = array("success" => true);
@@ -368,13 +398,17 @@
 					if($response_code == 200){
 						$res = array("success" => true);
 					}else{
-						if(method_exists($response, "get_error_message")){
-							$res = array("success" => false, "error_message" => $response->get_error_message());
+						if (is_object($response) && method_exists($response, "get_error_message")) {
+							$res = array("success" => false, "error_message" => esc_html($response->get_error_message()) );
 						}else{
-							$res = array("success" => false, "error_message" => wp_remote_retrieve_response_message($response));
+							$res = array("success" => false, "error_message" => esc_html(wp_remote_retrieve_response_message($response)) );
 						}
 
 						if(isset($header["server"]) && preg_match("/squid/i", $header["server"])){
+							$res = array("success" => true);
+						}
+
+						if(($response_code == 400) && (preg_match("/speedsize\.com/i", $_GET["url"]))){
 							$res = array("success" => true);
 						}
 
@@ -387,7 +421,11 @@
 						}
 
 						if(($response_code == 403) && (preg_match("/cloudfront\.net/i", $_GET["url"]))){
-							$res = array("success" => false, "error_message" => "<a href='https://www.wpfastestcache.com/warnings/amazon-s3-cloudfront-access-denied-403-forbidden/' target='_blank'>Please Read: https://www.wpfastestcache.com/warnings/amazon-s3-cloudfront-access-denied-403-forbidden</a>");
+							$res = array("success" => false, "error_message" => "<a href='https://www.wpfastestcache.com/blog/how-to-fix-403-access-denied-errors-during-cdn-integration/#wpft-amazon-cloudfront' target='_blank'>Please Read: Amazon CloudFront 403 Error</a>");
+						}
+
+						if(($response_code == 403) && (preg_match("/b\-cdn\.net/i", $_GET["url"]))){
+							$res = array("success" => false, "error_message" => "<a href='https://www.wpfastestcache.com/blog/how-to-fix-403-access-denied-errors-during-cdn-integration/#wpft-bunny-cdn' target='_blank'>Please Read: BunnyCDN 403 Error</a>");
 						}
 					}
 				}
@@ -406,6 +444,78 @@
 				}else{
 					echo json_encode(array("success" => false)); 
 				}
+				exit;
+			}else{
+				wp_die("Must be admin");
+			}
+		}
+
+		public static function start_cdn_integration(){
+			if(current_user_can('manage_options')){
+    			$cdn_values = get_option("WpFastestCacheCDN");
+
+    			if($cdn_values){
+    				$std_obj = json_decode($cdn_values);
+    				$cdn_values_arr = array();
+
+    				if(is_array($std_obj)){
+						$cdn_values_arr = $std_obj;
+					}else{
+						array_push($cdn_values_arr, $std_obj);
+					}
+
+    				foreach ($cdn_values_arr as $cdn_key => $cdn_value) {
+	    				if($cdn_value->id == "amazonaws" || $cdn_value->id == "keycdn" || $cdn_value->id == "cdn77"){
+	    					$cdn_value->id = "other";
+	    				}
+
+	    				if($cdn_value->id == $_POST["id"]){
+	    					unset($cdn_value->status);
+	    				}
+    				}
+
+    				$cdn_values_arr = array_values($cdn_values_arr);
+    				
+    				update_option("WpFastestCacheCDN", json_encode($cdn_values_arr));
+    			}
+
+				echo json_encode(array("success" => true));
+				exit;
+			}else{
+				wp_die("Must be admin");
+			}
+		}
+
+		public static function pause_cdn_integration(){
+			if(current_user_can('manage_options')){
+    			$cdn_values = get_option("WpFastestCacheCDN");
+
+    			if($cdn_values){
+    				$std_obj = json_decode($cdn_values);
+    				$cdn_values_arr = array();
+
+    				if(is_array($std_obj)){
+						$cdn_values_arr = $std_obj;
+					}else{
+						array_push($cdn_values_arr, $std_obj);
+					}
+
+    				foreach ($cdn_values_arr as $cdn_key => $cdn_value) {
+	    				if($cdn_value->id == "amazonaws" || $cdn_value->id == "keycdn" || $cdn_value->id == "cdn77"){
+	    					$cdn_value->id = "other";
+	    				}
+
+	    				if($cdn_value->id == $_POST["id"]){
+	    					$cdn_value->status = "pause";
+	    				}
+    				}
+
+    				$cdn_values_arr = array_values($cdn_values_arr);
+    				
+    				update_option("WpFastestCacheCDN", json_encode($cdn_values_arr));
+    			}
+
+				echo json_encode(array("success" => true));
 				exit;
 			}else{
 				wp_die("Must be admin");
@@ -458,8 +568,6 @@
 					$path = WPFC_MAIN_PATH."templates/cdn/maxcdn.php";
 				}else if($_POST["id"] == "other"){
 					$path = WPFC_MAIN_PATH."templates/cdn/other.php";
-				}else if($_POST["id"] == "photon"){
-					$path = WPFC_MAIN_PATH."templates/cdn/photon.php";
 				}else if($_POST["id"] == "cloudflare"){
 					$path = WPFC_MAIN_PATH."templates/cdn/cloudflare.php";
 				}else{
@@ -487,12 +595,15 @@
 		}
 
 		public static function save_cdn_integration(){
-			if(current_user_can('manage_options')){
-				if(isset($_POST) && isset($_POST["values"])){
-					foreach ($_POST["values"] as $val_key => &$val_value) {
-						$val_value = sanitize_text_field($val_value);
+			if(current_user_can('manage_options') && wp_verify_nonce($_POST["nonce"], "cdn-nonce")){
+				$values = array();
+
+				if(isset($_POST) && isset($values)){
+					foreach ($_POST["values"] as $val_key => $val_value) {
+						$values[$val_key] = sanitize_text_field($val_value);
 					}
 				}
+
 				
 				if($data = get_option("WpFastestCacheCDN")){
 					$cdn_exist = false;
@@ -500,32 +611,32 @@
 
 					if(is_array($arr)){
 						foreach ($arr as $cdn_key => &$cdn_value) {
-							if($cdn_value->id == $_POST["values"]["id"]){
-								$cdn_value = $_POST["values"];
+							if($cdn_value->id == $values["id"]){
+								$cdn_value = $values;
 								$cdn_exist = true;
 							}
 						}
 
 						if(!$cdn_exist){
-							array_push($arr, $_POST["values"]);	
+							array_push($arr, $values);	
 						}
 
 						update_option("WpFastestCacheCDN", json_encode($arr));
 					}else{
 						$tmp_arr = array();
 						
-						if($arr->id == $_POST["values"]["id"]){
-							array_push($tmp_arr, $_POST["values"]);
+						if($arr->id == $values["id"]){
+							array_push($tmp_arr, $values);
 						}else{
 							array_push($tmp_arr, $arr);
-							array_push($tmp_arr, $_POST["values"]);
+							array_push($tmp_arr, $values);
 						}
 
 						update_option("WpFastestCacheCDN", json_encode($tmp_arr));
 					}
 				}else{
 					$arr = array();
-					array_push($arr, $_POST["values"]);
+					array_push($arr, $values);
 
 					add_option("WpFastestCacheCDN", json_encode($arr), null, "yes");
 				}

@@ -3,7 +3,7 @@
 Plugin Name: WP Fastest Cache Premium
 Plugin URI: http://www.wpfastestcache.com/
 Description: The Premium Version of WP Fastest Cache
-Version: 1.6.0
+Version: 1.7.7
 Author: Emre Vona
 Author URI: http://tr.linkedin.com/in/emrevona 
 Licence: GPLv2
@@ -33,11 +33,155 @@ Copyright (C)2014 Emre Vona
 		}
 	}
 
+	// Admin AJAX hook
+	add_action('wp_ajax_wpfc_refresh_credit', 'wpfc_refresh_credit');
+
+	function wpfc_refresh_credit() {
+
+	    // Güvenlik
+	    check_ajax_referer('wpfc-statics-nonce', 'nonce');
+
+	    include_once(WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/library/image.php");
+
+		$optimizer = new WpFastestCacheImageOptimisation();
+
+	    $credit = $optimizer->get_credit(true);
+
+	    wp_send_json_success([
+	        'credit' => (int) $credit
+	    ]);
+	}
+
+
 	add_action('wp_ajax_wpfc_image_credit_template_ajax_request', "wpfc_image_credit_template_ajax_request");
 
 	add_action('wp_ajax_get_server_time_ajax_request', "get_server_time_ajax_request");
 
 	add_filter('script_loader_tag', 'lazy_load_for_script', 10, 1);
+
+	add_action('wp_ajax_wpfc_db_set_auto_cleanup', 'wpfc_db_set_auto_cleanup_callback');
+
+	add_action("wpfc_db_auto_cleanup",  'execute_auto_cleanup', 10);
+
+	add_action('parse_request', 'optimize_manually', 10);
+ 
+
+	function optimize_manually(){
+		if(isset($_GET["action"]) && $_GET["action"] == "wpfastestcache"){
+			if(isset($_GET["type"]) && $_GET["type"] == "optimizeimage"){
+
+				if(!isset($_GET["security"])){
+					die("Security Check Failure!");
+				}
+
+				if($_GET["security"] != get_option("WpFcImgOptNonce")){
+					die("Security Check Failure!");
+				}
+
+				include_once(WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/library/image.php");
+
+				$optimizer = new WpFastestCacheImageOptimisation();
+				$country_code = $optimizer->get_country_code();
+				$server_list = json_decode($optimizer->get_server_list(), true);
+				$country_list = json_decode($optimizer->get_country_list());
+
+				if(!$country_code){
+					die("Undefined Country Code: <a target='_blank' href='https://www.wpfastestcache.com/contact-us/'>Please contact us via email</a>");
+				}
+
+				if($server_arr = get_option("WpFcServerUrl")){
+					$server_url = $server_arr["url"];
+
+					if((time()-$server_arr["time"]) > 60*60*24){
+						delete_option("WpFcServerUrl");
+						
+						die("Refresh the page please...");
+					}else{
+						$determined_server_response_time = get_server_time($server_url);
+
+						if($determined_server_response_time["time"] > 1){
+							delete_option("WpFcServerUrl");
+
+							die("Refresh the page please...");
+						}
+					}
+				}else{
+					
+					if(isset($server_list[$country_code])){
+					    $_GET["servers"] = $server_list[$country_code];
+					}else if(preg_match("/".$country_code."/", $country_list->america)){
+						$_GET["servers"] = $server_list["na"];
+					}else if(preg_match("/".$country_code."/", $country_list->oceania)){
+						$_GET["servers"] = $server_list["as"];
+					}else if(preg_match("/".$country_code."/", $country_list->asia)){
+						$_GET["servers"] = $server_list["as"];
+					}else if(preg_match("/".$country_code."/", $country_list->w_europe)){
+						$_GET["servers"] = $server_list["euw"];
+					}else if(preg_match("/".$country_code."/", $country_list->e_europe)){
+						$_GET["servers"] = $server_list["eue"];
+					}else if(preg_match("/".$country_code."/", $country_list->africa)){
+						$_GET["servers"] = array_merge($server_list["euw"], $server_list["eue"]);
+					}
+
+					$_GET["nonce"] = wp_create_nonce('wpfc-statics-nonce');
+
+					$server_response_time_arr = get_server_time_ajax_request(true);
+
+					usort($server_response_time_arr, "order_server_response_time");
+
+					add_option("WpFcServerUrl", array("url" => $server_response_time_arr[0]["url"], "time" => time()), null, "yes");
+
+					die("Nearest Server Found: ".$server_response_time_arr[0]["url"]);
+				}
+
+				$_GET["server_url"] = $server_url;
+				
+				$res = $optimizer->optimizeFirstImage();
+
+				if($res[1] == "success"){
+					if($res[0] == "finish"){
+						die("All images have been optimized successfully!");
+					}else{
+						$id = $res[2];
+						$percentage = $res[3];
+
+						if(isset($_GET["id_manually"])){
+							return array("id" => $id, "progress" => round($percentage, 2));
+						}
+						
+						echo "Site Location: ".$country_code."\n<br>";
+						echo "Server: ".$server_url."\n<br>";
+						echo "Img ID: ".$id."\n<br>";
+						echo "Progress: ".round($percentage, 2)."%\n<br>";
+
+						if($percentage == 100){
+							delete_option("WpFcLastImageId");
+						}
+
+					}
+				}else{
+					print_r($res);
+				}
+				
+				exit;
+			}
+		}
+	}
+
+
+	function order_server_response_time($a,$b){
+		return ($a["time"]["time"] <= $b["time"]["time"]) ? -1 : 1;
+	}
+
+	function execute_auto_cleanup(){
+		include_once(WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/library/db.php");
+		WpFastestCacheDatabaseCleanup::clean("all_warnings");
+	}
+
+	function wpfc_db_set_auto_cleanup_callback(){
+		include_once(WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/library/db.php");
+		WpFastestCacheDatabaseCleanup::set_schedule_event();
+	}
 
 	function lazy_load_for_script($tag){
 		$src = false;
@@ -64,7 +208,13 @@ Copyright (C)2014 Emre Vona
 		}
 	}
 
-	function get_server_time_ajax_request(){
+	function get_server_time_ajax_request($return_arr = false){
+		if( ! isset($_GET['nonce']) || ! wp_verify_nonce($_GET['nonce'], 'wpfc-statics-nonce') ){
+	        wp_send_json_error(array("error" => "Invalid nonce"), 403);
+	        return;
+	    }
+
+	    
 		foreach ((array)$_GET["servers"] as $key => $value) {
 			$_GET["servers"][$key]["time"] = get_server_time($value["url"]);
 
@@ -72,8 +222,11 @@ Copyright (C)2014 Emre Vona
 				unset($_GET["servers"][$key]);
 			}
 		}
-
-		wp_send_json($_GET["servers"]);
+		if($return_arr){
+			return $_GET["servers"];
+		}else{
+			wp_send_json($_GET["servers"]);
+		}
 	}
 
 	function get_server_time($url){
@@ -130,6 +283,9 @@ Copyright (C)2014 Emre Vona
 		include_once(WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/templates/buy_credit.php");
 		exit;
 	}
+
+    
+
 
 	if(!is_admin()){
 		if(isset($GLOBALS["wp_fastest_cache_options"]->wpFastestCacheStatus)){
@@ -235,5 +391,7 @@ Copyright (C)2014 Emre Vona
 
 		include_once WPFC_WP_PLUGIN_DIR."/wp-fastest-cache-premium/pro/library/admin.php";
 		$wpfcpa = new WPFC_PREMIUM_ADMIN();
+
+        include_once plugin_dir_path( __FILE__ )."pro/library/single-image.php";   
 	}
 ?>

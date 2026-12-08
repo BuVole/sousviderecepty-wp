@@ -15,3 +15,9 @@
 /object-cache-memcached\.php
 /wflogs/
 !/wflogs/.htaccess
+
+# dočasné a logy
+/wflogs/
+/upgrade-temp-backup/
+*.log
+.DS_Store

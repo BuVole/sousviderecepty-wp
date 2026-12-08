@@ -1,0 +1,16 @@
+name: "PHP Code Sniffer"
+
+on:
+  push:
+    branches: [free]
+
+jobs:
+  phpcs:
+    name: PHPCS
+    runs-on: [ ubuntu, self-hosted ]
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install dependencies 
+        run: |
+          composer install --prefer-dist --no-progress
+          vendor/bin/phpcs --standard=wordpressvipminimum -n *.php includes

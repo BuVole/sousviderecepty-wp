@@ -94,7 +94,7 @@ function output_recipe_media($post_id = false, $image_size = 'osetin-full-width'
 
     if(pathinfo($img_src, PATHINFO_EXTENSION) == 'gif' && osetin_get_field('is_gif_media')){
       $img_src = osetin_output_post_thumbnail_url('full', false, $post_id);
-      $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'sun').'</span></span>';
+      $gif_html = '<span class="gif-label"><i class="os-icon os-icon-basic1-082_movie_video_camera"></i><span>'.__('GIF', 'neptune-by-osetin').'</span></span>';
 
       $extra_img_class = 'gif-media freezeframe-responsive';
       $extra_wrapper_class = 'gif-media-w';
@@ -254,7 +254,7 @@ function osetin_generate_recipe_rich_snippet(){
     if($totalTime) $google_meta['totalTime'] = $totalTime;
 
     $google_meta_serves = osetin_get_field('recipe_serves', $recipe_post_id);
-    $google_meta['recipeYield'] = ($google_meta_serves) ? sprintf( __( '%d Servings', 'osetin' ), $google_meta_serves ) : '';
+    $google_meta['recipeYield'] = ($google_meta_serves) ? $google_meta_serves : '';
     // INGREDIENTS
     if( have_rows('ingredients', $recipe_post_id) ){
       $google_meta['recipeIngredient'] = array();
@@ -706,7 +706,7 @@ function osetin_show_featured_recipes_slider(){
                     <div class="featured-recipe-details-w">
                       <div class="featured-recipe-cooking-time">
                         <?php if(!empty($cooking_time)){ ?>
-                          <?php esc_html_e('Cooking Time:', 'osetin'); ?> <?php echo osetin_get_field('recipe_cooking_time'); ?>
+                          <?php esc_html_e('Cooking Time:', 'neptune-by-osetin'); ?> <?php echo osetin_get_field('recipe_cooking_time'); ?>
                         <?php }else{ ?>
                           <?php echo get_the_category_list(); ?>
                         <?php } ?>
@@ -1053,7 +1053,7 @@ function osetin_get_step_media_vars($images_count){
 }
 
 function osetin_get_difficulty_string($number){
-  $difficulties = array('1' => __('Easy', 'osetin'), '2' => __('Medium', 'osetin'), '3' => __('Hard', 'osetin'));
+  $difficulties = array('1' => __('Easy', 'neptune-by-osetin'), '2' => __('Medium', 'neptune-by-osetin'), '3' => __('Hard', 'neptune-by-osetin'));
   if($number){
     return $difficulties[$number];
   }else{
@@ -1109,8 +1109,8 @@ function osetin_output_navigation(){
   <?php }else{ ?>
     <?php if(get_next_posts_link() || get_previous_posts_link()){ ?>
       <div class="archive-pagination classic-pagination">
-        <div class="archive-pagination-prev"><?php previous_posts_link( esc_html__('Previous Entries', 'osetin') ); ?></div>
-        <div class="archive-pagination-next"><?php next_posts_link( esc_html__('Next Entries', 'osetin'), '' ); ?></div>
+        <div class="archive-pagination-prev"><?php previous_posts_link( esc_html__('Previous Entries', 'neptune-by-osetin') ); ?></div>
+        <div class="archive-pagination-next"><?php next_posts_link( esc_html__('Next Entries', 'neptune-by-osetin'), '' ); ?></div>
       </div>
     <?php } ?>
   <?php }
@@ -1198,9 +1198,9 @@ function osetin_excerpt($limit = false, $more = TRUE, $more_link_class ='read-mo
 
 function osetin_excerpt_more($more_link_class = 'read-more-link') {
   if(get_post_format(get_the_ID()) == 'link'){
-    return '...<div class="'.$more_link_class.'"><a href="'. osetin_get_field( 'external_link' ) . '">' . esc_html__('Read More', 'osetin') . '</a></div>';
+    return '...<div class="'.$more_link_class.'"><a href="'. osetin_get_field( 'external_link' ) . '">' . esc_html__('Read More', 'neptune-by-osetin') . '</a></div>';
   }else{
-    return '...<div class="'.$more_link_class.'"><a href="'. get_permalink( get_the_ID() ) . '">' . esc_html__('Read More', 'osetin') . '</a></div>';
+    return '...<div class="'.$more_link_class.'"><a href="'. get_permalink( get_the_ID() ) . '">' . esc_html__('Read More', 'neptune-by-osetin') . '</a></div>';
   }
 }
 add_filter( 'excerpt_more', 'osetin_excerpt_more' );
@@ -1216,7 +1216,7 @@ function osetin_get_post_thumbnail($post_id, $thumbnail_name = 'osetin-medium-sq
     }else{
       $placeholder_url = osetin_get_placeholder_image_url();
     }
-    return '<img src="'.$placeholder_url.'" alt=""/>';
+    return '<img src="'.$placeholder_url.'" alt="'.__('Featured Image', 'neptune-by-osetin').'"/>';
   }
 }
 
@@ -1326,7 +1326,7 @@ function osetin_post_share_box(){
   ?>
   <div class="post-share-box">
     <div class="psb-close"><i class="os-icon os-icon-thin-close-round"></i></div>
-    <h3 class="post-share-header"><?php esc_html_e('Share it on your social network:', 'osetin'); ?></h3>
+    <h3 class="post-share-header"><?php esc_html_e('Share it on your social network:', 'neptune-by-osetin'); ?></h3>
     <div class="psb-links">
       <a href="<?php echo esc_url($facebook_share_link); ?>" target="_blank" class="psb-link psb-facebook"><i class="os-icon os-icon-facebook"></i></a>
       <a href="<?php echo 'http://twitter.com/share?url='.$sharing_url.'&amp;text='.urlencode($osetin_current_title); ?>" target="_blank" class="psb-link psb-twitter"><i class="os-icon os-icon-twitter"></i></a>
@@ -1334,7 +1334,7 @@ function osetin_post_share_box(){
       <a href="<?php echo 'mailto:?Subject='.$osetin_current_title.'&amp;Body=%20'.$sharing_url ?>" target="_blank" class="psb-link psb-mail"><i class="os-icon os-icon-basic-mail-send"></i></a>
     </div>
     <div class="psb-url">
-      <div class="psb-url-heading"><?php esc_html_e('Or you can just copy and share this url', 'osetin'); ?></div>
+      <div class="psb-url-heading"><?php esc_html_e('Or you can just copy and share this url', 'neptune-by-osetin'); ?></div>
       <input type="text" class="psb-url-input" value="<?php echo esc_url($sharing_url); ?>">
     </div>
   </div>
@@ -1347,23 +1347,23 @@ function osetin_output_breadcrumbs(){
   }else{
     echo '<ul class="bar-breadcrumbs">';
       if(is_home()){
-        echo '<li>'.esc_html__('Home', 'osetin').'</li>';
+        echo '<li>'.esc_html__('Home', 'neptune-by-osetin').'</li>';
       }elseif(is_category()){
-        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
+        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'neptune-by-osetin').'</a></li>';
         echo '<li>'.get_cat_name(get_query_var('cat')).'</li>';
       }elseif(is_archive()){
-        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
+        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'neptune-by-osetin').'</a></li>';
         echo '<li>'.get_the_archive_title().'</li>';
       }elseif((get_post_type() == 'osetin_meal_plan') && get_user_meal_plans_permalink()){
-        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
-        echo '<li><a href="'.get_user_meal_plans_permalink().'">'.esc_html__('My Meal Plans', 'osetin').'</a></li>';
+        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'neptune-by-osetin').'</a></li>';
+        echo '<li><a href="'.get_user_meal_plans_permalink().'">'.esc_html__('My Meal Plans', 'neptune-by-osetin').'</a></li>';
         echo '<li>'.get_the_title().'</li>';
       }else{
-        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'osetin').'</a></li>';
+        echo '<li><a href="'.site_url().'">'.esc_html__('Home', 'neptune-by-osetin').'</a></li>';
         $categories = get_the_category();
         if(!empty($categories)){
           $category = $categories[0];
-          echo '<li><a href="'.get_category_link( $category->term_id ).'" title="' . esc_attr( sprintf( esc_html__( "View all posts in %s", 'osetin' ), $category->name ) ) . '">'.$category->cat_name.'</a></li>';
+          echo '<li><a href="'.get_category_link( $category->term_id ).'" title="' . esc_attr( sprintf( esc_html__( "View all posts in %s", 'neptune-by-osetin' ), $category->name ) ) . '">'.$category->cat_name.'</a></li>';
         }
         echo '<li>'.get_the_title().'</li>';
       }
@@ -1390,7 +1390,7 @@ function osetin_get_post_sharing_icons(){
   <a href="#" class="archive-item-share-link aisl-print"><i class="os-icon os-icon-printer"></i></a>
   <a href="#" target="_blank" class="archive-item-share-link aisl-font"><i class="os-icon os-icon-font"></i></a>
   </div>
-  <span><?php _e('Share', 'osetin'); ?></span>
+  <span><?php _e('Share', 'neptune-by-osetin'); ?></span>
   <a href="<?php echo esc_url($facebook_share_link); ?>" target="_blank" class="archive-item-share-link aisl-facebook"><i class="os-icon os-icon-social-facebook"></i></a>
   <a href="<?php echo esc_url($yummly_share_link); ?>" target="_blank" class="archive-item-share-link aisl-linkedin"><img src="<?php echo get_template_directory_uri().'/assets/img/yum-small.png' ?>"/></a>
   <a href="<?php echo 'http://twitter.com/share?url='.$sharing_url.'&amp;text='.urlencode($osetin_current_title); ?>" target="_blank" class="archive-item-share-link aisl-twitter"><i class="os-icon os-icon-social-twitter"></i></a>

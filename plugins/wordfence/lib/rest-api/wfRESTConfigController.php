@@ -5,13 +5,22 @@ use WordfenceLS\Controller_Settings;
 require_once(dirname(__FILE__) . '/wfRESTBaseController.php');
 
 class wfRESTConfigController extends wfRESTBaseController {
+	const WF_CENTRAL_USER_MARKER = '_wf_central_user_'; //Marker used to indicate that the site was disconnected by a user associated with the site's Central account
+	const WF_CENTRAL_FAILURE_MARKER = '_wf_central_failure_'; //Marker used to indicate that the site was disconnected due to exceeding the error threshold
 
 	public static function disconnectConfig($adminEmail = null) {
 		global $wpdb;
 		delete_transient('wordfenceCentralJWT' . wfConfig::get('wordfenceCentralSiteID'));
 
 		if (is_null($adminEmail)) {
-			$adminEmail = wfConfig::get('wordfenceCentralConnectEmail');
+			$user = wp_get_current_user();
+			if ($user && $user->exists()) {
+				$adminEmail = $user->user_email;
+			}
+			
+			if (is_null($adminEmail)) {
+				$adminEmail = wfConfig::get('wordfenceCentralConnectEmail');
+			}
 		}
 
 		$result = $wpdb->query('DELETE FROM ' . wfDB::networkTable('wfConfig') . " WHERE name LIKE 'wordfenceCentral%'");
@@ -19,6 +28,7 @@ class wfRESTConfigController extends wfRESTBaseController {
 		wfConfig::set('wordfenceCentralDisconnected', true);
 		wfConfig::set('wordfenceCentralDisconnectTime', time());
 		wfConfig::set('wordfenceCentralDisconnectEmail', $adminEmail);
+		wfConfig::set('wordfenceCentralConfigurationIssue', false);
 
 		return !!$result;
 	}
@@ -48,11 +58,6 @@ class wfRESTConfigController extends wfRESTBaseController {
 			'methods'             => WP_REST_Server::EDITABLE,
 			'callback'            => array($this, 'disconnect'),
 			'permission_callback' => array($this, 'verifyToken'),
-		));
-		register_rest_route('wordfence/v1', '/premium-connect', array(
-			'methods'             => WP_REST_Server::EDITABLE,
-			'callback'            => array($this, 'premiumConnect'),
-			'permission_callback' => array($this, 'verifyTokenPremium'),
 		));
 	}
 
@@ -300,41 +305,9 @@ class wfRESTConfigController extends wfRESTBaseController {
 	 * @return mixed|WP_REST_Response
 	 */
 	public function disconnect($request) {
-		self::disconnectConfig();
+		self::disconnectConfig(!empty($this->tokenData['adminEmail']) ? $this->tokenData['adminEmail'] : self::WF_CENTRAL_USER_MARKER);
 		return rest_ensure_response(array(
 			'success' => true,
-		));
-	}
-
-	/**
-	 * @param WP_REST_Request $request
-	 * @return mixed|WP_REST_Response
-	 */
-	public function premiumConnect($request) {
-		require_once(WORDFENCE_PATH . '/crypto/vendor/paragonie/sodium_compat/autoload-fast.php');
-
-		// Store values sent by Central.
-		$wordfenceCentralPK = $request['public-key'];
-		$wordfenceCentralSiteData = $request['site-data'];
-		$wordfenceCentralSiteID = $request['site-id'];
-
-		$keypair = ParagonIE_Sodium_Compat::crypto_sign_keypair();
-		$publicKey = ParagonIE_Sodium_Compat::crypto_sign_publickey($keypair);
-		$secretKey = ParagonIE_Sodium_Compat::crypto_sign_secretkey($keypair);
-		wfConfig::set('wordfenceCentralSecretKey', $secretKey);
-
-		wfConfig::set('wordfenceCentralConnected', 1);
-		wfConfig::set('wordfenceCentralCurrentStep', 6);
-		wfConfig::set('wordfenceCentralPK', pack("H*", $wordfenceCentralPK));
-		wfConfig::set('wordfenceCentralSiteData', json_encode($wordfenceCentralSiteData));
-		wfConfig::set('wordfenceCentralSiteID', $wordfenceCentralSiteID);
-		wfConfig::set('wordfenceCentralConnectTime', time());
-		wfConfig::set('wordfenceCentralConnectEmail', !empty($this->tokenData['adminEmail']) ? $this->tokenData['adminEmail'] : null);
-
-		// Return values created by Wordfence.
-		return rest_ensure_response(array(
-			'success'    => true,
-			'public-key' => ParagonIE_Sodium_Compat::bin2hex($publicKey),
 		));
 	}
 }

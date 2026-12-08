@@ -17,6 +17,7 @@ iframe{position:absolute;height:100%;width:100%;top:0;left:0;}
 var i=location.hash.match(/\#([^\?]+)/);
 function img(){
 var q = window.innerWidth < 321 ? "mqdefault" : (window.innerWidth > 320 && window.innerWidth < 481 ? "hqdefault" : (window.innerWidth > 480 && window.innerWidth < 750 ? "sddefault" : "maxresdefault"));
+q = (window.innerHeight > window.innerWidth) ? "maxresdefault" : q;
 var img = document.createElement("IMG");
 img.setAttribute( "src", 'https://i.ytimg.com/vi/' + i[1] + '/' + q + '.jpg');
 img.addEventListener('load', function(e){

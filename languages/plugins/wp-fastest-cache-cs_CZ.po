@@ -2,14 +2,50 @@
 # This file is distributed under the same license as the Plugins - WP Fastest Cache - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2020-09-01 18:32:04+0000\n"
+"PO-Revision-Date: 2023-09-21 08:30:20+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
-"X-Generator: GlotPress/3.0.0-alpha.2\n"
+"X-Generator: GlotPress/4.0.0-alpha.11\n"
 "Language: cs_CZ\n"
 "Project-Id-Version: Plugins - WP Fastest Cache - Stable (latest release)\n"
+
+#: templates/preload.php:186
+msgid "Advanced Settings"
+msgstr "Pokročilá nastavení"
+
+#: templates/preload.php:151
+msgid "You can specify sitemaps to be used for preloading."
+msgstr "Můžete určit mapy webu, které se mají použít pro předběžné načítání."
+
+#: templates/preload.php:150
+msgid "Sitemaps"
+msgstr "Mapy webu"
+
+#: templates/preload.php:86
+msgid "Content Types"
+msgstr "Typy obsahu"
+
+#: templates/preload.php:72
+msgid "Choose a Method"
+msgstr "Vyberte metodu"
+
+#: inc/admin.php:1444 inc/admin.php:1451
+msgid "Delay Js"
+msgstr "Zpoždění Js"
+
+#: inc/admin.php:1061
+msgid "WP Fastest Cache Options"
+msgstr "Nastavení WP Fastest Cache"
+
+#. Author URI of the plugin
+msgid "https://www.wpfastestcache.com/"
+msgstr "https://www.wpfastestcache.com/"
+
+#: inc/admin.php:1734
+msgid "Clearing Specific Pages"
+msgstr "Vymazat konkrétní stránky"
 
 #: templates/toolbar_settings.php:71
 msgid "Save"
@@ -23,11 +59,11 @@ msgstr "Storno"
 msgid "Toolbar Settings"
 msgstr "Nastavení panelu nástrojů"
 
-#: inc/admin-toolbar.php:73 inc/admin-toolbar.php:105
+#: inc/admin-toolbar.php:74 inc/admin-toolbar.php:106
 msgid "Clear Cache of All Sites"
 msgstr "Vymazat cache paměť všech webů."
 
-#: wpFastestCache.php:352
+#: wpFastestCache.php:414
 msgid "<a href=\"%s\">Settings</a>"
 msgstr "<a href=\"%s\">Nastavení</a>"
 
@@ -35,332 +71,272 @@ msgstr "<a href=\"%s\">Nastavení</a>"
 msgid "Clear Cache"
 msgstr "Vymazat cache paměť"
 
-#: inc/admin.php:1273 inc/admin.php:1279 inc/admin.php:1286
+#: inc/admin.php:1357 inc/admin.php:1363 inc/admin.php:1370
 msgid "Eliminate render-blocking JavaScript resources"
 msgstr "Odstranit zdroje JavaScriptu blokující vykreslení"
 
-#: inc/admin.php:2030
+#: inc/admin.php:2177
 msgid "Database Cleanup"
 msgstr "Vyčištění databáze"
 
-#: inc/admin.php:1918
+#: inc/admin.php:2068
 msgid "CDN Settings"
 msgstr "CDN nastavení "
 
-#: inc/admin.php:1881
+#: inc/admin.php:2031
 msgid "Exclude JS"
 msgstr "Vyloučit JS"
 
-#: inc/admin.php:1861
+#: inc/admin.php:2011
 msgid "Exclude CSS"
 msgstr "Vyloučit CSS"
 
-#: inc/admin.php:1843
+#: inc/admin.php:1993
 msgid "Exclude Cookies"
 msgstr "Vyloučit cookies"
 
-#: inc/admin.php:1824
+#: inc/admin.php:1974
 msgid "Exclude User-Agents"
 msgstr "Vyloučit uživatelské agenty"
 
-#: inc/admin.php:1807
+#: inc/admin.php:1957
 msgid "Exclude Pages"
 msgstr "Vyloučit stránky"
 
-#: inc/admin.php:1739
-msgid "Download"
-msgstr "Stáhnout"
-
-#: inc/admin.php:1734
-msgid "Update"
-msgstr "Uložit"
-
-#: inc/admin.php:1728
-msgid "Please don't delete the free version. Premium version works with the free version."
-msgstr "Prosím neodstraňujte bezplatnou verzi. Prémiová verze funguje s bezplatnou verzí."
-
-#: inc/admin.php:1727
-msgid "Get It Now!"
-msgstr "Získejte teď!"
-
-#: inc/admin.php:1721
-msgid "You can download and update the premium when you want if you paid."
-msgstr "Prémii si můžete stáhnout a aktualizovat, pokud chcete, pokud jste ji zaplatili."
-
-#: inc/admin.php:1718
-msgid "Download & Update"
-msgstr "Stáhnout & Aktualizovat"
-
-#: inc/admin.php:1705
-msgid "Buy"
-msgstr "Koupit"
-
-#: inc/admin.php:1690
-msgid "Purchased"
-msgstr "Zakoupeno"
-
-#: inc/admin.php:1685
-msgid "The download button will be available after paid. You can buy the premium version now."
-msgstr "Tlačítko stahování bude k dispozici po zaplacení. Nyní si můžete koupit prémiovou verzi."
-
-#: inc/admin.php:1684
-msgid "Just"
-msgstr "Pouze"
-
-#: inc/admin.php:1672
-msgid "You need to pay before downloading the premium version."
-msgstr "Před stažením prémiové verze musíte zaplatit."
-
-#: inc/admin.php:1669
-msgid "Checkout"
-msgstr "Zaplatit"
-
-#: inc/admin.php:1655
-msgid "New Features"
-msgstr "Nové funkce"
-
-#: inc/admin.php:1649
-msgid "In the premium version there are some new features which speed up the sites more."
-msgstr "V prémiové verzi jsou některé nové funkce, které web zrychlují."
-
-#: inc/admin.php:1646
-msgid "Discover Features"
-msgstr "Objevte funkce"
-
-#: inc/admin.php:1622
+#: inc/admin.php:1791
 msgid "Optimize Image Tool"
 msgstr "Nástroj pro optimalizaci obrázků"
 
-#: inc/admin.php:1548 inc/admin.php:1811 inc/admin.php:1828 inc/admin.php:1847
-#: inc/admin.php:1865 inc/admin.php:1885
+#: inc/admin.php:1666 inc/admin.php:1738 inc/admin.php:1961 inc/admin.php:1978
+#: inc/admin.php:1997 inc/admin.php:2015 inc/admin.php:2035
 msgid "Add New Rule"
 msgstr "Přidat nové pravidlo"
 
-#: inc/admin.php:1505
+#: inc/admin.php:1621
 msgid "Timeout Rules"
 msgstr "Pravidla časového limitu"
 
-#: inc/admin.php:1489
+#: inc/admin.php:1605
 msgid "All cache files will be removed as well"
 msgstr "Všechny soubory cache paměti budou také odstraněny"
 
-#: inc/admin.php:1488
+#: inc/admin.php:1604
 msgid "If you modify any css file, you have to delete minified css files"
 msgstr "Pokud upravíte jakýkoli CSS soubor, musíte odstranit minifikované CSS soubory"
 
-#: inc/admin.php:1476 inc/admin.php:1490 inc/admin.php:1491
+#: inc/admin.php:1592 inc/admin.php:1606 inc/admin.php:1607
 msgid "Target folder"
 msgstr "Cílová složka"
 
-#: inc/admin.php:1475
+#: inc/admin.php:1591
 msgid "You can delete all cache files"
 msgstr "Můžete smazat všechny soubory cache paměti"
 
-#: inc/admin.php:1426
+#: inc/admin.php:1539
 msgid "Cache Statistics"
 msgstr "Statistiky cache paměti"
 
-#: inc/admin.php:1419 inc/admin.php:2045 inc/admin.php:2211
+#: inc/admin.php:1532 inc/admin.php:2204 inc/admin.php:2404
 msgid "Only available in Premium version"
 msgstr "Dostupné pouze v Premium verzi"
 
-#: inc/admin.php:1328 inc/admin.php:1342 inc/admin.php:1349
+#: inc/admin.php:1412 inc/admin.php:1434
 msgid "Load images and iframes when they enter the browsers viewport"
 msgstr "Načíst obrázky a prvky iframe při vstupu do výřezu prohlížeče"
 
-#: inc/admin.php:1299 inc/admin.php:1305 inc/admin.php:1312
+#: inc/admin.php:1383 inc/admin.php:1389 inc/admin.php:1396
 msgid "Load Google Fonts asynchronously"
 msgstr "Načíst Google fonty asynchronně"
 
-#: inc/admin.php:1298 inc/admin.php:1304 inc/admin.php:1311
+#: inc/admin.php:1382 inc/admin.php:1388 inc/admin.php:1395
 msgid "Google Fonts"
 msgstr "Google Fonty"
 
-#: inc/admin.php:1272 inc/admin.php:1278 inc/admin.php:1285
+#: inc/admin.php:1356 inc/admin.php:1362 inc/admin.php:1369
 msgid "Render Blocking Js"
 msgstr "JS blokující vykreslování"
 
-#: inc/admin.php:1264
+#: inc/admin.php:1348
 msgid "You can remove the emoji inline css and wp-emoji-release.min.js"
 msgstr "Můžete odstranit inline CSS pro emodži a wp-emoji-release.min.js"
 
-#: inc/admin.php:1263
+#: inc/admin.php:1347
 msgid "Disable Emojis"
 msgstr "Zakázat Emodži"
 
-#: inc/admin.php:1258
+#: inc/admin.php:1342
 msgid "Reduce page load times for repeat visitors"
 msgstr "Snižte dobu načítání stránky pro opakované návštěvníky"
 
-#: inc/admin.php:1257
+#: inc/admin.php:1341
 msgid "Browser Caching"
 msgstr "Cache paměť prohlížeče"
 
-#: inc/admin.php:1246
+#: inc/admin.php:1330
 msgid "Reduce the size of files sent from your server"
 msgstr "Zmenšit velikost souborů odeslaných ze serveru"
 
-#: inc/admin.php:1245
+#: inc/admin.php:1329
 msgid "Gzip"
 msgstr "Gzip"
 
-#: inc/admin.php:1226 inc/admin.php:1233 inc/admin.php:1239
+#: inc/admin.php:1310 inc/admin.php:1317 inc/admin.php:1323
 msgid "Combine Js Plus"
 msgstr "Kombinovat JS Plus"
 
-#: inc/admin.php:1220 inc/admin.php:1228 inc/admin.php:1234 inc/admin.php:1240
+#: inc/admin.php:1304 inc/admin.php:1312 inc/admin.php:1318 inc/admin.php:1324
 msgid "Reduce HTTP requests through combined js files"
 msgstr "Snížit požadavky HTTP prostřednictvím kombinovaných JS souborů"
 
-#: inc/admin.php:1219
+#: inc/admin.php:1303
 msgid "Combine Js"
 msgstr "Kombinovat JS"
 
-#: inc/admin.php:1203 inc/admin.php:1208 inc/admin.php:1214
+#: inc/admin.php:1287 inc/admin.php:1292 inc/admin.php:1298
 msgid "You can decrease the size of js files"
 msgstr "Můžete zmenšit velikost JS souborů"
 
-#: inc/admin.php:1202 inc/admin.php:1207 inc/admin.php:1213
+#: inc/admin.php:1286 inc/admin.php:1291 inc/admin.php:1297
 msgid "Minify Js"
 msgstr "Minifikace JS"
 
-#: inc/admin.php:1195
+#: inc/admin.php:1279
 msgid "Reduce HTTP requests through combined css files"
 msgstr "Snížit požadavky HTTP prostřednictvím kombinovaných CSS souborů "
 
-#: inc/admin.php:1194
+#: inc/admin.php:1278
 msgid "Combine Css"
 msgstr "Kombinovat CSS"
 
-#: inc/admin.php:1183 inc/admin.php:1188
+#: inc/admin.php:1267 inc/admin.php:1272
 msgid "More powerful minify css"
 msgstr "Výkonnější minifikace CSS"
 
-#: inc/admin.php:1182 inc/admin.php:1187
+#: inc/admin.php:1266 inc/admin.php:1271
 msgid "Minify Css Plus"
 msgstr "Minifikace CSS Plus"
 
-#: inc/admin.php:1174
+#: inc/admin.php:1258
 msgid "You can decrease the size of css files"
 msgstr "Můžete zmenšit velikost souborů CSS"
 
-#: inc/admin.php:1173
+#: inc/admin.php:1257
 msgid "Minify Css"
 msgstr "Minifikace CSS"
 
-#: inc/admin.php:1161 inc/admin.php:1166
+#: inc/admin.php:1245 inc/admin.php:1250
 msgid "More powerful minify html"
 msgstr "Výkonnější minifikace HTML"
 
-#: inc/admin.php:1160 inc/admin.php:1165
+#: inc/admin.php:1244 inc/admin.php:1249
 msgid "Minify HTML Plus"
 msgstr "Minifikace HTML Plus"
 
-#: inc/admin.php:1154
+#: inc/admin.php:1238
 msgid "You can decrease the size of page"
 msgstr "Můžete zmenšit velikost stránky"
 
-#: inc/admin.php:1153
+#: inc/admin.php:1237
 msgid "Minify HTML"
 msgstr "Minifikace HTML"
 
-#: inc/admin.php:1145
+#: inc/admin.php:1229
 msgid "Clear cache files when a post or page is updated"
 msgstr "Vymazat soubory cache paměti při aktualizaci příspěvku nebo stránky"
 
-#: inc/admin.php:1138
+#: inc/admin.php:1222
 msgid "Clear cache files when a post or page is published"
 msgstr "Vymazat soubory cache paměti při publikování příspěvku nebo stránky"
 
-#: inc/admin.php:1105 inc/admin.php:1131
+#: inc/admin.php:1189 inc/admin.php:1215
 msgid "Create cache for mobile theme"
 msgstr "Vytvořit cache paměť pro mobilní šablonu"
 
-#: inc/admin.php:1104 inc/admin.php:1130
+#: inc/admin.php:1188 inc/admin.php:1214
 msgid "Mobile Theme"
 msgstr "Mobilní šablona"
 
-#: inc/admin.php:1099
+#: inc/admin.php:1183
 msgid "Don't show the cached version for desktop to mobile devices"
 msgstr "Nezobrazovat verzi cache paměti na stolních počítačích nebo na mobilních zařízeních"
 
-#: inc/admin.php:1098
+#: inc/admin.php:1182
 msgid "Mobile"
 msgstr "Mobilní"
 
-#: inc/admin.php:1094
+#: inc/admin.php:1178
 msgid "Don't show the cached version for logged-in users"
 msgstr "Nezobrazovat verzi cache paměti přihlášeným uživatelům"
 
-#: inc/admin.php:1093
+#: inc/admin.php:1177
 msgid "Logged-in Users"
 msgstr "Přihlášení uživatelé"
 
-#: inc/admin.php:1084
+#: inc/admin.php:1145
 msgid "Create the cache of all the site automatically"
 msgstr "Vytvořit cache paměť všech webů automaticky"
 
-#: inc/admin.php:1055 inc/admin.php:1061 inc/admin.php:1068 inc/admin.php:1075
+#: inc/admin.php:1116 inc/admin.php:1122 inc/admin.php:1129 inc/admin.php:1136
 msgid "Reduce the number of SQL queries"
 msgstr "Snížit počet dotazů SQL"
 
-#: inc/admin.php:1054 inc/admin.php:1060 inc/admin.php:1067 inc/admin.php:1074
+#: inc/admin.php:1115 inc/admin.php:1121 inc/admin.php:1128 inc/admin.php:1135
 msgid "Widget Cache"
 msgstr "Cache paměť widgetu"
 
-#: inc/admin.php:1045
+#: inc/admin.php:1106
 msgid "Enable"
 msgstr "Povolit"
 
-#: inc/admin.php:1044
+#: inc/admin.php:1105
 msgid "Cache System"
 msgstr "Systém cache paměti"
 
-#: inc/admin.php:1016
+#: inc/admin.php:1077
 msgid "Exclude"
 msgstr "Vyloučit"
 
-#: inc/admin.php:1014
+#: inc/admin.php:1071
 msgid "Image Optimization"
 msgstr "Optimalizace obrázku"
 
-#: inc/admin-toolbar.php:113 inc/admin.php:1011
+#: inc/admin-toolbar.php:115 inc/admin.php:1069
 msgid "Settings"
 msgstr "Nastavení"
 
-#: inc/admin.php:430 inc/admin.php:433
+#: inc/admin.php:461 inc/admin.php:464
 msgid "Options have been saved"
 msgstr "Nastavení byla uložena."
 
-#: inc/admin-toolbar.php:97 inc/admin.php:1484
+#: inc/admin-toolbar.php:98 inc/admin.php:1600
 msgid "Delete Cache and Minified CSS/JS"
 msgstr "Smazat cache paměť a minifikovat CSS/JS"
 
-#: inc/admin-toolbar.php:85 inc/admin.php:1012 inc/admin.php:1466
+#: inc/admin-toolbar.php:86 inc/admin.php:1070 inc/admin.php:1579
 msgid "Delete Cache"
 msgstr "Smazat cache paměť"
 
-#: templates/preload.php:101
+#: templates/preload.php:215
 msgid "Restart After Completed"
 msgstr "Po dokončení restartujte počítač"
 
-#: templates/preload.php:96
+#: templates/preload.php:210
 msgid "pages per minute"
 msgstr "stránek za minutu"
 
-#: templates/preload.php:70
+#: templates/preload.php:132
 msgid "Custom Taxonomies"
 msgstr "Vlastní taxonomie"
 
-#: templates/preload.php:65
+#: templates/preload.php:127
 msgid "Custom Post Types"
 msgstr "Vlastní typy příspěvku"
 
-#: templates/preload.php:40
+#: templates/preload.php:102
 msgid "Homepage"
 msgstr "Domovská stránka"
 
-#: templates/preload.php:27 inc/admin.php:1083
+#: inc/admin.php:1144
 msgid "Preload"
 msgstr "Předběžně načíst"
 
@@ -392,7 +368,7 @@ msgstr "Vyber jeden"
 msgid "Then"
 msgstr "Pak"
 
-#: templates/timeout.php:95 inc/admin.php:1512
+#: inc/admin.php:1628 templates/timeout.php:95
 msgid "All"
 msgstr "Vše"
 
@@ -400,55 +376,55 @@ msgstr "Vše"
 msgid "Cache Timeout Wizard"
 msgstr "Průvodce vypršením časového limitu cache paměti"
 
-#: templates/exclude.php:106 inc/admin.php:1790
+#: inc/admin.php:1940 templates/exclude.php:115
 msgid "has Woocommerce Items in Cart"
 msgstr "má položky Woocommerce v košíku"
 
-#: templates/exclude.php:105 inc/admin.php:1789
+#: inc/admin.php:1938 templates/exclude.php:113
 msgid "has Google Analytics Parameters"
 msgstr "obsahuje parametry Google Analytics"
 
-#: templates/exclude.php:104 templates/timeout.php:98 inc/admin.php:1516
-#: inc/admin.php:1788
+#: inc/admin.php:1632 inc/admin.php:1934 templates/exclude.php:107
+#: templates/timeout.php:98
 msgid "Is Equal To"
 msgstr "Je rovný"
 
-#: templates/exclude.php:103 templates/timeout.php:99 inc/admin.php:1515
-#: inc/admin.php:1787
+#: inc/admin.php:1631 inc/admin.php:1933 templates/exclude.php:106
+#: templates/timeout.php:99
 msgid "Contains"
 msgstr "Obsahuje"
 
-#: templates/exclude.php:102 templates/timeout.php:97 inc/admin.php:1514
-#: inc/admin.php:1786
+#: inc/admin.php:1630 inc/admin.php:1932 templates/exclude.php:105
+#: templates/timeout.php:97
 msgid "Starts With"
 msgstr "Začíná na"
 
-#: templates/exclude.php:101 templates/preload.php:60 inc/admin.php:1785
+#: inc/admin.php:1931 templates/exclude.php:101 templates/preload.php:122
 msgid "Attachments"
 msgstr "Přílohy"
 
-#: templates/exclude.php:99 inc/admin.php:1782
+#: inc/admin.php:1928 templates/exclude.php:100
 msgid "Archives"
 msgstr "Archivy"
 
-#: templates/exclude.php:97 templates/preload.php:52 inc/admin.php:1784
+#: inc/admin.php:1930 templates/exclude.php:99 templates/preload.php:114
 msgid "Pages"
 msgstr "Stránky"
 
-#: templates/exclude.php:96 templates/preload.php:44 inc/admin.php:1783
+#: inc/admin.php:1929 templates/exclude.php:98 templates/preload.php:106
 msgid "Posts"
 msgstr "Příspěvky"
 
-#: templates/exclude.php:95 templates/preload.php:56 inc/admin.php:1781
+#: inc/admin.php:1927 templates/exclude.php:97 templates/preload.php:118
 msgid "Tags"
 msgstr "Tagy"
 
-#: templates/exclude.php:94 templates/preload.php:48 inc/admin.php:1780
+#: inc/admin.php:1926 templates/exclude.php:96 templates/preload.php:110
 msgid "Categories"
 msgstr "Kategorie"
 
-#: templates/exclude.php:93 templates/timeout.php:96 inc/admin.php:1513
-#: inc/admin.php:1779
+#: inc/admin.php:1629 inc/admin.php:1925 templates/exclude.php:95
+#: templates/timeout.php:96
 msgid "Home Page"
 msgstr "Úvodní stránka"
 
@@ -468,12 +444,11 @@ msgstr "Vymazat cache paměť příspěvku / stránky"
 msgid "What do you want to happen after update a post or a page?"
 msgstr "Co se má stát po aktualizaci příspěvku nebo stránky?"
 
-#: templates/updatepost.php:18 inc/admin.php:1144
+#: inc/admin.php:1228 templates/updatepost.php:18
 msgid "Update Post"
 msgstr "Aktualizace příspěvku"
 
 #: templates/newpost.php:68 templates/updatepost.php:64
-#: templates/preload.php:112
 msgid "OK"
 msgstr "OK"
 
@@ -493,8 +468,8 @@ msgstr "Vymazat cache paměť kategorie příspěvků"
 msgid "Clear Cache of Homepage"
 msgstr "Vymazat cache paměť domovské stránky"
 
-#: templates/newpost.php:51 templates/updatepost.php:49
-#: inc/admin-toolbar.php:90 inc/admin.php:1471
+#: inc/admin-toolbar.php:91 inc/admin.php:1587 templates/newpost.php:51
+#: templates/updatepost.php:49
 msgid "Clear All Cache"
 msgstr "Vymazat všechny cache paměti"
 
@@ -502,7 +477,7 @@ msgstr "Vymazat všechny cache paměti"
 msgid "What do you want to happen after publishing the new post?"
 msgstr "Co se má stát po zveřejnění nového příspěvku?"
 
-#: templates/newpost.php:18 inc/admin.php:1137
+#: inc/admin.php:1221 templates/newpost.php:18
 msgid "New Post"
 msgstr "Nový příspěvek"
 
@@ -514,21 +489,17 @@ msgstr "Prosím aktualizujte"
 msgid "Lazy Load Settings"
 msgstr "Nastavení pomalého načítání (\"lazy load\")"
 
-#: wpFastestCache.php:1843
+#: wpFastestCache.php:2244
 msgid "Once Every 15 Days"
 msgstr "Jednou za 15 dní"
 
-#: wpFastestCache.php:1831
+#: wpFastestCache.php:2232
 msgid "Once Every 7 Days"
 msgstr "Jednou za 7 dní"
 
-#: wpFastestCache.php:1825
+#: wpFastestCache.php:2226
 msgid "Once Every 3 Days"
 msgstr "Jednou za 3 dny"
-
-#. Author URI of the plugin
-msgid "http://tr.linkedin.com/in/emrevona"
-msgstr "http://tr.linkedin.com/in/emrevona"
 
 #. Author of the plugin
 msgid "Emre Vona"
@@ -546,74 +517,74 @@ msgstr "http://cs.wordpress.org/plugins/wp-fastest-cache/"
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: wpFastestCache.php:1855
+#: wpFastestCache.php:2256
 msgid "Once a Year"
 msgstr "Jednou za rok"
 
-#: wpFastestCache.php:1849
+#: wpFastestCache.php:2250
 msgid "Once a Month"
 msgstr "Jednou za měsíc"
 
-#: wpFastestCache.php:1837
+#: wpFastestCache.php:2238
 msgid "Once Every 10 Days"
 msgstr "Jednou za 10 dní"
 
-#: wpFastestCache.php:1819
+#: wpFastestCache.php:2220
 msgid "Once a Day"
 msgstr "Jednou za den"
 
-#: wpFastestCache.php:1813
+#: wpFastestCache.php:2214
 msgid "Once Every 10 Hours"
 msgstr "Jednou za 10 hodin"
 
-#: wpFastestCache.php:1807
+#: wpFastestCache.php:2208
 msgid "Once Every 9 Hours"
 msgstr "Jednou za 9 hodin"
 
-#: wpFastestCache.php:1801
+#: wpFastestCache.php:2202
 msgid "Once Every 8 Hours"
 msgstr "Jednou za 8 hodin"
 
-#: wpFastestCache.php:1795
+#: wpFastestCache.php:2196
 msgid "Once Every 7 Hours"
 msgstr "Jednou za 7 hodin"
 
-#: wpFastestCache.php:1789
+#: wpFastestCache.php:2190
 msgid "Once Every 6 Hours"
 msgstr "Jednou za 6 hodin"
 
-#: wpFastestCache.php:1783
+#: wpFastestCache.php:2184
 msgid "Once Every 5 Hours"
 msgstr "Jednou za 5 hodin"
 
-#: wpFastestCache.php:1777
+#: wpFastestCache.php:2178
 msgid "Once Every 4 Hours"
 msgstr "Jednou za 4 hodiny"
 
-#: wpFastestCache.php:1771
+#: wpFastestCache.php:2172
 msgid "Once Every 3 Hours"
 msgstr "Jednou za 3 hodiny"
 
-#: wpFastestCache.php:1765
+#: wpFastestCache.php:2166
 msgid "Once Every 2 Hours"
 msgstr "Jednou za 2 hodiny"
 
-#: wpFastestCache.php:1759
+#: wpFastestCache.php:2160
 msgid "Once an Hour"
 msgstr "Jednou za hodinu"
 
-#: wpFastestCache.php:1753
+#: wpFastestCache.php:2154
 msgid "Twice an Hour"
 msgstr "Dvakrát za hodinu"
 
-#: wpFastestCache.php:1747
+#: wpFastestCache.php:2148
 msgid "Once Every 15 Minutes"
 msgstr "Jednou za 15 minut"
 
-#: wpFastestCache.php:1741
+#: wpFastestCache.php:2142
 msgid "Once Every 5 Minutes"
 msgstr "Jednou za 5 minut"
 
-#: wpFastestCache.php:1735
+#: wpFastestCache.php:2136
 msgid "Once Every 1 Minute"
 msgstr "Jednou za minutu"

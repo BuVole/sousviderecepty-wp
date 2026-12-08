@@ -268,6 +268,11 @@
 						continue;
 					}
 
+					if(!preg_match("/<source[^\>]+src\s*\=\s*[^\>]+>/i", $video_html)){
+						// <video class="elementor-background-video-hosted elementor-html5-video" autoplay muted playsinline loop></video>
+						continue;
+					}
+
 					
 					$video_html = "<noscript data-type=\"wpfc\">".$video_html."</noscript>";
 
@@ -283,7 +288,7 @@
 				$inline_scripts = $inline_scripts.$GLOBALS["wp_fastest_cache"]->noscript;
 			}
 
-			preg_match_all('/<(div|span|a)\s[^\>]+style\s*\=\s*[\"\'][^\"\']*(background\-image\s*\:\s*url\s*\(([^\)\(]+)\)\;?)[^\"\']*[\"\'][^\>]*>/i', $content, $matches, PREG_SET_ORDER);
+			preg_match_all('/<(div|span|a)\s[^\>]*style\s*\=\s*[\"\'][^\"\']*(background\-image\s*\:\s*url\s*\(([^\)\(]+)\)\;?)[^\"\']*[\"\'][^\>]*>/i', $content, $matches, PREG_SET_ORDER);
 
 			if(count($matches) > 0){
 				/*
@@ -294,7 +299,12 @@
 				*/
 				foreach ($matches as $key => $div){
 					// don't to the replacement if the image appear in js
-					if(preg_match("/".preg_quote($div[0], "/")."/i", $inline_scripts)){
+
+					// if(preg_match("/".preg_quote($div[0], "/")."/i", $inline_scripts)){
+					// 	continue;
+					// }
+
+					if (stripos($inline_scripts, $div[0]) !== false) {
 						continue;
 					}
 
@@ -351,8 +361,10 @@
 							
 						if($this->is_exclude($img)){
 							$tmp_img = preg_replace("/\swpfc-lazyload-disable\=[\"\']true[\"\']\s*/", " ", $img);
+							$tmp_img = preg_replace("/\sloading\=[\"\']lazy[\"\']\s*/i", " ", $img);
 						}else if(preg_match("/wpfc-lazyload-disable/", $img)){
 							$tmp_img = preg_replace("/\swpfc-lazyload-disable\=[\"\']true[\"\']\s*/", " ", $img);
+							$tmp_img = preg_replace("/\sloading\=[\"\']lazy[\"\']\s*/i", " ", $img);
 						}else{
 							if($key < $offset){
 								$tmp_img = $img;
@@ -380,6 +392,8 @@
 						}
 
 						if($tmp_img){
+							$tmp_img = preg_replace("/\sloading\=[\"\']lazy[\"\']\s*/i", " ", $tmp_img);
+							
 							$content = str_replace($img, $tmp_img, $content);
 						}
 					}else{
@@ -398,6 +412,11 @@
 			if(count($matches[0]) > 0){
 				foreach ( $matches[0] as $iframe ) {
 					if($this->is_exclude($iframe)){
+						continue;
+					}
+
+					// <iframe data-placeholder-image="/wp-content/plugins/complianz-gdpr/assets/images/placeholders/google-maps-minimal-1280x920.jpg" data-cmplz-target="src" data-src-cmplz="https://maps.google.com/maps?q=Paseo%20Pedro%20Sim%C3%B3n%20A" data-deferlazy="1" src="about:blank"></iframe>
+					if(preg_match("/data-src-cmplz/", $iframe)){
 						continue;
 					}
 					

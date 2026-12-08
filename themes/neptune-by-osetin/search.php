@@ -10,7 +10,7 @@ $layout_type_for_index = osetin_get_settings_field('layout_type_for_index');
 ?>
 <div class="os-container">
   <div class="page-intro-header without-background">
-    <h2><?php printf( __( '"%s" <span class="smaller-text">Query Search Results</span>', 'osetin' ), ucwords(get_search_query()) ); ?></h2>
+    <h2><?php printf( __( '"%s" <span class="smaller-text">Query Search Results</span>', 'neptune-by-osetin' ), ucwords(get_search_query()) ); ?></h2>
   </div>
 </div>
 

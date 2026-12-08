@@ -31,12 +31,42 @@
 		}
 
 		public function get(){
-			$arr = array("desktop" => array("size" => get_option("WpFastestCacheHTMLSIZE")/1000, "file" => get_option("WpFastestCacheHTML")),
-						 "mobile" => array("size" => get_option("WpFastestCacheMOBILESIZE")/1000, "file" => get_option("WpFastestCacheMOBILE")),
-						 "js" => array("size" => get_option("WpFastestCacheJSSIZE")/1000, "file" => get_option("WpFastestCacheJS")),
-						 "css" => array("size" => get_option("WpFastestCacheCSSSIZE")/1000, "file" => get_option("WpFastestCacheCSS"))
-						 );
-			return $arr;
+		    $arr = array(
+		        "desktop" => array(
+		            "size" => $this->formatSize(get_option("WpFastestCacheHTMLSIZE")),
+		            "file" => get_option("WpFastestCacheHTML")
+		        ),
+		        "mobile" => array(
+		            "size" => $this->formatSize(get_option("WpFastestCacheMOBILESIZE")),
+		            "file" => get_option("WpFastestCacheMOBILE")
+		        ),
+		        "js" => array(
+		            "size" => $this->formatSize(get_option("WpFastestCacheJSSIZE")),
+		            "file" => get_option("WpFastestCacheJS")
+		        ),
+		        "css" => array(
+		            "size" => $this->formatSize(get_option("WpFastestCacheCSSSIZE")),
+		            "file" => get_option("WpFastestCacheCSS")
+		        )
+		    );
+
+		    return $arr;
 		}
+
+		private function formatSize($bytes){
+		    if(!$bytes || !is_numeric($bytes)){
+		        return "0 KB";
+		    }
+
+		    $kb = $bytes / 1024;
+		    if($kb < 1024){
+		        return number_format($kb, 2) . " KB";
+		    } else {
+		        $mb = $kb / 1024;
+		        return number_format($mb, 2) . " MB";
+		    }
+		}
+
+
 	}
 ?>

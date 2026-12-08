@@ -94,7 +94,7 @@
 
                   if ( $author_recent_posts_query->have_posts() ) {
                     echo '<div class="user-item-recent-posts">';
-                      echo '<h4 class="user-item-recent-posts-header">'.sprintf( esc_html__( 'Recent Posts by %s:', 'osetin' ), $user->display_name ).'</h4>';
+                      echo '<h4 class="user-item-recent-posts-header">'.sprintf( esc_html__( 'Recent Posts by %s:', 'neptune-by-osetin' ), $user->display_name ).'</h4>';
                       while ( $author_recent_posts_query->have_posts() ) : $author_recent_posts_query->the_post();
                         echo '<a href="'.get_the_permalink().'" class="user-item-recent-post">';
                           echo '<span class="user-item-recent-post-img">'.osetin_get_post_thumbnail(get_the_ID(), 'osetin-medium-square-thumbnail').'</span>';

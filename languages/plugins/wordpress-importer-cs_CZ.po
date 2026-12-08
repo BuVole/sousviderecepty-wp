@@ -2,203 +2,204 @@
 # This file is distributed under the same license as the Plugins - WordPress Importer - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2020-02-28 09:23:50+0000\n"
+"PO-Revision-Date: 2022-10-04 18:48:19+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: GlotPress/2.4.0-alpha\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.0-alpha.4\n"
 "Language: cs_CZ\n"
 "Project-Id-Version: Plugins - WordPress Importer - Stable (latest release)\n"
 
-#: class-wp-import.php:239
+#: class-wp-import.php:242
 msgid "To make it simpler for you to edit and save the imported content, you may want to reassign the author of the imported item to an existing user of this site, such as your primary administrator account."
 msgstr "Pro zjednodušení úprav a uložení importovaného obsahu, byste obsah mohli přiřadit stávajícímu uživateli tohoto webu, například účtu administrátora."
 
-#: parsers/class-wxr-parser.php:43
-msgid "Details are shown above. The importer will now try again with a different parser..."
-msgstr "Podrobnosti jsou zobrazeny výše. Importer se o to nyní pokusí znovu odlišnou metodou..."
-
-#: parsers/class-wxr-parser-simplexml.php:29
-#: parsers/class-wxr-parser-simplexml.php:37 parsers/class-wxr-parser.php:42
-msgid "There was an error when reading this WXR file"
-msgstr "Během čtení WXR souboru se vyskytla chyba"
-
-#: parsers/class-wxr-parser-regex.php:96 parsers/class-wxr-parser-xml.php:48
-#: parsers/class-wxr-parser-simplexml.php:41
-#: parsers/class-wxr-parser-simplexml.php:46
-msgid "This does not appear to be a WXR file, missing/invalid WXR version number"
-msgstr "Toto nevypadá jako soubor WXR, chybí/neplatná verze WXR"
-
-#: class-wp-import.php:106 class-wp-import.php:115 class-wp-import.php:166
-#: class-wp-import.php:170 class-wp-import.php:179
-msgid "Sorry, there has been an error."
-msgstr "Vyskytla se neočekávaná chyba."
-
-#: class-wp-import.php:107
-msgid "The file does not exist, please try again."
-msgstr "Soubor neexistuje, zkuste to znovu."
-
-#: class-wp-import.php:150
-msgid "All done."
-msgstr "Hotovo"
-
-#: class-wp-import.php:151
-msgid "Remember to update the passwords and roles of imported users."
-msgstr "Nezapomeňte aktualizovat hesla a uživatelské úrovně importovaných uživatelů."
-
-#: class-wp-import.php:150
-msgid "Have fun!"
-msgstr "Bavte se!"
-
-#: class-wp-import.php:171
-msgid "The export file could not be found at <code>%s</code>. It is likely that this was caused by a permissions problem."
-msgstr "Soubor exportu nemohl být nalezen v <code>%s</code>. Problém byl pravděpodobně způsoben chybným oprávněním."
-
-#: class-wp-import.php:187
-msgid "This WXR file (version %s) may not be supported by this version of the importer. Please consider updating."
-msgstr "Tento WXR soubor (verze %s) není touto verzí importéru podporován. Zvažte prosím aktualizaci."
-
-#: class-wp-import.php:212
-msgid "Failed to import author %s. Their posts will be attributed to the current user."
-msgstr "Selhal import autora %s. Jeho příspěvky budou převedeny k současnému uživateli."
-
-#: class-wp-import.php:238
-msgid "Assign Authors"
-msgstr "Přiřadit autory"
-
-#: class-wp-import.php:241
-msgid "If a new user is created by WordPress, a new password will be randomly generated and the new user&#8217;s role will be set as %s. Manually changing the new user&#8217;s details will be necessary."
-msgstr "Pokud  bude nový uživatel vytvořený pomocí WordPressu, nové heslo bude náhodně vygenerováno a uživatelská úroveň bude nastavena na %s. Bude nutná manuální změna podrobností uživatele."
-
-#: class-wp-import.php:251
-msgid "Import Attachments"
-msgstr "Importovat přílohy"
-
-#: class-wp-import.php:254
-msgid "Download and import file attachments"
-msgstr "Stáhnout a importovat přílohy"
-
-#: class-wp-import.php:258
-msgid "Submit"
-msgstr "Potvrdit"
-
-#: class-wp-import.php:271
-msgid "Import author:"
-msgstr "Importovat autora:"
-
-#: class-wp-import.php:286
-msgid "as a new user:"
-msgstr "jako nový uživatel:"
-
-#: class-wp-import.php:283
-msgid "or create new user with login name:"
-msgstr "nebo vytvořte nového uživatele s uživatelským jménem:"
-
-#: class-wp-import.php:296
-msgid "assign posts to an existing user:"
-msgstr "přiřadit příspěvky existujícímu uživateli:"
-
-#: class-wp-import.php:306
-msgid "- Select -"
-msgstr "- Vybrat -"
-
-#: class-wp-import.php:298
-msgid "or assign posts to an existing user:"
-msgstr "nebo přiřaďte příspěvky existujícímu uživateli:"
-
-#: class-wp-import.php:360
-msgid "Failed to create new user for %s. Their posts will be attributed to the current user."
-msgstr "Nepodařilo se vytvořit nového uživatele pro %s. Jejich příspěvky budou přiděleny aktuálnímu uživateli."
-
-#: class-wp-import.php:457
-msgid "Failed to import post tag %s"
-msgstr "Import štítku příspěvku %s selhal"
-
-#: class-wp-import.php:412
-msgid "Failed to import category %s"
-msgstr "Import rubriky %s selhal"
-
-#: class-wp-import.php:512 class-wp-import.php:738
-msgid "Failed to import %s %s"
-msgstr "Nepodařilo se importovat %s %s"
-
-#: class-wp-import.php:605
-msgid "Failed to import &#8220;%s&#8221;: Invalid post type %s"
-msgstr "Import selhal &#8222;%s&#8220;: Neplatný typ obsahu %s"
-
-#: class-wp-import.php:878
-msgid "Menu item skipped due to missing menu slug"
-msgstr "Položka menu byla přeskočena z důvodu chybějícího názvu v URL menu"
-
-#: class-wp-import.php:704
-msgid "Failed to import %s &#8220;%s&#8221;"
-msgstr "Nepodařilo se importovat %s &#8222;%s&#8220;"
-
-#: class-wp-import.php:642
-msgid "%s &#8220;%s&#8221; already exists."
-msgstr "%s &#8222;%s&#8220; již existuje."
-
-#: class-wp-import.php:885
-msgid "Menu item skipped due to invalid menu slug: %s"
-msgstr "Položka menu byla přeskočena z důvodu neplatného názvu v URL menu: %s"
-
-#: class-wp-import.php:948
-msgid "Fetching attachments is not enabled"
-msgstr "Stahování příloh není povoleno"
-
-#: class-wp-import.php:961
+#: class-wp-import.php:1031
 msgid "Invalid file type"
 msgstr "Neplatný formát souboru"
 
-#: class-wp-import.php:1047
-msgid "Remote server did not respond"
-msgstr "Vzdálený server neodpovídá"
+#: class-wp-import.php:241
+msgid "Assign Authors"
+msgstr "Přiřadit autory"
 
-#: class-wp-import.php:1065
-msgid "Remote file is too large, limit is %s"
-msgstr "Vzdálený soubor je příliš velký, limit je %s"
+#: class-wp-import.php:257
+msgid "Download and import file attachments"
+msgstr "Stáhnout a importovat přílohy"
 
-#: class-wp-import.php:1054
-msgid "Zero size file downloaded"
-msgstr "Stažený soubor s nulovou velikostí"
+#: class-wp-import.php:293
+msgid "as a new user:"
+msgstr "jako nový uživatel:"
 
-#: class-wp-import.php:1231
-msgid "A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files."
-msgstr "Je dostupná nová verze importéru. Aktualizujte prosím na verzi %s pro zajištění kompatibility s novějšími soubory exportu."
+#: class-wp-import.php:373
+msgid "Failed to create new user for %s. Their posts will be attributed to the current user."
+msgstr "Nepodařilo se vytvořit nového uživatele pro %s. Jejich příspěvky budou přiděleny aktuálnímu uživateli."
 
-#: class-wp-import.php:1224
-msgid "Import WordPress"
-msgstr "Importovat WordPress"
+#: class-wp-import.php:275
+msgid "Import author:"
+msgstr "Importovat autora:"
 
-#: class-wp-import.php:1246
-msgid "Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site."
-msgstr "Zdravíme! Nahrajte si WordPress eXtended RSS (WXR) soubor a my naimportujeme příspěvky, stránky, komentáře, uživatelská pole, rubriky a štítky na tento web."
-
-#: class-wp-import.php:1247
-msgid "Choose a WXR (.xml) file to upload, then click Upload file and import."
-msgstr "Vyberte WXR (.xml) soubor pro nahrání, poté kliknete na nahrát soubor a importovat."
-
-#: wordpress-importer.php:58
-msgid "Import <strong>posts, pages, comments, custom fields, categories, and tags</strong> from a WordPress export file."
-msgstr "Importovat <strong>příspěvky, stránky, komentáře, uživatelská pole, rubriky a štítky</strong> z exportovaného souboru WordPressu."
-
-#. Plugin URI of the plugin
-msgid "https://wordpress.org/plugins/wordpress-importer/"
-msgstr "https://cs.wordpress.org/plugins/wordpress-importer/"
-
-#. Plugin Name of the plugin
-msgid "WordPress Importer"
-msgstr "WordPress Importer"
-
-#. Description of the plugin
-msgid "Import posts, pages, comments, custom fields, categories, tags and more from a WordPress export file."
-msgstr "Importujte příspěvky, stránky, komentáře, uživatelská pole, rubriky, štítky a mnohem víc z exportovaného souboru WordPress."
+#: class-wp-import.php:254
+msgid "Import Attachments"
+msgstr "Importovat přílohy"
 
 #. Author of the plugin
 msgid "wordpressdotorg"
 msgstr "wordpressdotorg"
 
+#. Plugin Name of the plugin
+msgid "WordPress Importer"
+msgstr "WordPress Importer"
+
+#: parsers/class-wxr-parser-simplexml.php:33
+#: parsers/class-wxr-parser-simplexml.php:41 parsers/class-wxr-parser.php:45
+msgid "There was an error when reading this WXR file"
+msgstr "Během čtení WXR souboru se vyskytla chyba"
+
+#: class-wp-import.php:1143
+msgid "Remote file is too large, limit is %s"
+msgstr "Vzdálený soubor je příliš velký, limit je %s"
+
+#: class-wp-import.php:1125
+msgid "Remote server did not respond"
+msgstr "Vzdálený server neodpovídá"
+
+#: class-wp-import.php:107 class-wp-import.php:116 class-wp-import.php:167
+#: class-wp-import.php:171 class-wp-import.php:180
+msgid "Sorry, there has been an error."
+msgstr "Vyskytla se neočekávaná chyba."
+
+#: class-wp-import.php:432
+msgid "Failed to import category %s"
+msgstr "Import rubriky %s selhal"
+
+#: class-wp-import.php:483
+msgid "Failed to import post tag %s"
+msgstr "Import štítku příspěvku %s selhal"
+
+#: class-wp-import.php:1013
+msgid "Fetching attachments is not enabled"
+msgstr "Stahování příloh není povoleno"
+
+#: class-wp-import.php:151
+msgid "Have fun!"
+msgstr "Bavte se!"
+
+#: class-wp-import.php:151
+msgid "All done."
+msgstr "Hotovo"
+
+#: class-wp-import.php:213
+msgid "Failed to import author %s. Their posts will be attributed to the current user."
+msgstr "Selhal import autora %s. Jeho příspěvky budou převedeny k současnému uživateli."
+
+#: class-wp-import.php:946
+msgid "Menu item skipped due to invalid menu slug: %s"
+msgstr "Položka menu byla přeskočena z důvodu neplatného názvu v URL menu: %s"
+
+#: class-wp-import.php:939
+msgid "Menu item skipped due to missing menu slug"
+msgstr "Položka menu byla přeskočena z důvodu chybějícího názvu v URL menu"
+
+#: class-wp-import.php:1312
+msgid "Import WordPress"
+msgstr "Importovat WordPress"
+
+#: class-wp-import.php:305
+msgid "or assign posts to an existing user:"
+msgstr "nebo přiřaďte příspěvky existujícímu uživateli:"
+
+#: class-wp-import.php:290
+msgid "or create new user with login name:"
+msgstr "nebo vytvořte nového uživatele s uživatelským jménem:"
+
+#: class-wp-import.php:172
+msgid "The export file could not be found at <code>%s</code>. It is likely that this was caused by a permissions problem."
+msgstr "Soubor exportu nemohl být nalezen v <code>%s</code>. Problém byl pravděpodobně způsoben chybným oprávněním."
+
+#: class-wp-import.php:108
+msgid "The file does not exist, please try again."
+msgstr "Soubor neexistuje, zkuste to znovu."
+
+#: parsers/class-wxr-parser-regex.php:102
+#: parsers/class-wxr-parser-simplexml.php:46
+#: parsers/class-wxr-parser-simplexml.php:52
+#: parsers/class-wxr-parser-xml.php:107
+msgid "This does not appear to be a WXR file, missing/invalid WXR version number"
+msgstr "Toto nevypadá jako soubor WXR, chybí/neplatná verze WXR"
+
+#: class-wp-import.php:1132
+msgid "Zero size file downloaded"
+msgstr "Stažený soubor s nulovou velikostí"
+
 #. Author URI of the plugin
 msgid "https://wordpress.org/"
 msgstr "https://cs.wordpress.org/"
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/wordpress-importer/"
+msgstr "https://cs.wordpress.org/plugins/wordpress-importer/"
+
+#: class-wp-import.php:1334
+msgid "Howdy! Upload your WordPress eXtended RSS (WXR) file and we&#8217;ll import the posts, pages, comments, custom fields, categories, and tags into this site."
+msgstr "Zdravíme! Nahrajte si WordPress eXtended RSS (WXR) soubor a my naimportujeme příspěvky, stránky, komentáře, uživatelská pole, rubriky a štítky na tento web."
+
+#: class-wp-import.php:188
+msgid "This WXR file (version %s) may not be supported by this version of the importer. Please consider updating."
+msgstr "Tento WXR soubor (verze %s) není touto verzí importéru podporován. Zvažte prosím aktualizaci."
+
+#: class-wp-import.php:152
+msgid "Remember to update the passwords and roles of imported users."
+msgstr "Nezapomeňte aktualizovat hesla a uživatelské úrovně importovaných uživatelů."
+
+#. Description of the plugin
+msgid "Import posts, pages, comments, custom fields, categories, tags and more from a WordPress export file."
+msgstr "Importujte příspěvky, stránky, komentáře, uživatelská pole, rubriky, štítky a mnohem víc z exportovaného souboru WordPress."
+
+#: wordpress-importer.php:63
+msgid "Import <strong>posts, pages, comments, custom fields, categories, and tags</strong> from a WordPress export file."
+msgstr "Importovat <strong>příspěvky, stránky, komentáře, uživatelská pole, rubriky a štítky</strong> z exportovaného souboru WordPressu."
+
+#: class-wp-import.php:244
+msgid "If a new user is created by WordPress, a new password will be randomly generated and the new user&#8217;s role will be set as %s. Manually changing the new user&#8217;s details will be necessary."
+msgstr "Pokud  bude nový uživatel vytvořený pomocí WordPressu, nové heslo bude náhodně vygenerováno a uživatelská úroveň bude nastavena na %s. Bude nutná manuální změna podrobností uživatele."
+
+#: parsers/class-wxr-parser.php:46
+msgid "Details are shown above. The importer will now try again with a different parser..."
+msgstr "Podrobnosti jsou zobrazeny výše. Importer se o to nyní pokusí znovu odlišnou metodou..."
+
+#: class-wp-import.php:1335
+msgid "Choose a WXR (.xml) file to upload, then click Upload file and import."
+msgstr "Vyberte WXR (.xml) soubor pro nahrání, poté kliknete na nahrát soubor a importovat."
+
+#: class-wp-import.php:303
+msgid "assign posts to an existing user:"
+msgstr "přiřadit příspěvky existujícímu uživateli:"
+
+#: class-wp-import.php:1319
+msgid "A new version of this importer is available. Please update to version %s to ensure compatibility with newer export files."
+msgstr "Je dostupná nová verze importéru. Aktualizujte prosím na verzi %s pro zajištění kompatibility s novějšími soubory exportu."
+
+#: class-wp-import.php:314
+msgid "- Select -"
+msgstr "- Vybrat -"
+
+#: class-wp-import.php:261
+msgid "Submit"
+msgstr "Potvrdit"
+
+#: class-wp-import.php:676
+msgid "%1$s &#8220;%2$s&#8221; already exists."
+msgstr "%1$s &#8222;%2$s&#8220; již existuje."
+
+#: class-wp-import.php:544 class-wp-import.php:792
+msgid "Failed to import %1$s %2$s"
+msgstr "Nepodařilo se importovat %1$s %2$s"
+
+#: class-wp-import.php:753
+msgid "Failed to import %1$s &#8220;%2$s&#8221;"
+msgstr "Nepodařilo se importovat %1$s &#8220;%2$s&#8221;"
+
+#: class-wp-import.php:635
+msgid "Failed to import &#8220;%1$s&#8221;: Invalid post type %2$s"
+msgstr "Import selhal &#8220;%1$s&#8221;: Neplatný typ obsahu %2$s"

@@ -63,14 +63,14 @@ function osetin_search_process_request(){
       $paged = 2;
       $response_html.=      '</div>
                           </div>
-                          <div class="load-more-infinite" data-label-loading="'.esc_attr__('Searching...', 'osetin').'" data-paged="'.$paged.'"><span>'.__('Load More', 'osetin').'</span></div>
+                          <div class="load-more-infinite" data-label-loading="'.esc_attr__('Searching...', 'neptune-by-osetin').'" data-paged="'.$paged.'"><span>'.__('Load More', 'neptune-by-osetin').'</span></div>
                         </div>';
     }
 
     echo wp_send_json(array('status' => 200, 'message' => $response_html, 'is_last_page' => $is_last_page));
 
   }else{
-    echo wp_send_json(array('status' => 422, 'message' => esc_html__('Invalid data supplied', 'osetin')));
+    echo wp_send_json(array('status' => 422, 'message' => esc_html__('Invalid data supplied', 'neptune-by-osetin')));
   }
   exit();  
 }

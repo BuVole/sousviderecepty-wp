@@ -42,10 +42,10 @@ function osetin_autosuggest_process_request(){
     if($response_html){
       echo wp_send_json(array('status' => 200, 'message' => $response_html));
     }else{
-      echo wp_send_json(array('status' => 404, 'message' => esc_html__('No recipes found', 'osetin')));
+      echo wp_send_json(array('status' => 404, 'message' => esc_html__('No recipes found', 'neptune-by-osetin')));
     }
 
   }else{
-    echo wp_send_json(array('status' => 422, 'message' => esc_html__('Invalid data supplied', 'osetin')));
+    echo wp_send_json(array('status' => 422, 'message' => esc_html__('Invalid data supplied', 'neptune-by-osetin')));
   }
 }

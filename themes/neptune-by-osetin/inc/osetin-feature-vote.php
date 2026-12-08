@@ -40,7 +40,7 @@ function osetin_generate_votes(){
       <i class="os-icon os-icon-ui-06"></i>
       <span id="vote_dislike_counter" data-votes="<?php echo esc_attr($dislikes_count)?>" data-vote-status="<?php echo esc_attr($is_disliked)?>"><?php echo esc_html($dislikes_count)?></span>
     </a>
-    <span style="display:none;" id="user_vote_label" data-loading-label=<?php esc_attr_e('Loading…','osetin')?> data-label=<?php esc_attr_e('Vote','osetin')?>><?php esc_html_e('Vote','osetin')?></span>
+    <span style="display:none;" id="user_vote_label" data-loading-label=<?php esc_attr_e('Loading…','neptune-by-osetin')?> data-label=<?php esc_attr_e('Vote','neptune-by-osetin')?>><?php esc_html_e('Vote','neptune-by-osetin')?></span>
   </div>
   <?php
 }

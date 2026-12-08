@@ -46,7 +46,22 @@ foreach ($diagnostic->getResults() as $title => $tests):
 			$message = '[FAIL] ';
 		}
 
-		$message .= strip_tags($result['message'] . (isset($result['detail']) && !empty($result['detail']) ? "\nAdditional Detail:\n" . $result['detail'] : ''));
+		if (is_array($result['message'])) {
+			$message .= $result['message']['textonly'];
+		}
+		else {
+			$message .= strip_tags($result['message']);
+		}
+		
+		if (isset($result['detail']) && !empty($result['detail'])) {
+			$message .= "\nAdditional Detail:\n";
+			if (is_array($result['detail'])) {
+				$message .= $result['detail']['textonly'];
+			}
+			else {
+				$message .= strip_tags($result['detail']);
+			}
+		}
 
 		$table[] = array(
 			strip_tags((is_array($result['label']) && isset($result['label']['raw']) && $result['label']['raw']) ? $result['label']['value'] : $result['label']),
@@ -104,9 +119,18 @@ foreach (wfUtils::getAllServerVariableIPs() as $variable => $ip) {
 	);
 }
 
+$proxies = wfConfig::get('howGetIPs_trusted_proxies', '');
 $table[] = array(
 	__('Trusted Proxies', 'wordfence'),
-	strip_tags(implode(', ', explode("\n", wfConfig::get('howGetIPs_trusted_proxies', '')))),
+	strip_tags(implode(', ', explode("\n", empty($proxies) ? __('(not set)', 'wordfence') : $proxies))),
+	'',
+);
+
+$preset = wfConfig::get('howGetIPs_trusted_proxy_preset'); 
+$presets = wfConfig::getJSON('ipResolutionList', array()); 
+$table[] = array(
+	__('Trusted Proxy Preset', 'wordfence'),
+	strip_tags((is_array($presets) && isset($presets[$preset])) ? $presets[$preset]['name'] : __('(not set)', 'wordfence')),
 	'',
 );
 
@@ -117,71 +141,6 @@ echo wfHelperString::plainTextTable($table) . "\n\n";
 ## <?php esc_html_e('WordPress Settings', 'wordfence') ?>: <?php esc_html_e('WordPress version and internal settings/constants.', 'wordfence') ?> ##
 
 <?php
-require(ABSPATH . 'wp-includes/version.php');
-$postRevisions = (defined('WP_POST_REVISIONS') ? WP_POST_REVISIONS : true);
-$wordPressValues = array(
-	'WordPress Version'              => array('description' => '', 'value' => $wp_version),
-	'Multisite'                      => array('description' => __('Return value of is_multisite()', 'wordfence'), 'value' => is_multisite() ? __('Yes', 'wordfence') : __('No', 'wordfence')),
-	'ABSPATH'                        => __('WordPress base path', 'wordfence'),
-	'WP_DEBUG'                       => array('description' => __('WordPress debug mode', 'wordfence'), 'value' => (defined('WP_DEBUG') && WP_DEBUG ? __('On', 'wordfence') : __('Off', 'wordfence'))),
-	'WP_DEBUG_LOG'                   => array('description' => __('WordPress error logging override', 'wordfence'), 'value' => defined('WP_DEBUG_LOG') ? (WP_DEBUG_LOG ? 'Enabled' : 'Disabled') : __('(not set)', 'wordfence')),
-	'WP_DEBUG_DISPLAY'               => array('description' => __('WordPress error display override', 'wordfence'), 'value' => defined('WP_DEBUG_DISPLAY') ? (WP_DEBUG_LOG ? 'Enabled' : 'Disabled') : __('(not set)', 'wordfence')),
-	'SCRIPT_DEBUG'                   => array('description' => __('WordPress script debug mode', 'wordfence'), 'value' => (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? __('On', 'wordfence') : __('Off', 'wordfence'))),
-	'SAVEQUERIES'                    => array('description' => __('WordPress query debug mode', 'wordfence'), 'value' => (defined('SAVEQUERIES') && SAVEQUERIES ? __('On', 'wordfence') : __('Off', 'wordfence'))),
-	'DB_CHARSET'                     => __('Database character set', 'wordfence'),
-	'DB_COLLATE'                     => __('Database collation', 'wordfence'),
-	'WP_SITEURL'                     => __('Explicitly set site URL', 'wordfence'),
-	'WP_HOME'                        => __('Explicitly set blog URL', 'wordfence'),
-	'WP_CONTENT_DIR'                 => array('description' => __('"wp-content" folder is in default location', 'wordfence'), 'value' => (realpath(WP_CONTENT_DIR) === realpath(ABSPATH . 'wp-content') ? __('Yes', 'wordfence') : sprintf(__('No: %s', 'wordfence'), WP_CONTENT_DIR))),
-	'WP_CONTENT_URL'                 => __('URL to the "wp-content" folder', 'wordfence'),
-	'WP_PLUGIN_DIR'                  => array('description' => __('"plugins" folder is in default location', 'wordfence'), 'value' => (realpath(WP_PLUGIN_DIR) === realpath(ABSPATH . 'wp-content/plugins') ? __('Yes', 'wordfence') : sprintf(__('No: %s', 'wordfence'), WP_PLUGIN_DIR))),
-	'WP_LANG_DIR'                    => array('description' => __('"languages" folder is in default location', 'wordfence'), 'value' => (realpath(WP_LANG_DIR) === realpath(ABSPATH . 'wp-content/languages') ? __('Yes', 'wordfence') : sprintf(__('No: %s', 'wordfence'), WP_LANG_DIR))),
-	'WPLANG'                         => __('Language choice', 'wordfence'),
-	'UPLOADS'                        => __('Custom upload folder location', 'wordfence'),
-	'TEMPLATEPATH'                   => array('description' => __('Theme template folder override', 'wordfence'), 'value' => (defined('TEMPLATEPATH') && realpath(get_template_directory()) !== realpath(TEMPLATEPATH) ? sprintf(__('Overridden: %s', 'wordfence'), TEMPLATEPATH) : __('(not set)', 'wordfence'))),
-	'STYLESHEETPATH'                 => array('description' => __('Theme stylesheet folder override', 'wordfence'), 'value' => (defined('STYLESHEETPATH') && realpath(get_stylesheet_directory()) !== realpath(STYLESHEETPATH) ? sprintf(__('Overridden: %s', 'wordfence'), STYLESHEETPATH) : __('(not set)', 'wordfence'))),
-	'AUTOSAVE_INTERVAL'              => __('Post editing automatic saving interval', 'wordfence'),
-	'WP_POST_REVISIONS'              => array('description' => __('Post revisions saved by WordPress', 'wordfence'), 'value' => is_numeric($postRevisions) ? $postRevisions : ($postRevisions ? __('Unlimited', 'wordfence') : __('None', 'wordfence'))),
-	'COOKIE_DOMAIN'                  => __('WordPress cookie domain', 'wordfence'),
-	'COOKIEPATH'                     => __('WordPress cookie path', 'wordfence'),
-	'SITECOOKIEPATH'                 => __('WordPress site cookie path', 'wordfence'),
-	'ADMIN_COOKIE_PATH'              => __('WordPress admin cookie path', 'wordfence'),
-	'PLUGINS_COOKIE_PATH'            => __('WordPress plugins cookie path', 'wordfence'),
-	'NOBLOGREDIRECT'                 => __('URL redirected to if the visitor tries to access a nonexistent blog', 'wordfence'),
-	'CONCATENATE_SCRIPTS'            => array('description' => __('Concatenate JavaScript files', 'wordfence'), 'value' => (defined('CONCATENATE_SCRIPTS') && CONCATENATE_SCRIPTS ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'WP_MEMORY_LIMIT'                => __('WordPress memory limit', 'wordfence'),
-	'WP_MAX_MEMORY_LIMIT'            => __('Administrative memory limit', 'wordfence'),
-	'WP_CACHE'                       => array('description' => __('Built-in caching', 'wordfence'), 'value' => (defined('WP_CACHE') && WP_CACHE ? __('Enabled', 'wordfence') : __('Disabled', 'wordfence'))),
-	'CUSTOM_USER_TABLE'              => array('description' => __('Custom "users" table', 'wordfence'), 'value' => (defined('CUSTOM_USER_TABLE') ? sprintf(__('Set: %s', 'wordfence'), CUSTOM_USER_TABLE) : __('(not set)', 'wordfence'))),
-	'CUSTOM_USER_META_TABLE'         => array('description' => __('Custom "usermeta" table', 'wordfence'), 'value' => (defined('CUSTOM_USER_META_TABLE') ? sprintf(__('Set: %s', 'wordfence'), CUSTOM_USER_META_TABLE) : __('(not set)', 'wordfence'))),
-	'FS_CHMOD_DIR'                   => array('description' => __('Overridden permissions for a new folder', 'wordfence'), 'value' => defined('FS_CHMOD_DIR') ? decoct(FS_CHMOD_DIR) : __('(not set)', 'wordfence')),
-	'FS_CHMOD_FILE'                  => array('description' => __('Overridden permissions for a new file', 'wordfence'), 'value' => defined('FS_CHMOD_FILE') ? decoct(FS_CHMOD_FILE) : __('(not set)', 'wordfence')),
-	'ALTERNATE_WP_CRON'              => array('description' => __('Alternate WP cron', 'wordfence'), 'value' => (defined('ALTERNATE_WP_CRON') && ALTERNATE_WP_CRON ? __('Enabled', 'wordfence') : __('Disabled', 'wordfence'))),
-	'DISABLE_WP_CRON'                => array('description' => __('WP cron status', 'wordfence'), 'value' => (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON ? __('Disabled', 'wordfence') : __('Enabled', 'wordfence'))),
-	'WP_CRON_LOCK_TIMEOUT'           => __('Cron running frequency lock', 'wordfence'),
-	'EMPTY_TRASH_DAYS'               => array('description' => __('Interval the trash is automatically emptied at in days', 'wordfence'), 'value' => (EMPTY_TRASH_DAYS > 0 ? EMPTY_TRASH_DAYS : __('Never', 'wordfence'))),
-	'WP_ALLOW_REPAIR'                => array('description' => __('Automatic database repair', 'wordfence'), 'value' => (defined('WP_ALLOW_REPAIR') && WP_ALLOW_REPAIR ? __('Enabled', 'wordfence') : __('Disabled', 'wordfence'))),
-	'DO_NOT_UPGRADE_GLOBAL_TABLES'   => array('description' => __('Do not upgrade global tables', 'wordfence'), 'value' => (defined('DO_NOT_UPGRADE_GLOBAL_TABLES') && DO_NOT_UPGRADE_GLOBAL_TABLES ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'DISALLOW_FILE_EDIT'             => array('description' => __('Disallow plugin/theme editing', 'wordfence'), 'value' => (defined('DISALLOW_FILE_EDIT') && DISALLOW_FILE_EDIT ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'DISALLOW_FILE_MODS'             => array('description' => __('Disallow plugin/theme update and installation', 'wordfence'), 'value' => (defined('DISALLOW_FILE_MODS') && DISALLOW_FILE_MODS ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'IMAGE_EDIT_OVERWRITE'           => array('description' => __('Overwrite image edits when restoring the original', 'wordfence'), 'value' => (defined('IMAGE_EDIT_OVERWRITE') && IMAGE_EDIT_OVERWRITE ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'FORCE_SSL_ADMIN'                => array('description' => __('Force SSL for administrative logins', 'wordfence'), 'value' => (defined('FORCE_SSL_ADMIN') && FORCE_SSL_ADMIN ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'WP_HTTP_BLOCK_EXTERNAL'         => array('description' => __('Block external URL requests', 'wordfence'), 'value' => (defined('WP_HTTP_BLOCK_EXTERNAL') && WP_HTTP_BLOCK_EXTERNAL ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'WP_ACCESSIBLE_HOSTS'            => __('Allowlisted hosts', 'wordfence'),
-	'WP_AUTO_UPDATE_CORE'            => array('description' => __('Automatic WP Core updates', 'wordfence'), 'value' => defined('WP_AUTO_UPDATE_CORE') ? (is_bool(WP_AUTO_UPDATE_CORE) ? (WP_AUTO_UPDATE_CORE ? __('Everything', 'wordfence') : __('None', 'wordfence')) : WP_AUTO_UPDATE_CORE) : __('Default', 'wordfence')),
-	'WP_PROXY_HOST'                  => array('description' => __('Hostname for a proxy server', 'wordfence'), 'value' => defined('WP_PROXY_HOST') ? WP_PROXY_HOST : __('(not set)', 'wordfence')),
-	'WP_PROXY_PORT'                  => array('description' => __('Port for a proxy server', 'wordfence'), 'value' => defined('WP_PROXY_PORT') ? WP_PROXY_PORT : __('(not set)', 'wordfence')),
-	'MULTISITE'                      => array('description' => __('Multisite enabled', 'wordfence'), 'value' => defined('MULTISITE') ? (MULTISITE ? __('Yes', 'wordfence') : __('No', 'wordfence')) : __('(not set)', 'wordfence')),
-	'WP_ALLOW_MULTISITE'             => array('description' => __('Multisite/network ability enabled', 'wordfence'), 'value' => (defined('WP_ALLOW_MULTISITE') && WP_ALLOW_MULTISITE ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-	'SUNRISE'                        => array('description' => __('Multisite enabled, WordPress will load the /wp-content/sunrise.php file', 'wordfence'), 'value' => defined('SUNRISE') ? __('Yes', 'wordfence') : __('(not set)', 'wordfence')),
-	'SUBDOMAIN_INSTALL'              => array('description' => __('Multisite enabled, subdomain installation constant', 'wordfence'), 'value' => defined('SUBDOMAIN_INSTALL') ? (SUBDOMAIN_INSTALL ? __('Yes', 'wordfence') : __('No', 'wordfence')) : __('(not set)', 'wordfence')),
-	'VHOST'                          => array('description' => __('Multisite enabled, Older subdomain installation constant', 'wordfence'), 'value' => defined('VHOST') ? (VHOST == 'yes' ? __('Yes', 'wordfence') : __('No', 'wordfence')) : __('(not set)', 'wordfence')),
-	'DOMAIN_CURRENT_SITE'            => __('Defines the multisite domain for the current site', 'wordfence'),
-	'PATH_CURRENT_SITE'              => __('Defines the multisite path for the current site', 'wordfence'),
-	'BLOG_ID_CURRENT_SITE'           => __('Defines the multisite database ID for the current site', 'wordfence'),
-	'WP_DISABLE_FATAL_ERROR_HANDLER' => array('description' => __('Disable the fatal error handler', 'wordfence'), 'value' => (defined('WP_DISABLE_FATAL_ERROR_HANDLER') && WP_DISABLE_FATAL_ERROR_HANDLER ? __('Yes', 'wordfence') : __('No', 'wordfence'))),
-);
-
 $table = array(
 	array(
 		__('Setting Name', 'wordfence'),
@@ -190,7 +149,7 @@ $table = array(
 	),
 );
 
-foreach ($wordPressValues as $settingName => $settingData) {
+foreach (wfDiagnostic::getWordpressValues() as $settingName => $settingData) {
 	$escapedName = strip_tags($settingName);
 	$escapedDescription = '';
 	$escapedValue = __('(not set)', 'wordfence');
@@ -235,7 +194,7 @@ foreach ($plugins as $plugin => $pluginData) {
 
 	$name = strip_tags(sprintf('%s (%s)', $pluginData['Name'], $slug));
 	if (!empty($pluginData['Version'])) {
-		$name .= ' - ' . strip_tags(sprintf(__('Version %s', 'wordfence'), $pluginData['Version']));
+		$name .= ' - ' . strip_tags(sprintf(/* translators: version number */ __('Version %s', 'wordfence'), $pluginData['Version']));
 	}
 
 	if (array_key_exists(trailingslashit(WP_PLUGIN_DIR) . $plugin, $activeNetworkPlugins)) {
@@ -251,7 +210,7 @@ foreach ($plugins as $plugin => $pluginData) {
 	);
 }
 
-echo wfHelperString::plainTextTable($table) . "\n\n";
+echo wfHelperString::plainTextTable($table, 100) . "\n\n";
 
 ?>
 
@@ -274,7 +233,7 @@ if (!empty($muPlugins)) {
 
 		$name = strip_tags(sprintf('%s (%s)', $pluginData['Name'], $slug));
 		if (!empty($pluginData['Version'])) {
-			$name .= ' - ' . strip_tags(sprintf(__('Version %s', 'wordfence'), $pluginData['Version']));
+			$name .= ' - ' . strip_tags(sprintf(/* translators: version number */ __('Version %s', 'wordfence'), $pluginData['Version']));
 		}
 
 		$table[] = array(
@@ -289,7 +248,7 @@ if (!empty($muPlugins)) {
 	);
 }
 
-echo wfHelperString::plainTextTable($table) . "\n\n";
+echo wfHelperString::plainTextTable($table, 100) . "\n\n";
 
 ?>
 
@@ -299,19 +258,19 @@ echo wfHelperString::plainTextTable($table) . "\n\n";
 
 //Taken from plugin.php and modified to always show multisite drop-ins
 $dropins = array(
-	'advanced-cache.php'      => array(__('Advanced caching plugin'), 'WP_CACHE'), // WP_CACHE
-	'db.php'                  => array(__('Custom database class'), true), // auto on load
-	'db-error.php'            => array(__('Custom database error message'), true), // auto on error
-	'install.php'             => array(__('Custom installation script'), true), // auto on installation
-	'maintenance.php'         => array(__('Custom maintenance message'), true), // auto on maintenance
-	'object-cache.php'        => array(__('External object cache'), true), // auto on load
-	'php-error.php'           => array(__('Custom PHP error message'), true), // auto on error
-	'fatal-error-handler.php' => array(__('Custom PHP fatal error handler'), true), // auto on error
+	'advanced-cache.php'      => array(__('Advanced caching plugin', 'wordfence'), 'WP_CACHE'), // WP_CACHE
+	'db.php'                  => array(__('Custom database class', 'wordfence'), true), // auto on load
+	'db-error.php'            => array(__('Custom database error message', 'wordfence'), true), // auto on error
+	'install.php'             => array(__('Custom installation script', 'wordfence'), true), // auto on installation
+	'maintenance.php'         => array(__('Custom maintenance message', 'wordfence'), true), // auto on maintenance
+	'object-cache.php'        => array(__('External object cache', 'wordfence'), true), // auto on load
+	'php-error.php'           => array(__('Custom PHP error message', 'wordfence'), true), // auto on error
+	'fatal-error-handler.php' => array(__('Custom PHP fatal error handler', 'wordfence'), true), // auto on error
 );
-$dropins['sunrise.php'] = array(__('Executed before Multisite is loaded'), is_multisite() && 'SUNRISE'); // SUNRISE
-$dropins['blog-deleted.php'] = array(__('Custom site deleted message'), is_multisite()); // auto on deleted blog
-$dropins['blog-inactive.php'] = array(__('Custom site inactive message'), is_multisite()); // auto on inactive blog
-$dropins['blog-suspended.php'] = array(__('Custom site suspended message'), is_multisite()); // auto on archived or spammed blog
+$dropins['sunrise.php'] = array(__('Executed before Multisite is loaded', 'wordfence'), is_multisite() && 'SUNRISE'); // SUNRISE
+$dropins['blog-deleted.php'] = array(__('Custom site deleted message', 'wordfence'), is_multisite()); // auto on deleted blog
+$dropins['blog-inactive.php'] = array(__('Custom site inactive message', 'wordfence'), is_multisite()); // auto on inactive blog
+$dropins['blog-suspended.php'] = array(__('Custom site suspended message', 'wordfence'), is_multisite()); // auto on archived or spammed blog
 
 $table = array(
 	array(__('Name', 'wordfence'), __('Status', 'wordfence')),
@@ -325,7 +284,7 @@ foreach ($dropins as $file => $data) {
 	);
 }
 
-echo wfHelperString::plainTextTable($table) . "\n\n";
+echo wfHelperString::plainTextTable($table, 100) . "\n\n";
 
 ?>
 
@@ -348,7 +307,7 @@ if (!empty($themes)) {
 
 		$name = strip_tags(sprintf('%s (%s)', $themeData['Name'], $slug));
 		if (!empty($themeData['Version'])) {
-			$name .= ' - ' . strip_tags(sprintf(__('Version %s', 'wordfence'), $themeData['Version']));
+			$name .= ' - ' . strip_tags(sprintf(/* translators: version number */ __('Version %s', 'wordfence'), $themeData['Version']));
 		}
 
 		if ($currentTheme instanceof WP_Theme && $theme === $currentTheme->get_stylesheet()) {
@@ -405,57 +364,50 @@ echo wfHelperString::plainTextTable($table) . "\n\n";
 global $wpdb;
 $wfdb = new wfDB();
 //This must be done this way because MySQL with InnoDB tables does a full regeneration of all metadata if we don't. That takes a long time with a large table count.
-$tables = $wfdb->querySelect('SELECT SQL_CALC_FOUND_ROWS TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME ASC LIMIT 250');
-$total = $wfdb->querySingle('SELECT FOUND_ROWS()');
-foreach ($tables as &$t) {
-	$t = "'" . esc_sql($t['TABLE_NAME']) . "'";
+$total = $wfdb->querySingle('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()');
+
+$wordfenceTableNames = wfSchema::tableList();
+$optionalWordfenceTableNames = wfSchema::optionalTableList();
+
+if (WFWAF_IS_WINDOWS) {
+	$wordfenceTableNames = wfUtils::array_strtolower($wordfenceTableNames);
+	$optionalWordfenceTableNames = wfUtils::array_strtolower($optionalWordfenceTableNames);
 }
-unset($t);
-$q = $wfdb->querySelect("SHOW TABLE STATUS WHERE Name IN (" . implode(',', $tables) . ')');
+
+$wordfenceTableNamesQuerySegment = array_map(function($t) { return "'" . esc_sql($t) . "'"; }, array_merge(array_values($wordfenceTableNames), array_values($optionalWordfenceTableNames)));
+$existingWordfenceTables = wfUtils::array_column($wfdb->querySelect('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN (' . implode(',', $wordfenceTableNamesQuerySegment) . ') ORDER BY TABLE_NAME ASC'), 'TABLE_NAME');
+if (WFWAF_IS_WINDOWS) {
+	$existingWordfenceTables = wfUtils::array_strtolower($existingWordfenceTables);
+}
+
+$otherTables = wfUtils::array_column($wfdb->querySelect('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME NOT IN (' . implode(',', $wordfenceTableNamesQuerySegment) . ') ORDER BY TABLE_NAME ASC LIMIT 250'), 'TABLE_NAME');
+$otherTableNamesQuerySegment = array_map(function($t) { return "'" . esc_sql($t) . "'"; }, $otherTables);
+
+$q = $wfdb->querySelect("SHOW TABLE STATUS WHERE Name IN (" . implode(',', array_merge($wordfenceTableNamesQuerySegment, $otherTableNamesQuerySegment)) . ')');
 
 if ($q) {
 	$databaseCols = count($q[0]);
-
-	if ($total > 250) {
-		_e('Unable to verify - table count too high', 'wordfence');
-	} else {
-		$hasAll = true;
-		$schemaTables = wfSchema::tableList();
-		$existingTables = wfUtils::array_column($q, 'Name');
-		if (WFWAF_IS_WINDOWS) {
-			$existingTables = wfUtils::array_strtolower($existingTables);
-		} //Windows MySQL installations are case-insensitive
-		$missingTables = array();
-		foreach ($schemaTables as $t) {
-			$table = wfDB::networkTable($t);
-			if (WFWAF_IS_WINDOWS) {
-				$table = strtolower($table);
-			}
-			if (!in_array($table, $existingTables)) {
-				$hasAll = false;
-				$missingTables[] = $t;
-			}
+	
+	$hasAll = true;
+	$existingTables = wfUtils::array_column($q, 'Name');
+	if (WFWAF_IS_WINDOWS) { $existingTables = wfUtils::array_strtolower($existingTables); } //Windows MySQL installations are case-insensitive
+	$missingTables = array();
+	foreach ($wordfenceTableNames as $t => $table) {
+		if (!in_array($table, $existingTables)) {
+			$hasAll = false;
+			$missingTables[] = $t;
 		}
-
-		foreach (
-			array(
-				\WordfenceLS\Controller_DB::TABLE_2FA_SECRETS,
-				\WordfenceLS\Controller_DB::TABLE_SETTINGS,
-			) as $t) {
-			$table = \WordfenceLS\Controller_DB::network_table($t);
-			if (!in_array($table, $existingTables)) {
-				$hasAll = false;
-				$missingTables[] = $t;
-			}
-		}
-
-		if ($hasAll) {
-			_e('All Tables Exist', 'wordfence');
-		} else {
-			printf(/* translators: 1. WordPress table prefix. 2. Wordfence tables. */ __('Tables missing (prefix %1$s, %2$s): %s', 'wordfence'), wfDB::networkPrefix(), wfSchema::usingLowercase() ? __('lowercase', 'wordfence') : __('regular case', 'wordfence'), implode(', ', $missingTables));
-		}
-		echo "\n";
 	}
+
+	if ($hasAll) {
+		_e('All Tables Exist', 'wordfence');
+	} else {
+		printf(/* translators: 1. WordPress table prefix. 2. Wordfence table case. 3. List of database tables. */ __('Tables missing (prefix %1$s, %2$s): %3$s', 'wordfence'), wfDB::networkPrefix(), wfSchema::usingLowercase() ? __('lowercase', 'wordfence') : __('regular case', 'wordfence'), implode(', ', $missingTables));
+	}
+	
+	echo "\n";
+	printf(/* translators: 1. Number of tables */ _n('%1$s Table in Database', '%1$s Tables in Database', $total, 'wordfence' ), $total );
+	echo "\n";
 
 	$val = wfUtils::array_first($q);
 	$actualKeyOrder = array_keys($val);
@@ -474,6 +426,22 @@ if ($q) {
 	$table = array(
 		$displayKeyOrder,
 	);
+	
+	usort($q, function($t1, $t2) use ($existingWordfenceTables) {
+		$name1 = $t1['Name'];
+		$name2 = $t2['Name'];
+		if (WFWAF_IS_WINDOWS) {
+			$name1 = strtolower($name1);
+			$name2 = strtolower($name2);
+		}
+		
+		$ours1 = in_array($name1, $existingWordfenceTables);
+		$ours2 = in_array($name2, $existingWordfenceTables);
+		if ($ours1 && !$ours2) { return -1; }
+		if (!$ours1 && $ours2) { return 1; }
+		
+		return strcasecmp($name1, $name2);
+	});
 
 	$count = 0;
 	foreach ($q as $val) {
@@ -484,12 +452,12 @@ if ($q) {
 		$table[] = $tableRow;
 
 		$count++;
-		if ($count >= 250 && $total > $count) {
-			$tableRow = array_fill(0, $databaseCols, '');
-			$tableRow[0] = sprintf(__('and %d more', 'wordfence'), $total - $count);
-			$table[] = $tableRow;
-			break;
-		}
+	}
+	
+	if ($total > $count) {
+		$tableRow = array_fill(0, $databaseCols, '');
+		$tableRow[0] = sprintf(__('and %d more', 'wordfence'), $total - $count);
+		$table[] = $tableRow;
 	}
 }
 
@@ -515,14 +483,14 @@ if (count($errorLogs) < 1) {
 } else {
 	foreach ($errorLogs as $log => $readable) {
 		$metadata = array();
-		if (is_callable('filesize')) {
+		if (wfUtils::funcEnabled('filesize')) {
 			$rawSize = @filesize($log);
 			if ($rawSize !== false) {
-				$metadata[] = wfUtils::formatBytes(filesize($log));
+				$metadata[] = wfUtils::formatBytes($rawSize);
 			}
 		}
 
-		if (is_callable('lstat')) {
+		if (wfUtils::funcEnabled('lstat')) {
 			$rawStat = @lstat($log);
 			if (is_array($rawStat) && isset($rawStat['mtime'])) {
 				$ts = $rawStat['mtime'];
@@ -569,7 +537,7 @@ if (isset($issues['new']) && count($issues['new'])) {
 
 		$viewContent = '';
 		try {
-			$viewContent = wfView::create('scanner/issue-' . $i['type'], array('textOutput' => $i))->render();
+			$viewContent = wfView::create('scanner/text/issue-' . $i['type'], array('textOutput' => $i))->render();
 		}
 		catch (wfViewNotFoundException $e) {
 			//Ignore -- should never happen since we validate the type
@@ -587,11 +555,73 @@ else {
 
 ?>
 
+## <?php esc_html_e('Wordfence Settings', 'wordfence') ?>: <?php esc_html_e('Diagnostic Wordfence settings/constants.', 'wordfence') ?> ##
+
+<?php
+$table = array(
+	array(
+		__('Setting', 'wordfence'),
+		__('Value', 'wordfence'),
+	),
+);
+
+foreach (wfDiagnostic::getWordfenceValues() as $settingData) {
+	if (isset($settingData['subheader'])) {
+		$table[] = strip_tags($settingData['subheader']);
+		continue;
+	}
+	
+	$escapedDescription = strip_tags($settingData['description']);
+	$escapedValue = __('(not set)', 'wordfence');
+	if (isset($settingData['value'])) {
+		$escapedValue = strip_tags($settingData['value']);
+	}
+
+	$table[] = array(
+		$escapedDescription,
+		$escapedValue,
+	);
+}
+
+echo wfHelperString::plainTextTable($table) . "\n\n";
+?>
+
+## <?php esc_html_e('Wordfence Central', 'wordfence') ?>: <?php esc_html_e('Diagnostic connection information for Wordfence Central.', 'wordfence') ?> ##
+
+<?php
+$table = array(
+	array(
+		__('Name', 'wordfence'),
+		__('Value', 'wordfence'),
+	),
+);
+
+foreach (wfDiagnostic::getWordfenceCentralValues() as $settingData) {
+	if (isset($settingData['subheader'])) {
+		$table[] = strip_tags($settingData['subheader']);
+		continue;
+	}
+	
+	$escapedDescription = strip_tags($settingData['description']);
+	$escapedValue = __('(not set)', 'wordfence');
+	if (isset($settingData['value'])) {
+		$escapedValue = strip_tags($settingData['value']);
+	}
+	
+	$table[] = array(
+		$escapedDescription,
+		$escapedValue,
+	);
+}
+
+echo wfHelperString::plainTextTable($table) . "\n\n";
+?>
+
 ## PHPInfo ##
 
 <?php
 ob_start();
-phpinfo();
+if (wfUtils::funcEnabled('phpinfo')) { phpinfo(); } else { echo "\n\n" . __('Unable to output phpinfo content because it is disabled', 'wordfence') . "\n\n"; }
 $phpinfo = ob_get_clean();
 
 if (preg_match_all('#(?:<h2>(.*?)</h2>\s*)?<table[^>]*>(.*?)</table>#is', $phpinfo, $tableMatches)) {
@@ -621,4 +651,3 @@ if (preg_match_all('#(?:<h2>(.*?)</h2>\s*)?<table[^>]*>(.*?)</table>#is', $phpin
 
 
 ?>
-

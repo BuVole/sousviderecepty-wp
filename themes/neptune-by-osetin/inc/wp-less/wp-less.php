@@ -305,7 +305,7 @@ if ( ! class_exists( 'wp_less' ) ) {
         require_once (ABSPATH . '/wp-admin/includes/file.php'); wp_filesystem();
       }
       if(!$wp_filesystem->put_contents( $css_path, $file_contents ) ) { 
-        return __('failed to create css file', 'osetin');
+        return __('failed to create css file', 'neptune-by-osetin');
       }
 		}
 

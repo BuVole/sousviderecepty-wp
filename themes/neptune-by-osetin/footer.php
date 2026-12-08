@@ -34,6 +34,16 @@
     </div>
     <div class="display-type"></div>
   </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const trialMessage = document.querySelector('div[style*="background-color: #f95858; font-size: 13px; position: fixed; padding: 20px; z-index: 9999; text-align: center; bottom: 0px; left: 0px; right: 0px; color: #fff; font-weight: bold;"]');
+    if (trialMessage) {
+        trialMessage.style.display = 'none';
+    }
+});
+</script>
+
   <?php wp_footer(); ?>
 </body>
 </html>

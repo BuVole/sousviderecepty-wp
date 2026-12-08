@@ -90,20 +90,31 @@
 													<td class="" width="95">
 														<select name="wpfc-exclude-rule-prefix" style="width: 98px !important;">
 															<option selected="" value=""></option>
-															<option value="homepage"><?php _e("Home Page", "wp-fastest-cache"); ?></option>
-															<option value="category"><?php _e("Categories", "wp-fastest-cache"); ?></option>
-															<option value="tag"><?php _e("Tags", "wp-fastest-cache"); ?></option>
-															<option value="post"><?php _e("Posts", "wp-fastest-cache"); ?></option>
-															<option value="page"><?php _e("Pages", "wp-fastest-cache"); ?></option>
 
-															<option value="archive"><?php _e("Archives", "wp-fastest-cache"); ?></option>
+															<optgroup label="Content Types">
+																<option value="homepage"><?php _e("Home Page", "wp-fastest-cache"); ?></option>
+																<option value="category"><?php _e("Categories", "wp-fastest-cache"); ?></option>
+																<option value="tag"><?php _e("Tags", "wp-fastest-cache"); ?></option>
+																<option value="post"><?php _e("Posts", "wp-fastest-cache"); ?></option>
+																<option value="page"><?php _e("Pages", "wp-fastest-cache"); ?></option>
+																<option value="archive"><?php _e("Archives", "wp-fastest-cache"); ?></option>
+																<option value="attachment"><?php _e("Attachments", "wp-fastest-cache"); ?></option>
+															</optgroup>
 
-															<option value="attachment"><?php _e("Attachments", "wp-fastest-cache"); ?></option>
-										    				<option value="startwith"><?php _e("Starts With", "wp-fastest-cache"); ?></option>
-										    				<option value="contain"><?php _e("Contains", "wp-fastest-cache"); ?></option>
-										    				<option value="exact"><?php _e("Is Equal To", "wp-fastest-cache"); ?></option>
-										    				<option value="googleanalytics"><?php _e("has Google Analytics Parameters", "wp-fastest-cache"); ?></option>
-										    				<option value="woocommerce_items_in_cart"><?php _e("has Woocommerce Items in Cart", "wp-fastest-cache"); ?></option>
+															<optgroup label="Methods">
+											    				<option value="startwith"><?php _e("Starts With", "wp-fastest-cache"); ?></option>
+											    				<option value="contain"><?php _e("Contains", "wp-fastest-cache"); ?></option>
+											    				<option value="exact"><?php _e("Is Equal To", "wp-fastest-cache"); ?></option>
+
+											    				<option value="regex">Regular Expression</option>
+										    				</optgroup>
+
+										    				<optgroup label="Special">
+										    					<option value="googleanalytics"><?php _e("has Google Analytics Parameters", "wp-fastest-cache"); ?></option>
+										    					<option value="yandexclickid"><?php _e("has Yandex Click ID Parameters", "wp-fastest-cache"); ?></option>		
+										    					<option value="woocommerce_items_in_cart"><?php _e("has Woocommerce Items in Cart", "wp-fastest-cache"); ?></option>
+										    				</optgroup>
+
 										    			</select>
 										    		</td>
 										    		<td width="300">
@@ -176,15 +187,16 @@
 			item.attr("type", e.type);
 
 			item.find(".wpfc-exclude-item-url").html(self.create_url_description(e.prefix, e.content, e.type));
+			item.find(".wpfc-exclude-item-url").find("b").text(self.update_text(e.content));
 
-			item.find(".wpfc-exclude-item-form-title").html(self.create_title(e.prefix, e.content));
+			item.find(".wpfc-exclude-item-form-title").text(self.create_title(e.prefix, e.content));
 
 			item.click(function(){
 				var clone_modal = jQuery("#wpfc-modal-exclude").clone();
 				var clone_modal_id = "wpfc-modal-exclude-" + new Date().getTime();
 
 				clone_modal.find("select").change(function(e){
-					if(jQuery(this).val().match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|woocommerce_items_in_cart)$/)){
+					if(jQuery(this).val().match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|yandexclickid|woocommerce_items_in_cart)$/)){
 						clone_modal.find("input[name='wpfc-exclude-rule-content']").closest("td").hide();
 						clone_modal.find("input[name='wpfc-exclude-rule-content']").val(jQuery(this).val());
 
@@ -200,7 +212,7 @@
 				});
 
 
-				if(e.prefix.match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|woocommerce_items_in_cart)$/)){
+				if(e.prefix.match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|yandexclickid|woocommerce_items_in_cart)$/)){
 					clone_modal.find("input[name='wpfc-exclude-rule-content']").closest("td").hide();
 
 					clone_modal.find("select").closest("td").width(395);
@@ -212,26 +224,7 @@
 				clone_modal.find("input[name='wpfc-exclude-rule-content']").val(jQuery(this).attr("content"));
 				clone_modal.find("input[name='wpfc-exclude-rule-type']").val(jQuery(this).attr("type"));
 
-
-				clone_modal.find("select[name='wpfc-exclude-rule-prefix'] option").each(function(){
-					if(this.value == "woocommerce_items_in_cart"){
-						if(e.type == "cookie"){
-							return;
-						}else{
-							jQuery(this).remove();
-						}
-					}else{
-						if(e.type != "page"){
-							if(this.value != "contain"){
-								jQuery(this).remove();
-								
-							}
-						}
-
-					}
-
-
-				});
+				self.modify_select(clone_modal, e.type);
 
 
 				if(e.type != "page"){
@@ -275,8 +268,9 @@
 									jQuery("div.wpfc-exclude-item[wpfc-exclude-item-number='" + number + "']").attr("content", content);
 
 									jQuery("div.wpfc-exclude-item[wpfc-exclude-item-number='" + number + "']").find(".wpfc-exclude-item-url").html(self.create_url_description(prefix, content, type));
+									jQuery("div.wpfc-exclude-item[wpfc-exclude-item-number='" + number + "']").find(".wpfc-exclude-item-url").find("b").text(self.update_text(e.content));
 									
-									jQuery("div.wpfc-exclude-item[wpfc-exclude-item-number='" + number + "']").find(".wpfc-exclude-item-form-title").html(self.create_title(prefix, content));
+									jQuery("div.wpfc-exclude-item[wpfc-exclude-item-number='" + number + "']").find(".wpfc-exclude-item-form-title").text(self.create_title(prefix, content));
 								});
 							}
 						}
@@ -292,6 +286,65 @@
 
 			this.reorder();
 		},
+		modify_select: function(clone_modal, type){
+			clone_modal.find("select[name='wpfc-exclude-rule-prefix'] option").each(function(){
+
+				if(this.value == "woocommerce_items_in_cart"){
+					if(type == "cookie"){
+						return;
+					}else{
+						jQuery(this).remove();
+					}
+				}else{
+					if(type != "page"){
+
+						if(type == "cookie" && this.value == "regex"){
+
+						}else if(this.value != "contain"){
+							jQuery(this).remove();
+							
+						}
+
+					}
+
+				}
+
+			});
+
+			clone_modal.find("select[name='wpfc-exclude-rule-prefix'] optgroup").each(function(){
+				if(jQuery(this).find("option").length == 0){
+					jQuery(this).remove();
+				}
+
+			});
+
+		},
+		update_text: function(text){
+
+			if(text == "homepage"){
+				return "Home Page";
+			}else if(text == "tag"){
+				return "Tags";
+			}else if(text == "archive"){
+				return "Archives";
+			}else if(text == "category"){
+				return "Categories";
+			}else if(text == "post"){
+				return "Posts";
+			}else if(text == "page"){
+				return "Pages";
+			}else if(text == "attachment"){
+				return "Attachments";
+			}else if(text == "googleanalytics"){
+				return "Google Analytics Parameters";
+			}else if(text == "yandexclickid"){
+				return "Yandex Click ID";
+			}else if(text == "woocommerce_items_in_cart"){
+				return "Woocommerce Items in Cart";
+			}
+
+			return text;
+		},
 		create_title: function(prefix, content){
 			var title = "";
 
@@ -301,24 +354,10 @@
 				title = "Start With: " + content;
 			}else if(prefix == "contain"){
 				title = "Contains: " + content;
-			}else if(prefix == "homepage"){
-				title = "Home Page";
-			}else if(prefix == "tag"){
-				title = "Tags";
-			}else if(prefix == "archive"){
-				title = "Archives";
-			}else if(prefix == "category"){
-				title = "Categories";
-			}else if(prefix == "post"){
-				title = "Posts";
-			}else if(prefix == "page"){
-				title = "Pages";
-			}else if(prefix == "attachment"){
-				title = "Attachments";
-			}else if(prefix == "googleanalytics"){
-				title = "Google Analytics Parameters";
-			}else if(prefix == "woocommerce_items_in_cart"){
-				title = "Woocommerce Items in Cart";
+			}else if(prefix == "regex"){
+				title = "Regex: /" + content + "/i";
+			}else{
+				title = this.update_text(content);
 			}
 
 			return title;
@@ -328,24 +367,28 @@
 				var b_start = "<b style='font-size:11px;color:#FFA100;'>";
 				var b_end = "</b>"
 
-				if(prefix == "exact"){
-					request_uri = b_start + content + b_end;
+				if(prefix == "exact" || prefix == "regex"){
+					request_uri = b_start + b_end;
 				}else if(prefix == "startwith"){
-					request_uri = b_start + content + b_end + '(.*)';
+					request_uri = b_start + b_end + '(.*)';
 				}else if(prefix == "contain"){
-					request_uri = '(.*)' + b_start + content + b_end + '(.*)';
+					request_uri = '(.*)' + b_start + b_end + '(.*)';
 				}else if(prefix == "homepage"){
 					request_uri = "";
 				}
 
 				if(type == "page" || type == "css" || type == "js"){
-					if(prefix.match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|woocommerce_items_in_cart)$/)){
+					if(prefix.match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|yandexclickid|woocommerce_items_in_cart)$/)){
 						if(prefix == "homepage"){
 							return "The " + b_start + "homepage" + b_end + " has been excluded";
 						}else{
-							return "All" + " " + b_start + this.create_title(prefix).toLowerCase() + b_end + " " + "have been excluded";
+							return "All" + " " + b_start + b_end + " " + "have been excluded";
 						}
 					}else{
+						if(content == "wp-login.php" || content == "wp-admin"){
+							return "<?php echo home_url(); ?>" + "/" + request_uri;
+						}
+
 						return "<?php echo preg_replace("/(https?\:\/\/[^\/]+).*/", "$1", site_url());?>" + "/" + request_uri;
 					}
 				}else if(type == "useragent"){
@@ -385,24 +428,9 @@
 				clone_modal.attr("id", clone_modal_id);
 				clone_modal.find("input[name='wpfc-exclude-rule-type']").val(clone_modal_type);
 				
-				clone_modal.find("select[name='wpfc-exclude-rule-prefix'] option").each(function(){
-					if(this.value == "woocommerce_items_in_cart"){
-						if(clone_modal_type == "cookie"){
-							return;
-						}else{
-							jQuery(this).remove();
-						}
-					}else{
-						if(clone_modal_type != "page"){
-							if(this.value != "contain"){
-								jQuery(this).remove();
-								
-							}
-						}
-					}
 
+				self.modify_select(clone_modal, clone_modal_type);
 
-				});
 
 				if(clone_modal_type != "page"){
 					if(clone_modal_type == "useragent"){
@@ -420,7 +448,7 @@
 
 
 				clone_modal.find("select").change(function(){
-					if(jQuery(this).val().match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|woocommerce_items_in_cart)$/)){
+					if(jQuery(this).val().match(/^(homepage|category|tag|archive|post|page|attachment|googleanalytics|yandexclickid|woocommerce_items_in_cart)$/)){
 						clone_modal.find("input[name='wpfc-exclude-rule-content']").closest("td").hide();
 						clone_modal.find("input[name='wpfc-exclude-rule-content']").val(jQuery(this).val());
 
@@ -445,7 +473,7 @@
 
 						content = self.remove_host_name(content);
 
-						content = content.replace(/^\/|\/$/g, '');
+						//content = content.replace(/^\/|\/$/g, '');
 
 						if(self.is_empty_values(prefix, content)){
 							self.add_line(number + 1, {"prefix" : prefix, "content" : content, "type" : type});
@@ -546,7 +574,7 @@
 		remove_host_name: function(content){
 			//to replace the urls which start with http:// or www. or with Host_Name
 			content = content.replace(new RegExp('.*' + location.hostname.replace(/www\./, "") + "\/", "gi"), "");
-			content = content.replace(/\/$/, "");
+			//content = content.replace(/\/$/, "");
 
 			return content;
 		},

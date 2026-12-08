@@ -7,7 +7,7 @@ function ocdi_import_files() {
             'import_file_url'            => 'https://s3.amazonaws.com/tf-themes/wp-neptune-by-osetin/neptune-by-osetin-demo-data-with-images.xml',
             'import_widget_file_url'     => 'https://s3.amazonaws.com/tf-themes/wp-neptune-by-osetin/neptune.pinsupreme.com-widgets.wie',
             'import_preview_image_url'   => '',
-            'import_notice'              => __( 'Make sure you installed all the required plugins if you want to get the exact look of the demo site', 'osetin' ),
+            'import_notice'              => __( 'Make sure you installed all the required plugins if you want to get the exact look of the demo site', 'neptune-by-osetin' ),
         ),
     );
 }

@@ -51,7 +51,7 @@ $not_my_posts = true;
               <?php echo get_avatar(get_the_author_meta('ID'), 200); ?>
           </div>
           <div class="page-title-avatar-side">
-            <h1 class="page-title"><?php printf( esc_html__( 'All posts by %s', 'osetin' ), get_the_author() ); ?></h1>
+            <h1 class="page-title"><?php printf( esc_html__( 'All posts by %s', 'neptune-by-osetin' ), get_the_author() ); ?></h1>
             <div class="page-title-social-icons"><?php echo get_user_social_links(get_the_author_meta( 'ID' )); ?></div>
             <?php if ( get_the_author_meta( 'description' ) ) : ?>
               <h2 class="page-content-sub-title"><?php the_author_meta( 'description' ); ?></h2>
@@ -128,7 +128,7 @@ $not_my_posts = true;
 
 
 
-              echo '<h2>'.esc_html__('My Recipes', 'osetin').'</h2>';
+              echo '<h2>'.esc_html__('My Recipes', 'neptune-by-osetin').'</h2>';
 
               $frontend_publisher_page_link = false;
 
@@ -162,9 +162,9 @@ $not_my_posts = true;
                   echo '<div class="my-recipe-info">';
                     echo '<h3><a href="'.get_the_permalink().'">'.get_the_title().'</a></h3>';
                     echo '<div class="my-recipe-actions-bar">';
-                    echo '<div class="my-recipe-status status-'.get_post_status().'">'.esc_html__('Status: ', 'osetin').'<span>'.get_post_status().'</span></div>';
+                    echo '<div class="my-recipe-status status-'.get_post_status().'">'.esc_html__('Status: ', 'neptune-by-osetin').'<span>'.get_post_status().'</span></div>';
                     if($frontend_publisher_page_link){
-                      echo '<a href="'.esc_url( add_query_arg( 'recipe_id_to_edit', get_the_ID(), $frontend_publisher_page_link)).'" class="edit-my-recipe-link"><i class="os-icon os-icon-write"></i> '.esc_html__('Edit Recipe', 'osetin').'</a>';
+                      echo '<a href="'.esc_url( add_query_arg( 'recipe_id_to_edit', get_the_ID(), $frontend_publisher_page_link)).'" class="edit-my-recipe-link"><i class="os-icon os-icon-write"></i> '.esc_html__('Edit Recipe', 'neptune-by-osetin').'</a>';
                     }
                     echo '</div>';
                   echo '</div>';

@@ -21,28 +21,30 @@ if ( ! function_exists( '_yoast_display_notifications' ) ) {
 	/**
 	 * Create the notifications HTML with restore/dismiss button.
 	 *
-	 * @param array  $list   List of notifications.
-	 * @param string $status Status of the notifications (active/dismissed).
+	 * @param array  $notifications_list List of notifications.
+	 * @param string $status             Status of the notifications (active/dismissed).
 	 *
 	 * @return string The output to render.
 	 */
-	function _yoast_display_notifications( $list, $status ) {
+	function _yoast_display_notifications( $notifications_list, $status ) {
 		$notifications = '';
 
-		foreach ( $list as $notification ) {
+		foreach ( $notifications_list as $notification ) {
 
 			switch ( $status ) {
 				case 'active':
 					$button = sprintf(
 						'<button type="button" class="button dismiss"><span class="screen-reader-text">%1$s</span><span class="dashicons dashicons-hidden"></span></button>',
-						esc_html__( 'Hide this item.', 'wordpress-seo' )
+						/* translators: Hidden accessibility text. */
+						esc_html__( 'Hide this item.', 'wordpress-seo' ),
 					);
 					break;
 
 				case 'dismissed':
 					$button = sprintf(
 						'<button type="button" class="button restore"><span class="screen-reader-text">%1$s</span><span class="dashicons yoast-svg-icon-eye"></span></button>',
-						esc_html__( 'Show this item.', 'wordpress-seo' )
+						/* translators: Hidden accessibility text. */
+						esc_html__( 'Show this item.', 'wordpress-seo' ),
 					);
 					break;
 			}
@@ -55,7 +57,7 @@ if ( ! function_exists( '_yoast_display_notifications' ) ) {
 				// This needs to be fixed in https://github.com/Yoast/wordpress-seo-premium/issues/2548.
 				$notification,
 				// Note: $button is properly escaped above.
-				$button
+				$button,
 			);
 		}
 
@@ -99,7 +101,7 @@ if ( ! $yoast_seo_active ) {
 					'content'                  => _yoast_display_notifications( $yoast_seo_dismissed, 'dismissed' ),
 					'collapsible'              => true,
 					'collapsible_header_class' => 'yoast-notification',
-				]
+				],
 			);
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Reason: get_output() output is properly escaped.
 			echo $dismissed_paper->get_output();

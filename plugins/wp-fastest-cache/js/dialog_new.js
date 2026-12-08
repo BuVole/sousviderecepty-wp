@@ -5,11 +5,56 @@ var Wpfc_New_Dialog = {
 	clone: "",
 	current_page_number: 1,
 	total_page_number: 0,
+	interval : {},
+	enable_button: function(button_type){
+		clearInterval(this.interval[this.id]);
+
+		let self = this;
+		let modal = jQuery("#" + self.id);
+		let button = modal.find(".wpfc-dialog-buttons[action='" + button_type + "']");
+
+		button.attr("disabled", false);
+		button.text(button.text().replace(/\.+$/, ""));
+	},
+	disable_button: function(button_type){
+		let self = this;
+		let modal = jQuery("#" + self.id);
+		let button = modal.find(".wpfc-dialog-buttons[action='" + button_type + "']");
+		let text = button.text();
+		let dot = 0;
+
+		button.attr("disabled", true);
+
+		button.text(text + ".");
+
+		self.interval[self.id] = setInterval(function(){
+			if(jQuery("#" + self.id).length === 0){
+				clearInterval(self.interval);
+			}
+
+			text = button.text();
+			dot = text.match(/\./g);
+
+			console.log(self.interval);
+
+			if(dot){
+				if(dot.length < 3){
+					button.text(text + ".");
+				}else{
+					button.text(text.replace(/\.+$/, ""));
+				}
+			}else{
+				button.text(text + ".");
+			}
+		}, 300);
+	},
 	dialog: function(id, buttons, callback){
 		var self = this;
 		self.clone = jQuery("div[template-id='" + id + "']").clone();
 
 		self.total_page_number = self.clone.find("div[wpfc-page]").length;
+		self.total_page_number = self.total_page_number > 0 ? self.total_page_number : self.clone.find("div[wpfc-cdn-page]").length;
+
 
 		self.template_id = id;
 		self.id = id + "-" + new Date().getTime();
@@ -107,8 +152,8 @@ var Wpfc_New_Dialog = {
 		this.clone.find("button[action='" + index + "']").hide();
 	},
 	show_page: function(number){
-		this.clone.find("div[wpfc-page]").hide();
-		this.clone.find("div[wpfc-page='" + number + "']").show();
+		this.clone.find("div[wpfc-page], div[wpfc-cdn-page]").hide();
+		this.clone.find("div[wpfc-page='" + number + "'], div[wpfc-cdn-page='" + number + "']").show();
 		this.current_page_number = number;
 	},
 	update_ids_for_label: function(){
@@ -146,18 +191,43 @@ var Wpfc_New_Dialog = {
 			}
 		});
 	},
-	add_new_keyword_keypress: function(){
-		Wpfc_New_Dialog.clone.find(".wpfc-textbox-con .fixed-search input").keypress(function(e){
-			if(e.keyCode == 13){
-				var keyword = jQuery(e.target).val().replace(/(\s|\,)/g, "");
-				
-				Wpfc_New_Dialog.clone.find(".wpfc-textbox-con").hide();
-				jQuery(e.target).val("");
-				jQuery('<li class="keyword-item"><a class="keyword-label">' + keyword + '</a></li>').insertBefore(Wpfc_New_Dialog.clone.find(".wpfc-add-new-keyword").closest(".keyword-item")).click(function(){
-					jQuery(this).remove();
-				});
-			}
-		});
+	add_new_keyword_keypress: function() {
+	    const $clone = Wpfc_New_Dialog.clone;
+	    const $input = $clone.find(".wpfc-textbox-con .fixed-search input");
+	    const $textboxCon = $clone.find(".wpfc-textbox-con");
+
+	    const insertKeywordItem = function(){
+			let keyword = $input.val().replace(/[\s,]/g, "");
+
+            $textboxCon.hide();
+            $input.val("");
+
+            if (keyword.length > 0) {
+                const $newKeywordItem = jQuery('<li class="keyword-item"><a class="keyword-label">' + keyword + '</a></li>').click(function() {
+                    jQuery(this).remove();
+                });
+                $newKeywordItem.insertBefore($clone.find(".wpfc-add-new-keyword").closest(".keyword-item"));
+            }
+	    };
+
+	    $input.keydown(function(e) {
+	        if (e.keyCode === 8) {
+	            let keyword = $input.val().replace(/[\s,]/g, "");
+
+	            if (keyword.length === 0) {
+	                $textboxCon.hide();
+	            }
+	        } else if (e.keyCode === 13) {
+	        	insertKeywordItem();
+	        }
+	    });
+
+	    $input.bind("blur", function() {
+	    	insertKeywordItem();
+	    });
+
+
+
 	},
 	click_event_add_new_keyword_button: function(){
 		Wpfc_New_Dialog.clone.find(".wpfc-add-new-keyword").click(function(){

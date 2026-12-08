@@ -19,7 +19,7 @@
 		public function action($from = ""){
 			if($this->type == "delete"){
 				$log = new stdClass();
-				$log->date = date("d-m-Y @ H:i:s", current_time('timestamp'));
+				$log->date = current_time('timestamp');
 				if($from && $from->prefix != "all"){
 					$log->via = new stdClass();
 					$log->via->function = "- Cache Timeout / ".$from->prefix." ".$from->content;
@@ -139,7 +139,7 @@
 			?>
 			<div id="delete-logs" style="display:none; padding-bottom:10px;">
 
-				<h2 style="padding-left:20px;padding-bottom:10px;">Delete Cache Logs</h2>
+				<h2 style="padding-left:20px;padding-bottom:10px;">Clear Cache Logs</h2>
 
 				<table style="border:0;border-top:1px solid #DEDBD1;border-radius:0;margin-left: 20px;width: 95%;box-shadow:none;border-bottom: 1px solid #E5E5E5;" class="widefat fixed">
 					<thead>
@@ -152,7 +152,13 @@
 							<?php if(count($this->logs) > 0){ ?>
 								<?php foreach ($this->logs as $key => $log) { ?>
 									<tr>
-										<th style="vertical-align:top;border-left:1px solid #DEDBD1;" scope="row"><?php echo $log->date;?></th>
+
+										<?php if(is_numeric($log->date)){ ?>
+											<th style="vertical-align:top;border-left:1px solid #DEDBD1;" scope="row"><?php echo date_i18n(get_option('date_format')." @ ".get_option('time_format'), $log->date); ?></th>
+										<?php }else{ ?>
+											<th style="vertical-align:top;border-left:1px solid #DEDBD1;" scope="row"><?php echo $log->date; ?></th>
+										<?php } ?>
+
 										<th style="border-right:1px solid #DEDBD1;"><?php echo isset($log->via) ? $this->decodeVia($log->via) : ""; ?></th>
 									</tr>
 								<?php } ?>

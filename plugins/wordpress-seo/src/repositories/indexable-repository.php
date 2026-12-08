@@ -9,9 +9,9 @@ use Yoast\WP\Lib\ORM;
 use Yoast\WP\SEO\Builders\Indexable_Builder;
 use Yoast\WP\SEO\Helpers\Current_Page_Helper;
 use Yoast\WP\SEO\Helpers\Indexable_Helper;
-use Yoast\WP\SEO\Helpers\Permalink_Helper;
 use Yoast\WP\SEO\Loggers\Logger;
 use Yoast\WP\SEO\Models\Indexable;
+use Yoast\WP\SEO\Services\Indexables\Indexable_Version_Manager;
 
 /**
  * Class Indexable_Repository.
@@ -61,11 +61,11 @@ class Indexable_Repository {
 	protected $indexable_helper;
 
 	/**
-	 * Represents the permalink helper.
+	 * Checks if Indexables are up to date.
 	 *
-	 * @var Permalink_Helper
+	 * @var Indexable_Version_Manager
 	 */
-	protected $permalink_helper;
+	protected $version_manager;
 
 	/**
 	 * Returns the instance of this class constructed through the ORM Wrapper.
@@ -75,7 +75,7 @@ class Indexable_Repository {
 	 * @param Logger                         $logger               The logger.
 	 * @param Indexable_Hierarchy_Repository $hierarchy_repository The hierarchy repository.
 	 * @param wpdb                           $wpdb                 The WordPress database instance.
-	 * @param Permalink_Helper               $permalink_helper     The permalink helper.
+	 * @param Indexable_Version_Manager      $version_manager      The indexable version manager.
 	 */
 	public function __construct(
 		Indexable_Builder $builder,
@@ -83,14 +83,14 @@ class Indexable_Repository {
 		Logger $logger,
 		Indexable_Hierarchy_Repository $hierarchy_repository,
 		wpdb $wpdb,
-		Permalink_Helper $permalink_helper
+		Indexable_Version_Manager $version_manager
 	) {
 		$this->builder              = $builder;
 		$this->current_page         = $current_page;
 		$this->logger               = $logger;
 		$this->hierarchy_repository = $hierarchy_repository;
 		$this->wpdb                 = $wpdb;
-		$this->permalink_helper     = $permalink_helper;
+		$this->version_manager      = $version_manager;
 	}
 
 	/**
@@ -107,7 +107,8 @@ class Indexable_Repository {
 	 * This may be the result of the indexable not existing or of being unable to determine what type of page the
 	 * current page is.
 	 *
-	 * @return bool|Indexable The indexable, false if none could be found.
+	 * @return bool|Indexable The indexable. If no indexable is found returns an empty indexable. Returns false if
+	 *                        there is a database error.
 	 */
 	public function for_current_page() {
 		$indexable = false;
@@ -147,7 +148,8 @@ class Indexable_Repository {
 				[
 					'object_type' => 'unknown',
 					'post_status' => 'unindexed',
-				]
+					'version'     => 1,
+				],
 			);
 		}
 
@@ -189,7 +191,7 @@ class Indexable_Repository {
 			->where( 'object_type', $object_type )
 			->find_many();
 
-		return \array_map( [ $this, 'ensure_permalink' ], $indexables );
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
 	}
 
 	/**
@@ -212,7 +214,28 @@ class Indexable_Repository {
 			->where( 'object_sub_type', $object_sub_type )
 			->find_many();
 
-		return \array_map( [ $this, 'ensure_permalink' ], $indexables );
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
+	}
+
+	/**
+	 * Retrieves a paginated set of indexable instances of public indexables.
+	 *
+	 * @param int    $page      The page number (1-based).
+	 * @param int    $page_size The number of items per page.
+	 * @param string $post_type The post type indexables to find.
+	 *
+	 * @return Indexable[] The array with the paginated indexable instances which are public.
+	 */
+	public function find_all_public_paginated( int $page, int $page_size, string $post_type ): array {
+		$offset = ( ( $page - 1 ) * $page_size );
+
+		$query = $this->query()->where_raw( '( is_public IS NULL OR is_public = 1 ) AND ( is_robots_noindex IS NULL OR is_robots_noindex = 0 )' );
+		$query->where( 'object_sub_type', $post_type );
+		$query->where( 'post_status', 'publish' );
+
+		$indexables = $query->order_by_asc( 'id' )->limit( $page_size )->offset( $offset )->find_many();
+
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
 	}
 
 	/**
@@ -223,7 +246,7 @@ class Indexable_Repository {
 	 * @return bool|Indexable Instance of indexable.
 	 */
 	public function find_for_home_page( $auto_create = true ) {
-		$indexable = wp_cache_get( 'home-page', 'yoast-seo-indexables' );
+		$indexable = \wp_cache_get( 'home-page', 'yoast-seo-indexables' );
 		if ( ! $indexable ) {
 			/**
 			 * Indexable instance.
@@ -236,9 +259,9 @@ class Indexable_Repository {
 				$indexable = $this->builder->build_for_home_page();
 			}
 
-			$indexable = $this->ensure_permalink( $indexable );
+			$indexable = $this->upgrade_indexable( $indexable );
 
-			wp_cache_set( 'home-page', $indexable, 'yoast-seo-indexables', ( 5 * MINUTE_IN_SECONDS ) );
+			\wp_cache_set( 'home-page', $indexable, 'yoast-seo-indexables', ( 5 * \MINUTE_IN_SECONDS ) );
 		}
 
 		return $indexable;
@@ -263,7 +286,7 @@ class Indexable_Repository {
 			$indexable = $this->builder->build_for_date_archive();
 		}
 
-		return $this->ensure_permalink( $indexable );
+		return $this->upgrade_indexable( $indexable );
 	}
 
 	/**
@@ -289,7 +312,7 @@ class Indexable_Repository {
 			$indexable = $this->builder->build_for_post_type_archive( $post_type );
 		}
 
-		return $this->ensure_permalink( $indexable );
+		return $this->upgrade_indexable( $indexable );
 	}
 
 	/**
@@ -315,7 +338,7 @@ class Indexable_Repository {
 			$indexable = $this->builder->build_for_system_page( $object_sub_type );
 		}
 
-		return $this->ensure_permalink( $indexable );
+		return $this->upgrade_indexable( $indexable );
 	}
 
 	/**
@@ -336,8 +359,11 @@ class Indexable_Repository {
 		if ( $auto_create && ! $indexable ) {
 			$indexable = $this->builder->build_for_id_and_type( $object_id, $object_type );
 		}
+		else {
+			$indexable = $this->upgrade_indexable( $indexable );
+		}
 
-		return $this->ensure_permalink( $indexable );
+		return $indexable;
 	}
 
 	/**
@@ -377,7 +403,7 @@ class Indexable_Repository {
 			}
 		}
 
-		return \array_map( [ $this, 'ensure_permalink' ], $indexables );
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
 	}
 
 	/**
@@ -397,7 +423,7 @@ class Indexable_Repository {
 			->where_in( 'id', $indexable_ids )
 			->find_many();
 
-		return \array_map( [ $this, 'ensure_permalink' ], $indexables );
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
 	}
 
 	/**
@@ -410,14 +436,14 @@ class Indexable_Repository {
 	public function get_ancestors( Indexable $indexable ) {
 		// If we've already set ancestors on the indexable no need to get them again.
 		if ( \is_array( $indexable->ancestors ) && ! empty( $indexable->ancestors ) ) {
-			return \array_map( [ $this, 'ensure_permalink' ], $indexable->ancestors );
+			return \array_map( [ $this, 'upgrade_indexable' ], $indexable->ancestors );
 		}
 
 		$indexable_ids = $this->hierarchy_repository->find_ancestors( $indexable );
 
 		// If we've set ancestors on the indexable because we had to build them to find them.
 		if ( \is_array( $indexable->ancestors ) && ! empty( $indexable->ancestors ) ) {
-			return \array_map( [ $this, 'ensure_permalink' ], $indexable->ancestors );
+			return \array_map( [ $this, 'upgrade_indexable' ], $indexable->ancestors );
 		}
 
 		if ( empty( $indexable_ids ) ) {
@@ -433,7 +459,7 @@ class Indexable_Repository {
 			->order_by_expr( 'FIELD(id,' . \implode( ',', $indexable_ids ) . ')' )
 			->find_many();
 
-		return \array_map( [ $this, 'ensure_permalink' ], $indexables );
+		return \array_map( [ $this, 'upgrade_indexable' ], $indexables );
 	}
 
 	/**
@@ -457,6 +483,174 @@ class Indexable_Repository {
 	}
 
 	/**
+	 * Returns most recently modified posts of a post type.
+	 *
+	 * @param string $post_type                   The post type.
+	 * @param int    $limit                       The maximum number of posts to return.
+	 * @param bool   $exclude_older_than_one_year Whether to exclude posts older than one year.
+	 * @param string $search_filter               Optional. A search filter to apply to the breadcrumb title.
+	 *
+	 * @return Indexable[] array of indexables.
+	 */
+	public function get_recently_modified_posts( string $post_type, int $limit, bool $exclude_older_than_one_year, string $search_filter = '' ) {
+		$query = $this->query()
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where_raw( '( is_public IS NULL OR is_public = 1 )' )
+			->order_by_desc( 'object_last_modified' )
+			->limit( $limit );
+
+		if ( $exclude_older_than_one_year === true ) {
+			$query->where_gte( 'object_published_at', \gmdate( 'Y-m-d H:i:s', \strtotime( '-1 year' ) ) );
+		}
+
+		if ( $search_filter !== '' ) {
+			$query->where_like( 'breadcrumb_title', '%' . $search_filter . '%' );
+		}
+
+		$query->order_by_desc( 'object_last_modified' )
+			->limit( $limit );
+
+		return $query->find_many();
+	}
+
+	/**
+	 * Returns the most recently modified cornerstone content of a post type.
+	 *
+	 * @param string   $post_type The post type.
+	 * @param int|null $limit     The maximum number of posts to return.
+	 *
+	 * @return Indexable[] array of indexables.
+	 */
+	public function get_recent_cornerstone_for_post_type( string $post_type, ?int $limit ) {
+		$query = $this->query()
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where_raw( '( is_public IS NULL OR is_public = 1 )' )
+			->where( 'is_cornerstone', 1 )
+			->order_by_desc( 'object_last_modified' );
+
+		if ( $limit !== null ) {
+			$query->limit( $limit );
+		}
+
+		return $query->find_many();
+	}
+
+	/**
+	 * Returns the most recently modified about page based on schema_page_type.
+	 *
+	 * @param string $post_type The post type.
+	 *
+	 * @return Indexable|false The about page if its there.
+	 */
+	public function get_most_recent_about_page( $post_type ) {
+		$query = $this->query()
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where( 'schema_page_type', 'AboutPage' )
+			->where_raw( '( is_public IS NULL OR is_public = 1 )' )
+			->order_by_desc( 'object_last_modified' );
+
+		return $query->find_one();
+	}
+
+	/**
+	 * Returns the most recently modified posts with keywords of a post type.
+	 *
+	 * @param string      $post_type  The post type.
+	 * @param int|null    $limit      The maximum number of posts to return.
+	 * @param string|null $date_limit Only include content modified after this date.
+	 *
+	 * @return array<array<string, string>>|false The array of indexable columns. False if the query failed.
+	 */
+	public function get_recent_posts_with_keywords_for_post_type( string $post_type, ?int $limit = null, ?string $date_limit = null ) {
+		$query = $this->query()
+			->select( 'object_id' )
+			->select( 'primary_focus_keyword_score' )
+			->select( 'breadcrumb_title' )
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where_not_equal( 'primary_focus_keyword_score', 0 )
+			->where_not_null( 'primary_focus_keyword_score' )
+			->where_raw( "( post_status = 'publish' OR post_status IS NULL )" )
+			->where_raw( '( is_robots_noindex IS NULL OR is_robots_noindex <> 1 )' )
+			->order_by_desc( 'object_last_modified' );
+
+		if ( $limit !== null ) {
+			$query->limit( $limit );
+		}
+
+		if ( $date_limit !== null ) {
+			$query->where_gte( 'object_last_modified', $date_limit );
+		}
+
+		return $query->find_array();
+	}
+
+	/**
+	 * Returns the most recently modified posts with readability scores of a post type.
+	 *
+	 * @param string      $post_type  The post type.
+	 * @param int|null    $limit      The maximum number of posts to return.
+	 * @param string|null $date_limit Only include content modified after this date.
+	 *
+	 * @return array<array<string, string|null>>|false The array of indexable columns. False if the query failed.
+	 */
+	public function get_recent_posts_with_readability_scores_for_post_type( string $post_type, ?int $limit = null, ?string $date_limit = null ) {
+		$query = $this->query()
+			->select( 'object_id' )
+			->select( 'readability_score' )
+			->select( 'breadcrumb_title' )
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where_not_null( 'estimated_reading_time_minutes' )
+			->where_raw( "( post_status = 'publish' OR post_status IS NULL )" )
+			->order_by_desc( 'object_last_modified' );
+
+		if ( $limit !== null ) {
+			$query->limit( $limit );
+		}
+
+		if ( $date_limit !== null ) {
+			$query->where_gte( 'object_last_modified', $date_limit );
+		}
+
+		return $query->find_array();
+	}
+
+	/**
+	 * Returns the most recently modified posts for a post type.
+	 *
+	 * @param string      $post_type  The post type.
+	 * @param int|null    $limit      The maximum number of posts to return.
+	 * @param string|null $date_limit Only include content modified after this date.
+	 *
+	 * @return array<array<string, string|null>>|false The array of indexable columns. False if the query failed.
+	 */
+	public function get_recent_posts_for_post_type( string $post_type, ?int $limit = null, ?string $date_limit = null ) {
+		$query = $this->query()
+			->select( 'object_id' )
+			->select( 'breadcrumb_title' )
+			->select( 'description' )
+			->where( 'object_type', 'post' )
+			->where( 'object_sub_type', $post_type )
+			->where_raw( "( post_status = 'publish' OR post_status IS NULL )" )
+			->where_raw( '( is_robots_noindex IS NULL OR is_robots_noindex <> 1 )' )
+			->order_by_desc( 'object_last_modified' );
+
+		if ( $limit !== null ) {
+			$query->limit( $limit );
+		}
+
+		if ( $date_limit !== null ) {
+			$query->where_gte( 'object_last_modified', $date_limit );
+		}
+
+		return $query->find_array();
+	}
+
+	/**
 	 * Updates the incoming link count for an indexable without first fetching it.
 	 *
 	 * @param int $indexable_id The indexable id.
@@ -474,56 +668,52 @@ class Indexable_Repository {
 	/**
 	 * Ensures that the given indexable has a permalink.
 	 *
+	 * Will be deprecated in 17.3 - Use upgrade_indexable instead.
+	 *
+	 * @codeCoverageIgnore
+	 *
 	 * @param Indexable $indexable The indexable.
 	 *
 	 * @return bool|Indexable The indexable.
 	 */
-	protected function ensure_permalink( $indexable ) {
-		if ( $indexable && $indexable->permalink === null ) {
-			$indexable->permalink = $this->permalink_helper->get_permalink_for_indexable( $indexable );
+	public function ensure_permalink( $indexable ) {
+		// @phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::class is safe.
+		// @phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+		// _deprecated_function( __METHOD__, 'Yoast SEO 17.3', self::class . '::upgrade_indexable' );
 
-			// Only save if changed.
-			if ( $indexable->permalink !== null ) {
-				$indexable->save();
-			}
-		}
-		return $indexable;
+		return $this->upgrade_indexable( $indexable );
 	}
 
-	/* ********************* DEPRECATED METHODS ********************* */
-
 	/**
-	 * Returns all children of a given indexable.
+	 * Checks if an Indexable is outdated, and rebuilds it when necessary.
 	 *
-	 * @deprecated 15.0
-	 * @codeCoverageIgnore
+	 * @param Indexable $indexable The indexable.
 	 *
-	 * @param Indexable $indexable The indexable to find the children of.
-	 *
-	 * @return Indexable[] All children of the given indexable.
+	 * @return Indexable The indexable.
 	 */
-	public function get_children( Indexable $indexable ) {
-		\_deprecated_function( __METHOD__, 'WPSEO 15.0' );
-
-		$indexable_ids = $this->hierarchy_repository->find_children( $indexable );
-
-		return $this->find_by_ids( $indexable_ids );
+	public function upgrade_indexable( $indexable ) {
+		if ( $this->version_manager->indexable_needs_upgrade( $indexable ) ) {
+			$indexable = $this->builder->build( $indexable );
+		}
+		return $indexable;
 	}
 
 	/**
 	 * Resets the permalinks of the passed object type and subtype.
 	 *
-	 * @param string      $type    The type of the indexable. Can be null.
-	 * @param null|string $subtype The subtype. Can be null.
+	 * @param string|null $type      The type of the indexable. Can be null.
+	 * @param string|null $subtype   The subtype. Can be null.
+	 * @param int|null    $object_id The object ID. Can be null.
 	 *
 	 * @return int|bool The number of permalinks changed if the query was succesful. False otherwise.
 	 */
-	public function reset_permalink( $type = null, $subtype = null ) {
+	public function reset_permalink( $type = null, $subtype = null, $object_id = null ) {
 		$query = $this->query()->set(
 			[
 				'permalink'      => null,
 				'permalink_hash' => null,
-			]
+				'version'        => 0,
+			],
 		);
 
 		if ( $type !== null ) {
@@ -534,6 +724,19 @@ class Indexable_Repository {
 			$query->where( 'object_sub_type', $subtype );
 		}
 
+		if ( $object_id !== null ) {
+			$query->where( 'object_id', $object_id );
+		}
+
 		return $query->update_many();
+	}
+
+	/**
+	 * Gets the total number of stored indexables.
+	 *
+	 * @return int The total number of stored indexables.
+	 */
+	public function get_total_number_of_indexables() {
+		return $this->query()->count();
 	}
 }

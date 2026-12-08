@@ -169,6 +169,16 @@
 		}
 
 		public function remove_type_attribute_for_js($script){
+			// <script src="https://cdn.ampproject.org/v0/amp-analytics-0.1.mjs" async="" custom-element="amp-analytics" type="module" crossorigin="anonymous"></script>
+			if(preg_match("/type\s*=\s*[\"\']\s*module\s*[\"\']/i", $script)){
+				return $script;
+			}
+
+			// <script src="https://assets.adobedtm.com/acdc00762da2/fbdac6838208/launch-EN1345726ffe309bd307c69.min.js" type="text/plain" class="optanon-category-C006"></script>
+			if(preg_match("/type\s*=\s*[\"\']\s*text\/plain\s*[\"\']/i", $script)){
+				return $script;
+			}
+
 			if(preg_match("/src\s*\=\s*[\"\']/", $script)){
 				$script = preg_replace("/\stype\s*\=\s*[\'\"][^\"\']+[\'\"]/", " ", $script);
 				$script = preg_replace("/\s+/", " ", $script);
@@ -220,6 +230,11 @@
 
 					//<div class="wp_syntax" style="position:relative;">
 					if(preg_match("/<div\s+class\=\"wp\_syntax\"[^\>]*>/i", $value["text"])){
+						continue;
+					}
+
+					//<li class="tmcp-field-wrap">
+					if(preg_match("/<li\s+class\=\"tmcp-field-wrap\">/i", $value["text"])){
 						continue;
 					}
 
@@ -481,6 +496,8 @@
 		}
 
 		public function minify_js($source, $inline_js = false){
+			preg_match_all("/\n/", $source, $line_counter);
+
 			//$source = preg_replace("/\n\/\/.*/", "", $source);
 			//$source = preg_replace("/\/\*.*?\*\//s", "", $source);
 
@@ -553,10 +570,13 @@
 			// @media all and (width), maybe later we  can do preg_replace_callback()
 			//b.match(/^(<div><br( ?\/), no need to remove the spage between ( and ?
 			//dashArray.replace(/( *, *)/g, no need to remove the spage between ( and *
-			$source = preg_replace("/[^\S\r\n]*\([^\S\r\n]+([^\?\*\+])/", "($1", $source);
+			// to exclude (?:\n\n)( {0,3})
+			$source = preg_replace("/[^\S\r\n]*\([^\S\r\n]+([^\?\*\+\{])/", "($1", $source);
 			$source = preg_replace("/and\(/", "and (", $source);
 			//------
-			$source = preg_replace("/([^\s\=\!])[^\S\r\n]*\=[^\S\r\n]*([^\s\=\!])/", "$1=$2", $source);
+
+			// to exclude (?: =...)
+			$source = preg_replace("/([^\s\=\!\:])[^\S\r\n]*\=[^\S\r\n]*([^\s\=\!])/", "$1=$2", $source);
 
 			$source = preg_replace("/\)\s+\{/", "){", $source);
 			// $source = preg_replace("/;\s*}\s*/s", ";}", $source);
@@ -566,7 +586,9 @@
 			$source = preg_replace("/\}[^\S\r\n]*else[^\S\r\n]*if[^\S\r\n]*\(/", "}else if(", $source);
 			$source = preg_replace("/if\s*\(\s*/", "if(", $source);
 			//$source = preg_replace("/\(\s+/", "(", $source); // causes an issue
-			$source = preg_replace("/[^\S\r\n]+\)/", ")", $source);
+
+			// to exclude ((\[(x|X| )?])
+			$source = preg_replace("/[^\S\r\n]+\)([^\?])/", ")$1", $source);
 
 			$source = preg_replace("/<script([^\>\<]*)>\s*/i", "<script$1>", $source);
 			$source = preg_replace("/\s*<\/script>/i", "</script>", $source);
@@ -577,7 +599,9 @@
 			// Muli-Line Comments Start
 			//$source = $this->fix_js_multi_comment_mistakes($source);
 			//$source = preg_replace_callback("/\n\/\*.+\*\/\n/s", array($this, 'remove_multi_line_comments_from_js'), $source);
-			$source = preg_replace_callback("/\/\*(.*?)\*\//s", array($this, 'remove_multi_line_comments_from_js'), $source);
+			if(isset($line_counter[0][0])){
+				$source = preg_replace_callback("/\/\*(.*?)\*\//s", array($this, 'remove_multi_line_comments_from_js'), $source);
+			}
 			// END
 
 			$source = str_replace("\xEF\xBB\xBF", '', $source);
@@ -662,7 +686,8 @@
 			}
 
 			// function(e){return"/*# sourceURL=".concat(r.sourceRoot).concat(e," */")
-			if(preg_match("/\/\*\#\s+sourceURL/i", $matches[0])){
+			// /* Wrapped ".concat(t,"*/
+			if(preg_match("/concat\s*\([a-z]+\s*\,\s*\"\s*\*\//i", $matches[0])){
 				return $matches[0];
 			}
 
@@ -675,6 +700,28 @@
 			if(preg_match("/\/\*\'\}\;/", $matches[0])){
 				return $matches[0];
 			}
+
+			// Accept: 'application/json, */*;q=0.1'
+			if(preg_match("/\s*\;\s*q\s*\=\s*/i", $matches[0])){
+				return $matches[0];
+			}
+
+			// /*\\\w]+
+			if(preg_match("/^\/\*\\\\\\\\\\\\/", $matches[0])){
+				return $matches[0];
+			}
+
+			// [^/*]
+			if(preg_match("/\/\*\]/", $matches[0])){
+				return $matches[0];
+			}
+
+			// /*"+i+(e.unclosed?"":"*/
+			if(preg_match("/^\/\*\s*\"/", $matches[0])){
+				return $matches[0];
+			}
+
+
 
 			return "";
 		}
@@ -749,6 +796,15 @@
 				return $matches[0];
 			}
 
+			// new URL("s://g")
+			if(preg_match("/^\/\/g\s*[\"\']\s*\)/", $matches[0])){
+				return $matches[0];
+			}
+
+			//theTipContent = theTipContent.replace('//##','');
+			if(preg_match("/^\/\/\#\#/", $matches[0])){
+				return $matches[0];
+			}
 
 			// match(/^https?:\/\//)
 			// var pattern = RegExp("^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?");
@@ -792,8 +848,14 @@
 			}
 
 			// whatsapp://send?text=
+			// console.log('-- url struture: whatsapp:// --');
 			// NOTE: preg_match_replace gets only 5 chars so we check "tsapp://" instead of "whatsapp://"
-			if(preg_match("/^tsapp\:\/\/send/", $matches[0])){
+			if(preg_match("/^tsapp\:\/\/(send|\s)/", $matches[0])){
+				return $matches[0];
+			}
+
+			// chrome-extension://gpdjojdkbbmdfjfahjcgigfpmkopogic/html/save.html
+			if(preg_match("/^nsion\:\/\//", $matches[0])){
 				return $matches[0];
 			}
 
@@ -949,6 +1011,11 @@
 				return $matches[0];
 			}
 
+			// addendum = '\n\nIt looks like you wrote ' + hookName + '(async () => ...) or returned a Promise. ' + 'Instead, write the async function inside your effect ' + 'and call it immediately:\n\n' + hookName + '(() => {\n' + '  async function fetchData() {\n' + '    // You can await here\n' + '    const response = await MyAPI.getData(someId);\n' + '    // ...\n' + '  }\n' + '  fetchData();\n' + "}, [someId]); // Or [] if effect doesn't need props or state\n\n" + 'Learn more about data fetching with Hooks: https://reactjs.org/link/hooks-data-fetching';
+			if(preg_match("/\/\/((?:(?!\/\/).)+)\/\/((?:(?!\/\/).)+)/", $matches[0])){
+				return $matches[0];
+			}
+
 			if(preg_match("/\'|\"/", $matches[0])){
 				// ' something
 				if(preg_match("/^\/\/\s*[\'|\"]/", $matches[0])){
@@ -1069,7 +1136,7 @@
 
 						$http_host = str_replace(array("http://", "www."), "", $_SERVER["HTTP_HOST"]);
 
-						if(preg_match("/".preg_quote($http_host, "/")."/i", $src[1])){
+						if(isset($src[1]) && preg_match("/".preg_quote($http_host, "/")."/i", $src[1])){
 
 							if($exclude_rules){
 								$is_excluded = false;
@@ -1110,6 +1177,11 @@
 								continue;
 							}
 
+							if(preg_match("/data-no-minify/i", $script_tag)){
+								continue;
+							}
+
+
 
 							if(method_exists($wpfc, "create_name")){
 								$js_file_name = $wpfc->create_name($src[1]);
@@ -1144,14 +1216,22 @@
 									}else{
 										$minified_js_content = $this->minify_js($js_content);
 
+
+										if(preg_match("/type\s*\=\s*[\"\']\s*module\s*[\"\']/i", $script_tag)){
+											$minified_js_content = preg_replace("/(import.*from\s+)([\"\'])\.\/([^\"\']+)([\"\'])\s*\;/i", "$1$2".dirname($src[1])."/$3$4;", $minified_js_content);
+										}
+
+
 										if(!is_dir($cachFilePath)){
 											$prefix = time();
 											$wpfc->createFolder($cachFilePath, $minified_js_content, "js");
 										}
 
-										if($jsFiles = @scandir($cachFilePath, 1)){
-											$new_script = str_replace($src[1], $jsScript."/".$jsFiles[0], $script_tag);
-											$this->html = substr_replace($this->html, $new_script, $value["start"], ($value["end"] - $value["start"] + 1));
+										if(is_dir($cachFilePath)){
+											if($jsFiles = @scandir($cachFilePath, 1)){
+												$new_script = str_replace($src[1], $jsScript."/".$jsFiles[0], $script_tag);
+												$this->html = substr_replace($this->html, $new_script, $value["start"], ($value["end"] - $value["start"] + 1));
+											}
 										}
 									}
 								}

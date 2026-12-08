@@ -1,149 +1,212 @@
-=== Yoast SEO ===
-Contributors: yoast, joostdevalk, omarreiss
+=== Yoast SEO - Advanced SEO with real-time guidance and built-in AI ===
+Contributors: yoast, joostdevalk, tdevalk
 Donate link: https://yoa.st/1up
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: SEO, XML sitemap, Content analysis, Readability, Schema
-Tested up to: 5.7
-Stable tag: 16.3
-Requires PHP: 5.6.20
+Tested up to: 7.0
+Stable tag: 28.1
+Requires PHP: 7.4
 
-Improve your WordPress SEO: Write better content and have a fully optimized WordPress site using the Yoast SEO plugin.
+Improve your SEO with real-time feedback, schema, and clear guidance. Upgrade for AI tools, Google Docs integration, and 24/7 support, no hidden fees.
 
 == Description ==
 
-### Yoast SEO: the #1 WordPress SEO plugin
+## Yoast SEO: The #1 WordPress SEO Plugin
 
-Since 2008 Yoast SEO has helped millions of websites worldwide to **rank higher in search engines**.
+Since 2008, **Yoast SEO** has helped millions of websites worldwide improve their visibility and SEO performance.
+Our mission is **SEO for Everyone** — from small local businesses to some of the most visited sites on the web.
 
-Yoast’s mission is **SEO for Everyone**. Our plugin’s users range from the bakery around the corner to some of the most popular sites on the planet.
+Yoast SEO gives you everything you need to manage your on-site SEO effectively.
+The [Yoast SEO Premium](https://yoa.st/1v8) plugin and its extensions unlock even more advanced and AI-powered tools.
 
-Yoast SEO Free contains everything that you need to manage your SEO, and the [Yoast SEO Premium](https://yoa.st/1v8) plugin and its extensions unlock even more tools and functionality.
+---
 
-#### GET AHEAD OF THE COMPETITION
-To rank highly in search engines, you need to beat the competition. You need a better, faster, stronger website than the people who sell or do the same kinds of things as you.
+### Handing you the competitive edge
 
-Yoast SEO is the most-used WordPress SEO plugin, and has helped millions of people like you to get ahead, and to stay ahead.
+SEO is the most consistent and cost-effective source of website traffic — but it can be complex. Whether you're just starting out or an advanced user, Yoast SEO helps you handle SEO confidently and efficiently.
 
-#### TAKING CARE OF YOUR WORDPRESS SEO
-Yoast SEO is packed full of features, designed to help visitors and search engines to get the most out of your website. Some of our favourites are:
+Don't have time to stay on top of AI search and best practices? Keeping Yoast SEO updated means you automatically benefit from ongoing technical improvements, schema updates, and AI advancements — all guided by our signature traffic light approach.
 
-* Automated technical SEO improvements, like **canonical URLs** and **meta tags**.
-* Advanced **XML sitemaps**; making it easy for Google to understand your site structure.
-* Title and meta description templating, for **better branding** and consistent snippets in the search results.
-* An in-depth Schema.org integration that will **increase your chance of getting rich results**, by helping search engines to understand your content.
-* Full control over **site breadcrumbs**, so that users and search engines always know where they are.
-* **Faster loading times** for your whole website, due to an innovative way of managing data in WordPress.
-* **[Premium]** E-mail support for our [Yoast SEO Premium](https://yoa.st/1v8) users.
-* **[Premium]** The possibility to expand Yoast SEO with the [News SEO](https://yoa.st/1uv), [Video SEO](https://yoa.st/1uw), [Local SEO](https://yoa.st/1uu) and [WooCommerce SEO](https://yoa.st/3rh) extensions.
+Empower search engines to better understand your website using **Schema.org structured data integration**, and access in-depth content and readability analysis tools that help you create content designed to perform well in search.
 
-#### WRITE KILLER CONTENT WITH YOAST SEO
-We know content is king, that's why Yoast SEO is famous for its **state-of-the-art content and SEO analysis**. Yoast SEO gives you:
+---
 
-* **SEO analysis**: an invaluable tool while writing SEO-friendly content with the right (focus) keyphrases in mind.
-* **Readability analysis**: ensures that humans and search engines can read and understand your content.
-* **Full language support** for: English, German, French, Dutch, Spanish, Italian, Russian, Indonesian, Polish, Portuguese, Arabic, Swedish, Hebrew, Hungarian and Turkish.
-* **A Google preview**, which shows what your listings will look like in the search results. Even on mobile devices!
-* **Innovative Schema blocks** for the WordPress block editor, so that your FAQ and HowTo content can be shown directly in the search results. Plus a breadcrumbs block to guide your users.
-* **[Premium] Internal linking blocks** to easily improve the structure of your content. Easily add a **table of contents block**, a **related links block**, a **subpages** block, or **siblings block**! Plus, we’ll keep adding these easy-to-add blocks to improve your site structure.
-* **[Premium]** Social previews to show you how your content will be shown on Twitter and Facebook.
-* **[Premium]** The Insights tool that shows you what your text focuses on. This way you can keep your article in line with your keyphrases.
-* **[Premium]** Optimize your content for synonyms and related keyphrases.
-* **[Premium]** Optimize your article for different word forms of your keyphrases, as the singular and plural. But also different verb forms, synonyms, and related keyphrases. This makes for more natural content!
-* **[Premium]** Automatic internal linking suggestions: write your article and get automatic suggested posts to link to!
-* **[Premium]** An orphaned content filter to detect posts that have no links pointing towards them!
+### Quick and easy setup
 
-#### KEEP YOUR SITE IN PERFECT SHAPE
+Setting up Yoast SEO is quick and straightforward — no technical background required.
+Our step-by-step configuration wizard walks you through essential setup details so Yoast SEO can generate accurate **structured data** that helps search engines understand your site.
 
-Whether you are an online entrepreneur, blogger or content creator, a developer, a (WordPress) SEO expert or a business owner, Yoast SEO helps you keep your website in perfect shape by:
+Switching from another SEO plugin like Rank Math or AIOSEO? Migration is seamless.
+Import your existing SEO data and settings safely with our built-in import/export tools.
 
-* Tuning the engine of your website, so you can work on creating great content!
-* Giving you **cornerstone content** and **internal linking** features to help you optimize your site structure in a breeze.
-* Translating your content to **structured data** where possible, to help search engines understand your website.
-* Helping you manage your team: with our **SEO roles** you can give colleagues access to specific sections of the Yoast SEO plugin.
-* **[Premium] Automatically creating redirects** when URLs change or when pages are deleted, and providing tools to manage or create redirects.
-* **[Premium]** Showing you **social previews** to manage the way your page is shared on social networks like Facebook and Twitter.
+---
 
-#### TRUST THE EXPERTS
+### Content and AI features
 
-Yoast is powered by a team of expert developers, testers, software architects, and SEO consultants. They work constantly to stay at the cutting edge of WordPress SEO, and to improve the plugin with every release.
+Unlock your content's full potential with Yoast SEO's **advanced content analysis** and **AI-powered tools**.
 
-Yoast SEO is the **only WordPress SEO plugin made by world-renowned SEO experts**.
+**Content optimization features:**
+- Detailed **SEO analysis** to guide keyword targeting and site performance.
+- **Readability analysis** for clear, engaging, and user-friendly writing.
+- **SERP previews** for both desktop and mobile results.
+- **HowTo and FAQ blocks** with built-in schema support.
+- **Breadcrumbs block** for improved navigation.
+- **Inclusive Language Analysis** to make your content more considerate and accessible.
+- **Semrush integration** for keyword research directly in Yoast SEO.
+- **Wincher integration** to track keyword performance inside your dashboard.
+- **Elementor integration** for seamless optimization within your favorite builder.
 
-### GET PREMIUM SUPPORT
+**AI features (included in Premium):**
+- **[Yoast AI Generate](https://yoa.st/51c)** – Instantly create five SEO-friendly titles and meta descriptions, with one-click regeneration for more options.
+- **Yoast AI Optimize** – Improve keyphrase placement (introduction, distribution, density) automatically.
+- **Yoast AI Summarize** *(New 2025)* – Generate quick content summaries for briefs or social posts.
+- **All AI tools included** – No extra accounts, limits, or hidden costs.
 
-The Yoast team offers regular support on the WordPress.org forums. But we hope you understand that we prioritize our Premium customers. This one-on-one email support is available to people who have purchased Yoast SEO Premium.
+These tools help you craft optimized, helpful content that resonates with readers and performs strongly across search platforms.
 
-Did you know that [Yoast SEO Premium](https://yoa.st/1v8) contains a lot of extra features:
+---
 
-* A **redirect manager** that prevents “404: page not found” errors
-* Optimize without worrying about over-optimization with **intelligent word form recognition** available in multiple languages.
-* **Internal linking blocks** to structure your site easily.
-* **Internal linking suggestions** while you’re writing.
-* Preview your content to see what it will look like in the search results and when shared on social media using the **Google preview** and **social preview**.
-* **Cornerstone content checks** that point search engines to your most important pages.
-* Connect Yoast SEO to Zapier to easily **create zaps that instantly share your published posts** with 2000+ destinations like Twitter, Facebook, and much more.
+### Taking care of your technical SEO
 
-If you are serious about your WordPress SEO, install the [Yoast SEO Premium plugin](https://yoa.st/1v8)! **Costs a little, saves a lot of time!**
+Yoast SEO automatically handles much of your site's technical SEO, freeing you to focus on your content.
 
-#### OUR EXTENSIONS TO FURTHER IMPROVE YOUR WORDPRESS SEO
-Check out these SEO add-ons by Yoast:
+**Key technical SEO features:**
+- Automated **meta tag optimization** right out of the box.
+- **Canonical URLs** to prevent duplicate content issues.
+- **Advanced XML sitemaps** for clear site indexing.
+- **Best-in-class Schema.org integration** to improve search understanding and appearance.
+- Complete **breadcrumb control** for visitors and crawlers.
+- **Performance improvements** that help reduce load times.
+- **Crawl settings** to manage how bots access your site and reduce environmental impact.
+- **LLMs.txt management** to guide how large language models interact with your content.
 
-* **[Yoast Local SEO](https://yoa.st/1uu)** optimizes your website for a local audience.
-* **[Yoast Video SEO](https://yoa.st/1uw)** ensures that Google understands what your video is about, increasing the chances of ranking in the video results.
-* **[Yoast News SEO](https://yoa.st/1uv)** for news websites that want to improve their visibility and performance in Google News.
-* **[WooCommerce SEO](https://yoa.st/3rh)** for all online shops that want to perform better in the search results and social media.
+Every update delivers ongoing technical SEO enhancements automatically.
 
-These extensions work fine with the free version of Yoast SEO. Of course, the premium extensions also include 24/7 support.
+---
 
-Oh, don't forget: our **[Yoast Academy](https://yoa.st/3ri)** is for all entrepreneurs, bloggers, and anyone who wants to learn more about optimizing websites, improving your WordPress SEO, and if you want to take your content to the next level!
+### Keep your website in perfect shape
 
-### INTEGRATIONS
+Whether you're a creator, business owner, or developer, Yoast SEO helps maintain your website's SEO health:
 
-Yoast SEO integrates seamlessly into a range of themes and plugins. We work particularly well with:
+- **Cornerstone content tools** to organize and prioritize key pages.
+- **Front-end SEO inspector** to view and edit titles, descriptions, and schema live.
+- **SEO roles** to delegate plugin access securely across teams.
+- **Regular 2-week update cycle** to ensure compatibility with the latest SEO standards and search engine changes.
 
-* The [WordPress block editor](https://wordpress.org/support/article/wordpress-editor/) (or ‘Gutenberg’ editor).
-* The official [AMP](https://wordpress.org/plugins/amp/) plugin, which changes your templates to use the ‘AMP’ HTML format.
-* Google’s [Web Stories](https://wordpress.org/plugins/web-stories/) plugin, which helps you to create ‘[web stories](https://amp.dev/about/stories/)’.
-* The [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/) plugin, when you also activate the [ACF Content Analysis for Yoast SEO](https://wordpress.org/plugins/acf-content-analysis-for-yoast-seo/) plugin.
-* The [Elementor](https://wordpress.org/plugins/elementor/) website builder.
-* [Zapier](https://zapier.com/apps/yoast-seo/integrations), which helps you automate your publishing flow.
+---
 
-### BUG REPORTS
+### Powerful integrations
 
-Do you want to report a bug for Yoast SEO? Best to do so in the WordPress SEO [repository on GitHub](https://github.com/Yoast/wordpress-seo). Please note that GitHub is not a support forum and issues will be closed if they don’t meet the bug requirements.
+Yoast SEO works seamlessly with popular WordPress tools to enhance your workflow and results:
 
-### READ MORE
+- **[Google Site Kit](https://en-gb.wordpress.org/plugins/google-site-kit/):** Access insights from Search Console, Analytics, and PageSpeed directly inside WordPress.
+- **[Advanced Custom Fields (ACF)](https://wordpress.org/plugins/advanced-custom-fields/):** Combine with [ACF Content Analysis for Yoast SEO](https://wordpress.org/plugins/acf-content-analysis-for-yoast-seo/) for advanced field optimization.
+- **[Elementor](https://wordpress.org/plugins/elementor/):** Use full Yoast SEO functionality inside Elementor's editor.
+- **[Algolia](https://wordpress.org/plugins/wp-search-with-algolia/):** Enhance internal search accuracy and performance.
+- **[Semrush](https://www.semrush.com/):** Discover and optimize for high-value keywords.
+- **[Wincher](https://wincher.com/):** Track keyword positions and trends in Google Search.
+- **[Jetpack](https://wordpress.org/plugins/jetpack/):** Manage SEO and social previews all in one place.
+- **[Easy Digital Downloads (EDD)](https://en-gb.wordpress.org/plugins/easy-digital-downloads/):** Improve digital product visibility with integrated schema.
+- **[Mastodon](https://mastodon.social/):** Verify your website on Mastodon with Yoast SEO Premium.
+- **[WooCommerce](https://en-gb.wordpress.org/plugins/woocommerce/):** Optimize ecommerce SEO with the dedicated WooCommerce extension.
 
-Want more information on search engine optimization and Yoast SEO? Have a look at:
+---
 
-* The [Yoast SEO Plugin](https://yoa.st/1v8) official homepage.
-* The [Yoast SEO Help center](https://yoa.st/1va).
-* [WordPress SEO - The definitive Guide by Yoast](https://yoa.st/1v6).
-* Other [WordPress Plugins](https://yoa.st/1v9) by Team Yoast.
-* Also follow Yoast on [Facebook](https://facebook.com/yoast), [Instagram](https://www.instagram.com/yoast/) & [Twitter](https://twitter.com/yoast).
+## Yoast SEO Premium – AI-powered SEO for WordPress
+
+[Yoast SEO Premium](https://yoa.st/1v8) enhances everything in Yoast SEO with advanced automation, AI tools, and professional support.
+Trusted by millions, it helps you optimize efficiently for both traditional and AI-driven search.
+
+**Tackle your SEO challenges:**
+- Keep pace with algorithm and AI search updates.
+- Target the right audience effectively.
+- Automate redirects, crawl controls, and internal linking.
+- Identify orphaned content and improve site structure.
+- Get support when you need it.
+
+**Premium highlights:**
+- AI-generated titles and meta descriptions.
+- Smart internal linking suggestions.
+- Social previews for Facebook and X.
+- **Redirect Manager** with bulk tools and automatic prompts.
+- **Bot Blocker** for AI crawlers (GPTBot, CCBot, Google-Extended).
+- **IndexNow** integration for fast content updates.
+- **Front-end SEO Inspector** for real-time editing.
+- **SEO Workouts** to improve orphaned and cornerstone content.
+- [**Google Docs add-on**](https://yoa.st/52u) for seamless SEO writing in Docs.
+- **24/7 premium support** from SEO specialists.
+
+**Includes at no extra cost:**
+- [Yoast Local SEO](https://yoa.st/1uu): Optimize for local audiences and Google Maps.
+- [Yoast Video SEO](https://yoa.st/1uw): Ensure Google understands your videos with video sitemaps and schema.
+- [Yoast News SEO](https://yoa.st/1uv): Increase visibility in Google News and Top Stories.
+
+---
+
+## Yoast WooCommerce SEO – Advanced SEO for Online Stores
+
+**Yoast WooCommerce SEO** builds on Yoast SEO Premium with ecommerce-specific tools to improve your store's visibility and conversion potential.
+
+**Key ecommerce SEO features:**
+- **WooCommerce-specific XML sitemap** excluding non-shopping content.
+- **Product structured data** for enhanced rich results (price, reviews, availability).
+- **Canonical URL management** to prevent duplicates.
+- **Ecommerce-focused content analysis** for GTINs, SKUs, and short descriptions.
+- **AI Generate for ecommerce** – Instantly create optimized titles and meta descriptions for product and category pages.
+
+**Benefits:**
+- Improve product visibility with automated structured data.
+- Enhance crawl efficiency for large catalogs.
+- Save time through metadata templates and automation.
+- Increase engagement with AI-optimized ecommerce metadata.
+
+Built for WooCommerce, trusted by thousands of online stores worldwide.
+
+---
+
+## For Developers
+
+Yoast SEO is built with developers in mind. With modern APIs, hooks, and a unified indexables system, you can extend or integrate SEO functionality across custom themes, plugins, or headless setups.
+
+### REST API
+Retrieve SEO metadata for any post or URL, including meta tags, Open Graph, Twitter Cards, and Schema.org data.
+[Learn more about the REST API](https://yoa.st/53l).
+
+### Surfaces API
+Access SEO data directly in code via `YoastSEO()->meta->for_current_page()`.
+Supports titles, descriptions, canonicals, and schema.
+[Read the Surfaces API documentation](https://yoa.st/53m).
+
+### Metadata API
+Use the [Metadata API](https://yoa.st/53n) to filter, override, or extend meta tags with WordPress hooks such as `wpseo_title`, `wpseo_metadesc`, and `wpseo_canonical`.
+
+### Schema API
+The [Schema API](https://yoa.st/53o) lets you modify or extend Schema.org graph pieces, including Article, Organization, Person, Breadcrumb, and WebPage entities.
+
+### Block Editor compatibility
+Yoast SEO integrates directly with the WordPress Block Editor (Gutenberg).
+It outputs schema for HowTo and FAQ blocks by default, and developers can extend schema for custom blocks.
+
+### Indexables
+At the core of Yoast SEO lies the [indexables system](https://yoa.st/53q), unifying all SEO data for faster queries and consistent metadata across outputs.
+
+---
+
+## Ongoing support and education
+
+Yoast is powered by expert developers, testers, and SEO specialists who keep improving the plugin.
+We're committed to helping users grow their SEO skills with resources such as:
+
+- [Yoast SEO Academy](https://yoa.st/3ri): Free and premium SEO courses (included in all paid plans).
+- [Yoast SEO blog](https://yoast.com/seo-blog/), newsletter, and webinars.
+- [Yoast SEO Update podcast](https://yoa.st/53i) for the latest SEO insights.
+- [Bug reports on GitHub](https://github.com/Yoast/wordpress-seo) (for issue tracking, not support).
+
+**Yoast SEO** — built to make search optimization accessible, reliable, and ready for the future of AI search.
 
 == Installation ==
-Starting with Yoast SEO consists of just two steps: installing and setting up the plugin. Yoast SEO is designed to work with your site’s specific needs, so don’t forget to go through the Yoast SEO configuration wizard as explained in the ‘after activation’ step!
-
-### INSTALL YOAST SEO FROM WITHIN WORDPRESS
-
-1. Visit the plugins page within your dashboard and select ‘Add New’;
-1. Search for ‘Yoast SEO’;
-1. Activate Yoast SEO from your Plugins page;
-1. Go to ‘after activation’ below.
-
-### INSTALL YOAST SEO MANUALLY
-
-1. Upload the ‘wordpress-seo’ folder to the /wp-content/plugins/ directory;
-1. Activate the Yoast SEO plugin through the ‘Plugins’ menu in WordPress;
-1. Go to ‘after activation’ below.
-
-### AFTER ACTIVATION
-
-1. You should see (a notice to start) the Yoast SEO configuration wizard;
-1. Go through the configuration wizard and set up the plugin for your site;
-1. You’re done!
+Starting with Yoast SEO consists of just two steps: installing and setting up the plugin. Yoast SEO is designed to work with your site’s specific needs, so don’t forget to go through the Yoast SEO first-time configuration as explained in the ‘after activation’ step! For the most up-to-date guidance on how to install Yoast SEO products, [please visit our help center](https://yoast.com/help/yoast-installation-manuals/#h-yoast-seo-and-yoast-seo-premium-for-wordpress).
 
 == Frequently Asked Questions ==
 
@@ -219,75 +282,54 @@ The plugins you buy at Yoast are called ‘premium plugins’ (even if Premium i
 
 [Read more on how to get support](https://yoa.st/3r2)
 
+= What happens to my data if I enable usage tracking? =
+
+[This page on yoast.com explains what data we collect to improve Yoast SEO](https://yoa.st/4w7). We only collect data when you explicitly opt in. Read more about how we handle your data in [our Privacy Policy](https://yoa.st/4w8).
+
 = I have a different question than listed here =
 
 Your question has most likely been answered on our help center: [yoast.com/help/](https://yoa.st/1va).
 
 == Screenshots ==
 
-1. The Yoast SEO plugin general meta box. You'll see this on edit post pages, for posts, pages and custom post types.
-2. Example of the SEO analysis functionality.
-3. Example of the readability analysis functionality.
-4. Overview of site-wide SEO problems and possible improvements.
-5. Control over which features you want to use.
-6. Easily import SEO data from other SEO plugins like All In One SEO pack, HeadSpace2 SEO and wpSEO.de.
+1. The modern interface makes Yoast SEO easy to work with.
+2. Easily manage how your posts and pages appear in SERPs.
+3. Yoast SEO Premium has extra crawl optimization options.
+4. Yoast SEO integrates with tools like Semrush and Wincher.
+5. The famous SEO and readability analyses in Yoast SEO.
+6. See what your post looks like in Google.
+7. The First-time configuration helps you get started quickly.
+8. The inclusive language analysis in Yoast SEO.
 
 == Changelog ==
 
-= 16.3 =
-Release Date: May 18th, 2021
+= 28.1 =
 
-Out now: Yoast SEO 16.3! This release helps you with one of the key aspects of modern SEO: Structured data. Yoast SEO 16.3 comes with a lot of enhancements for the Schema.org implementation. Enjoy! Read more about what’s new in Yoast SEO 16.3 in [our release post](https://yoa.st/release-16-3)!
+Release date: 2026-07-21
 
-Enhancements:
+Yoast SEO 28.1 redesigns the Bulk editor into a focused workspace with new search and status filters, so you can find and fix titles and meta descriptions across posts, pages, and custom post types in one place. [Read the full release post here](https://yoa.st/57c).
 
-* Adds the Table of Contents accessibility feature to the `Article` Schema with a fallback to the `WebPage` Schema, when using the Yoast Table of Contents block.
-* Adds the `url` property to the `Author` Schema on a post when author archives are enabled.
-* Adds the `wordCount` and `thumbnailUrl` attributes to `Article` schema pieces.
-* Allows adding multiple FAQ blocks to a post or page.
+#### Enhancements
 
-Bugfixes:
+* Redesigns the bulk editor page, which allows users to edit Metadata for multiple posts at once.
 
-* Fixes a bug where a malformed `Organization` piece would be added to the Schema output if the company logo was an unsupported image.
-* Fixes a bug where we would accidentally include unminified CSS files in the zip. This led to an unnecessary zip size increase.
-* Fixes a bug where the complete options array could be re-saved in the database at each frontend request.
-* Fixes a bug where both `noindex` and `index` values could be added to the `robots` meta tag on the WordPress login screen.
-* Fixes a rare bug where the name property could be missing in the breadcrumb Schema due to plugin conflicts.
+= 28.0 =
 
-Other:
+Release date: 2026-07-06
 
-* Adds the `yoast_display_gutenberg_compat_notification` filter to allow disabling the Gutenberg compatibility notification.
-* Adds the `wpseo_schema_person_data` filter to enable the filtering of `Person` Schema by the user's ID.
-* Adds the `Yoast\WP\SEO\admin_post_types_archive` action at the end of the archive section of the custom post types in Search Appearance.
-* Deprecates the `wpseo_admin_page_meta_post_types` action in favor of the new `Yoast\WP\SEO\admin_post_types_beforearchive` action.
-* Deprecates the `wpseo_admin_page_meta_taxonomies` action in favor of the new `Yoast\WP\SEO\admin_taxonomies_meta` action.
-* Improves the layout of the Search Appearance collapsibles.
-* Improves spacing between settings sections in the Search Appearance page.
-* Replaces all occurrences of 'SEMrush' by 'Semrush' to reflect Semrush's rebranding.
+Yoast SEO now works smoothly with Elementor's version 4 release. [Read the full release post here](https://yoa.st/578).
 
-= 16.2 =
-Release Date: April 28th, 2021
+#### Enhancements
 
-Say hi to Yoast SEO 16.2! This release focuses on improving stability and fixing several bugs. It also includes several enhancements. Read more about what’s new in Yoast SEO 16.2 in [our release post](https://yoa.st/release-16-2)!
+* Improves the compatibility with the atomic editor in Elementor V4.
 
-Enhancements:
+#### Bugfixes
 
-* Enables/disables auto-updates for the ACF Content Analysis for Yoast SEO plugin when auto-updates for Yoast SEO are enabled/disabled.
-* Improves the accessibility of the social sharing links in the post publish panel.
-* Changes the output of the `articleSection` and `keywords` attributes of the Article schema to an array instead of comma-separated values.
-* Improves the performance by optimizing the way `Article` schema is built, saving a query on pageload.
+* Fixes a bug where raw `type` and `id` attributes were written on a link instead of `data-type` and `data-id`, when the link was added by selecting a suggestion in the block editor link popover.
 
-Bugfixes:
+#### Other
 
-* Fixes a bug where saving posts containing URLs without protocol would fail or trigger warnings.
-* Fixes a bug where the current webpage would not always be referenced correctly in the breadcrumb schema output.
-* Fixes a bug where robots metadata were not returned when requesting metadata via our `get_head` REST route.
-* Fixes a bug where the primary term isn't saved at the right moment resulting in having an unexpected term for the breadcrumbs.
-* Fixes a bug where our add-ons would not automatically be updated if Yoast SEO was the first plugin for which the user ever enabled auto-updates.
-
-Other:
-
-* Adds the `'wpseo_enable_editor_features_' . $post_type` filter to allow users to show the Yoast SEO metabox on non-public post types if these are accessible. Props to [jondcampbell](https://github.com/jondcampbell).
+* Updates the guzzlehttp/guzzle and guzzlehttp/psr7 dependencies to patched releases that address known security advisories.
 
 = Earlier versions =
 For the changelog of earlier versions, please refer to [the changelog on yoast.com](https://yoa.st/yoast-seo-changelog).

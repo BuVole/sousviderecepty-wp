@@ -6,8 +6,10 @@ var WpFcStatics = {
 	per_page: 5,
 	statics: {},
 	country_code: "",
-	init: function(ajax_url, plugin_dir_url, country_code){
+	lang_code: "",
+	init: function(ajax_url, plugin_dir_url, country_code, lang_code){
 		this.country_code = country_code;
+		this.lang_code = lang_code;
 		this.ajax_url = ajax_url;
 		this.plugin_dir_url = plugin_dir_url;
 		this.set_click_event_show_hide_button();
@@ -18,37 +20,73 @@ var WpFcStatics = {
 		this.set_click_event_filter();
 		this.set_click_event_per_page();
 		this.set_click_event_buy_image_credit();
+		this.set_click_event_refresh_image_credit();
+
+		this.set_click_event_auto_optimize();
+	},
+	set_click_event_auto_optimize: function(){
+		jQuery("#auto-optimize-link").click(function(){
+
+			Wpfc_New_Dialog.dialog("wpfc-modal-auto-optimize", {
+				close: function(e){
+					let modal = jQuery(e).closest("div[id^='wpfc-modal-auto-optimize']");
+					modal.remove();
+				},
+			}, function(dialog){
+				Wpfc_New_Dialog.show_button("close");
+			});
+			
+		});
+	},
+	set_click_event_refresh_image_credit: function(){
+		var self = this;
+
+	    jQuery('#wpfc-refresh-image-credit-button').on('click', function () {
+
+	        const $credit = jQuery('#wpfc-optimized-statics-credit');
+
+		    $credit.addClass("wpfc-loading-statics");
+			$credit.html("");
+
+	        jQuery.ajax({
+	            url: self.ajax_url,
+	            type: 'POST',
+	            dataType: 'json',
+	            data: {
+	                action: 'wpfc_refresh_credit',
+	                nonce: jQuery('#wpfc-image-static-panel').data('nonce')
+	            },
+	            success: function (response) {
+	                if (response.success) {
+	                    $credit.text(response.data.credit);
+	                }
+	            },
+	            complete: function () {
+	            	$credit.removeClass("wpfc-loading-statics");
+	            }
+	        });
+	    });
+
 	},
 	set_click_event_buy_image_credit: function(){
 		var self = this;
 
-		jQuery("#buy-image-credit").click(function(){
 
-			var shop = jQuery('<div id="wpfc-shop-modal" style="width: 500px;height: 100px;"></div>');
-			jQuery("body").append(shop);
+		jQuery("#wpfc-buy-image-credit-button").click(function(){
 
-			var windowHeight = (jQuery(window).height() - shop.height())/2 + jQuery(window).scrollTop();
-			var windowWidth = (jQuery(window).width() - shop.width())/2;
-			shop.css({"top": windowHeight, "left": windowWidth});
+			Wpfc_New_Dialog.dialog("wpfc-modal-buy-crdit", {
+				finish: function(e){
+					let modal = jQuery(e).closest("div[id^='wpfc-modal-buy-crdit']");
 
+					if(modal.find("input[type='radio']:checked").length == 1){
+						modal.find("form").submit();
+					}
 
-			jQuery.ajax({
-				type: 'GET',
-				url: self.ajax_url,
-				data : {"action": "wpfc_image_credit_template_ajax_request"},
-				cache: false, 
-				success: function(data){
-					jQuery("#wpfc-shop-modal").css({"background" : "white"});
-					jQuery("#wpfc-shop-modal").html(data);
-
-					windowHeight = 35 + jQuery(window).scrollTop();
-					windowWidth = (jQuery(window).width() - shop.width())/2;
-					shop.css({"top": windowHeight, "left": windowWidth});
-
-					self.event_on_shop();
-
-				}
+				},
+			}, function(dialog){
+				Wpfc_New_Dialog.show_button("finish");
 			});
+
 		});
 	},
 	event_on_shop: function(){
@@ -151,7 +189,7 @@ var WpFcStatics = {
 		jQuery.ajax({
 			type: 'GET',
 			url: self.ajax_url,
-			data : {"action": "wpfc_update_image_list_ajax_request", "page": page, "search" : search, "filter" : filter, 'per_page' : self.per_page},
+			data : {"action": "wpfc_update_image_list_ajax_request", "page": page, "search" : search, "filter" : filter, 'per_page' : self.per_page, 'nonce' : jQuery('#wpfc-image-static-panel').data('nonce')},
 			dataType : "json",
 			cache: false, 
 			success: function(data){
@@ -216,6 +254,15 @@ var WpFcStatics = {
 			jQuery("#wpfc-image-list-filter").val("error_code");
 			self.update_image_list(0);
 		});
+
+		jQuery("div[data-click-action='excluded']").click(function(){
+			jQuery("#show-image-list").hide();
+			jQuery("#hide-image-list").show();
+			jQuery("#wpfc-image-list").show();
+			jQuery("#wpfc-image-static-panel").hide();
+			jQuery("#wpfc-image-list-filter").val("excluded");
+			self.update_image_list(0);
+		});
 	},
 	wpfc_get_server_time: function(servers){
 		var html = function(value){
@@ -233,7 +280,7 @@ var WpFcStatics = {
 		jQuery.ajax({
 			type: 'GET', 
 			url: WpFcCacheStatics.admin_ajax_url,
-			data : {"action" : "get_server_time_ajax_request", "servers" : servers},
+			data : {"action" : "get_server_time_ajax_request", "servers" : servers, "nonce"  : jQuery('#wpfc-image-static-panel').data('nonce')},
 			dataType : "json",
 			cache: false,
 			error: function(x, t, m) {
@@ -282,39 +329,70 @@ var WpFcStatics = {
 		var servers = {
 
 
-					   "naw": [
+					   "na": [
 							   {"key": "la", "time":0,"flag":"us","location":"Los Ang","color":"red", "url":"https://la.wpfastestcache.com"},
 					   		   {"key": "dal", "time":0,"flag":"us","location":"Dallas","color":"red", "url":"https://dallas.wpfastestcache.com"},
-					   		   {"key": "nev", "time":0,"flag":"us","location":"Nevada","color":"red", "url":"https://nevada.wpfastestcache.com"},
-					   		   {"key": "fremont", "time":0,"flag":"us","location":"Fremont","color":"red", "url":"https://fremont.wpfastestcache.com"},
+					   		   {"key": "dc", "time":0,"flag":"us","location":"New York","color":"red", "url":"https://dc.wpfastestcache.com"},
+							   {"key": "stlo", "time":0,"flag":"us","location":"St. Louis","color":"red", "url":"https://stlouis.wpfastestcache.com"}
 					   		 ],
-					   	"nae": [
-							   {"key": "ny", "time":0,"flag":"us","location":"New York","color":"red", "url":"https://api.wpfastestcache.gq"},
-					   		   {"key": "chic", "time":0,"flag":"us","location":"Chicago","color":"red", "url":"https://chicago.wpfastestcache.com"},
-							   {"key": "stlo", "time":0,"flag":"us","location":"St. Louis","color":"red", "url":"https://api.wpfastestcache.in"},
-					   		 ],
-
-
-
 
 					   "euw": [
-					   		   {"key": "france", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
-							   {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"},
-							   {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
-					   		 ],
-					    "eum": [
 					   		   {"key": "fran", "time":0,"flag":"de","location":"Frankfurt","color":"red", "url":"https://frankfurt.wpfastestcache.com"},
-							   {"key": "de", "time":0,"flag":"de","location":"Nuremberg","color":"red", "url":"https://nuremberg.wpfastestcache.com"},
+					   		   {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
 							   {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+							   {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+							   {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+							   {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"}
 					   		 ],
+
 					   	"eue": [
-							   {"key": "se", "time":0,"flag":"de","location":"Sweden","color":"red", "url":"https://sweden.wpfastestcache.com"},
-							   {"key": "ru", "time":0,"flag":"de","location":"Russia","color":"red", "url":"https://russia.wpfastestcache.com"},
-							   {"key": "bg", "time":0,"flag":"bg","location":"Bulgaria","color":"red", "url":"https://bulgaria.wpfastestcache.com"},
-							   {"key": "tr", "time":0,"flag":"bg","location":"Turkey","color":"red", "url":"https://tr.wpfastestcache.com"},
+					   		   {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+							   {"key": "pl", "time":0,"flag":"de","location":"Poland","color":"red", "url":"https://pl.wpfastestcache.com"},
+							   {"key": "cz", "time":0,"flag":"de","location":"Czech Republic","color":"red", "url":"https://cz.wpfastestcache.com"},
+							   {"key": "tr", "time":0,"flag":"de","location":"Turkey","color":"red", "url":"https://tr.wpfastestcache.com"}
 					   		 ],
 
+					   	"AT": [
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+						        {"key": "pl", "time":0,"flag":"de","location":"Poland","color":"red", "url":"https://pl.wpfastestcache.com"}
+						    ],
 
+					   	"CH": [
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"}
+						    ],
+
+					   	"DE": [
+						        {"key": "fran", "time":0,"flag":"de","location":"Frankfurt","color":"red", "url":"https://frankfurt.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"},
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
+						        {"key": "cz", "time":0,"flag":"de","location":"Czech Republic","color":"red", "url":"https://cz.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"}
+						    ],
+
+						"GB": [
+						        {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"}
+						    ],
+
+
+						"FR": [
+						        {"key": "fr", "time":0,"flag":"de","location":"France","color":"red", "url":"https://fr.wpfastestcache.com"},
+						        {"key": "nl", "time":0,"flag":"nl","location":"Holland","color":"red", "url":"https://nl.wpfastestcache.com"},
+						        {"key": "uk", "time":0,"flag":"gb","location":"UK","color":"red", "url":"https://uk.wpfastestcache.com"}
+						    ],
+
+
+						"IT": [
+						        {"key": "it", "time":0,"flag":"it","location":"Italy","color":"red", "url":"https://it.wpfastestcache.com"},
+						        {"key": "at", "time":0,"flag":"de","location":"AT","color":"red", "url":"https://at.wpfastestcache.com"},
+						        {"key": "de", "time":0,"flag":"de","location":"CH","color":"red", "url":"https://ch.wpfastestcache.com"}
+						    ],
 
 					   "as": [
 							   {"key": "au", "time":0,"flag":"sg","location":"Australia","color":"red", "url":"https://au.wpfastestcache.com"},
@@ -326,7 +404,10 @@ var WpFcStatics = {
 		var america = "AI, AR, AW, BS, BB, BZ, BM, BO, BR, VG, CA, KY, CL, CO, CR, CU, CW, DM, DO, EC, SV, FK, GL, GP, GT, GY, HT, HN, JM, MX, MS, NI, PA, PY, PE, PR, BL, KN, LC, MF, PM, VC, SR, TT, US, UY, VE";
 		var oceania = "AS, AU, CK, TL, FJ, PF, GU, KI, MH, FM, NR, NC, NZ, NU, NF, MP, PW, PG, PN, WS, SB, TK, TV, VU";
 		var asia = "AF, AM, AZ, BH, BD, BT, BN, KH, CN, GE, HK, IN, ID, IR, IQ, JP, JO, KW, KG, LA, LB, MO, MY, MV, MN, MM, NP, KP, OM, PK, PH, QA, SA, SG, KR, LK, SY, TW, TJ, TH, TM, AE, UZ, VN, YE";
-		var europe = "AL, AD, AT, BY, BE, BA, BG, HR, CY, CZ, DK, EE, FO, FI, FR, DE, GI, GR, HU, IL, IS, IE, IM, IT, XK, KZ, LV, LI, LT, LU, MK, MT, MD, MC, ME, NL, NO, PL, PT, RO, RU, SM, RS, SK, SI, ES, SE, TR, CH, UA, GB, VA";
+			
+		var w_europe = "AD, AT, BE, DK, FO, FR, DE, GI, IS, IE, IM, IT, LI, LU, MT, MC, NL, PT, SM, ES, CH, GB, VA";
+		var e_europe = "AL, BY, BA, BG, HR, CY, CZ, EE, FI, GR, HU, KZ, IL, XK, LV, LT, MK, MD, ME, NO, PL, RO, RU, RS, SK, SI, SE, TR, UA";
+
 		var africa = "DZ, AO, BJ, BW, BF, BI, CM, CV, CF, KM, CD, DJ, EG, GQ, ER, ET, GA, GM, GH, GN, GW, CI, KE, LS, LR, LY, MG, MW, ML, MR, MU, MA, MZ, NA, NE, NG, CG, RE, RW, SH, ST, SN, SC, SL, SO, ZA, SS, SD, SZ, TZ, TG, TN, UG, EH, ZM, ZW";
 		var time_out = 4000;
 
@@ -335,12 +416,13 @@ var WpFcStatics = {
 
 
 		if(self.country_code){
-			if(america.search(self.country_code) > -1){
-				self.wpfc_get_server_time(servers.naw);
-				self.wpfc_get_server_time(servers.nae);
-			}else if(europe.search(self.country_code) > -1){
+			if (servers[self.country_code]) {
+		        self.wpfc_get_server_time(servers[self.country_code]);
+		    } else if(america.search(self.country_code) > -1){
+				self.wpfc_get_server_time(servers.na);
+			}else if(w_europe.search(self.country_code) > -1){
 				self.wpfc_get_server_time(servers.euw);
-				self.wpfc_get_server_time(servers.eum);
+			}else if(e_europe.search(self.country_code) > -1){
 				self.wpfc_get_server_time(servers.eue);
 			}else if(oceania.search(self.country_code) > -1){
 				self.wpfc_get_server_time(servers.as);
@@ -350,10 +432,9 @@ var WpFcStatics = {
 				time_out = 5000;
 			}else if(africa.search(self.country_code) > -1){
 				self.wpfc_get_server_time(servers.euw);
-				self.wpfc_get_server_time(servers.eum);
 				self.wpfc_get_server_time(servers.eue);
 			}else if(self.country_code == "XX"){
-				self.wpfc_get_server_time(servers.naw);
+				self.wpfc_get_server_time(servers.na);
 				self.wpfc_get_server_time(servers.euw);
 				self.wpfc_get_server_time(servers.as);
 			}else{
@@ -362,9 +443,16 @@ var WpFcStatics = {
 				}, 1000);
 			}
 		}else{
-			self.wpfc_get_server_time(servers.naw);
-			self.wpfc_get_server_time(servers.euw);
-			self.wpfc_get_server_time(servers.as);
+			if(typeof self.lang_code != "undefined" && self.lang_code == "ru_RU"){
+				self.wpfc_get_server_time(servers.eue);
+				self.wpfc_get_server_time(servers.as);
+			}else if(typeof self.lang_code != "undefined" && self.lang_code == "zh_CN"){
+				self.wpfc_get_server_time(servers.as);
+			}else{
+				setTimeout(function(){
+					alert("Empty Country Code!");
+				}, 1000);
+			}
 		}
 
 
@@ -401,7 +489,7 @@ var WpFcStatics = {
 			type: 'GET', 
 			url: self.ajax_url,
 			dataType : "json",
-			data : {"action": "wpfc_optimize_image_ajax_request", "id" : id, "last" : last, "server_url": server_url},
+			data : {"action": "wpfc_optimize_image_ajax_request", "id" : id, "last" : last, "server_url": server_url, 'nonce' : jQuery('#wpfc-image-static-panel').data('nonce')},
 			cache: false,
 			timeout: 20000,
 			error: function(x, t, m) {
@@ -451,13 +539,21 @@ var WpFcStatics = {
 						set_loading_bar(data.percentage);
 
 						if(data.percentage == 100){
-							self.update_statics(function(){
-								set_loading_bar(0);
 
+							if(id){
 								if(recursive){
 									self.optimize_image(self, false, true, false);
 								}
-							});
+							}else{
+								self.update_statics(function(){
+									set_loading_bar(0);
+
+									if(recursive){
+										self.optimize_image(self, false, true, false);
+									}
+								});
+							}
+
 						}else{
 							if(recursive){
 								self.optimize_image(self, data.id, true, false);
@@ -537,7 +633,7 @@ var WpFcStatics = {
 			type: 'GET', 
 			url: self.ajax_url,
 			dataType : "json",
-			data : {"action": "wpfc_statics_ajax_request", "credit" : credit},
+			data : {"action": "wpfc_statics_ajax_request", "credit" : credit, 'nonce' : jQuery('#wpfc-image-static-panel').data('nonce')},
 			cache: false, 
 			success: function(data){
 				if(callback){ callback(); }
@@ -612,7 +708,7 @@ var WpFcStatics = {
 				type: 'GET', 
 				url: self.ajax_url,
 				dataType : "json",
-				data : {"action": "wpfc_revert_image_ajax_request", "id" : id},
+				data : {"action": "wpfc_revert_image_ajax_request", "id" : id, 'nonce' : jQuery('#wpfc-image-static-panel').data('nonce')},
 				cache: false, 
 				success: function(data){
 					try{

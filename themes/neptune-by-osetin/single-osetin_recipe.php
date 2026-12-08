@@ -63,26 +63,26 @@ get_header(); ?>
   <?php } ?>
   <div class="recipe-floating-box">
     <div class="cooking-mode-btn-w">
-      <a href="#" class="cooking-mode-toggler cooking-mode-btn"><i class="os-icon os-icon-ui-34"></i> <span><?php esc_html_e('Start Reading Mode', 'osetin'); ?></span></a>
+      <a href="#" class="cooking-mode-toggler cooking-mode-btn"><i class="os-icon os-icon-ui-34"></i> <span><?php esc_html_e('Start Reading Mode', 'neptune-by-osetin'); ?></span></a>
     </div>
     <div class="print-share-recipe-btn-w">
       <a href="#" class="print-recipe-btn">
         <i class="os-icon os-icon-tech-11"></i> 
-        <span><?php esc_html_e('Print', 'osetin'); ?></span>
+        <span><?php esc_html_e('Print', 'neptune-by-osetin'); ?></span>
       </a>
       <a href="#" class="share-recipe-btn">
         <i class="os-icon os-icon-ui-35"></i> 
-        <span><?php esc_html_e('Share', 'osetin'); ?></span>
+        <span><?php esc_html_e('Share', 'neptune-by-osetin'); ?></span>
       </a>
     </div>
     <div class="timer-w">
       <i class="os-icon os-icon-clock2"></i>
       <div class="timer-counter"></div>
-      <button id="pause-resume-timer-btn" data-label-resume="<?php esc_attr_e('Resume', 'osetin'); ?>" data-label-pause="<?php esc_attr_e('Pause', 'osetin'); ?>"><?php esc_html_e('Pause', 'osetin'); ?></button>
+      <button id="pause-resume-timer-btn" data-label-resume="<?php esc_attr_e('Resume', 'neptune-by-osetin'); ?>" data-label-pause="<?php esc_attr_e('Pause', 'neptune-by-osetin'); ?>"><?php esc_html_e('Pause', 'neptune-by-osetin'); ?></button>
       <input id="timer-minutes" name="timer-minutes" type="text" value="10">
-      <label id="timer-minutes-label" for="timer-minutes"><?php esc_html_e('min', 'osetin'); ?></label>
-      <button id="stop-timer-btn" data-label-stop="<?php esc_attr_e('Stop', 'osetin'); ?>" data-label-start="<?php esc_attr_e('Start Timer', 'osetin'); ?>"><?php esc_html_e('Stop', 'osetin'); ?></button>
-      <button id="start-timer-btn"><?php esc_html_e('Start Timer', 'osetin'); ?></button>
+      <label id="timer-minutes-label" for="timer-minutes"><?php esc_html_e('min', 'neptune-by-osetin'); ?></label>
+      <button id="stop-timer-btn" data-label-stop="<?php esc_attr_e('Stop', 'neptune-by-osetin'); ?>" data-label-start="<?php esc_attr_e('Start Timer', 'neptune-by-osetin'); ?>"><?php esc_html_e('Stop', 'neptune-by-osetin'); ?></button>
+      <button id="start-timer-btn"><?php esc_html_e('Start Timer', 'neptune-by-osetin'); ?></button>
       <audio id="timer-alarm-media" preload>
         <source src="<?php echo get_template_directory_uri(); ?>/assets/audio/ticktac.mp3" type="audio/mpeg" />
         <source src="<?php echo get_template_directory_uri(); ?>/assets/audio/ticktac.ogg" type="audio/ogg" />
@@ -109,22 +109,22 @@ get_header(); ?>
           <li class="single-meta-share">
             <a href="#" class="trigger-share-recipe-lightbox">
               <i class="os-icon os-icon-ui-35"></i>
-              <span><?php esc_html_e('Share', 'osetin'); ?></span>
+              <span><?php esc_html_e('Share', 'neptune-by-osetin'); ?></span>
             </a>
           </li>
           <?php if(function_exists('echo_tptn_post_count')){ 
             echo '<li class="single-meta-views">';
-            echo '<span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'osetin') .'</span>';
+            echo '<span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'neptune-by-osetin') .'</span>';
             
             echo '</li>'; ?>
           <?php } ?>
           <li class="single-meta-likes">
             <?php osetin_vote_build_button($post->ID, 'slide-button slide-like-button'); ?>
           </li>
-          <?php if($recipe_cooking_time){ ?><li class="single-meta-cooking-time tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Cooking Time: %s', 'osetin' ), $recipe_cooking_time )); ?>"><i class="os-icon os-icon-thin-clock-busy"></i> <span><?php echo $recipe_cooking_time; ?></span></li><?php } ?>
-          <?php if($recipe_serves){ ?><li class="single-meta-serves"><i class="os-icon os-icon-thin-serve"></i> <span><?php printf( __( 'Serves %d', 'osetin' ), $recipe_serves ); ?></span></li><?php } ?>
-          <?php if($recipe_difficulty_string){ ?><li class="single-meta-difficulty tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Recipe Difficulty: %s', 'osetin' ), $recipe_difficulty_string )); ?>"><i class="os-icon os-icon-thin-cook"></i> <span><?php echo $recipe_difficulty_string; ?></span></li><?php } ?>
-          <?php if($cooking_temperature){ ?><li class="single-meta-temperature tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Cooking Temperature: %s', 'osetin' ), $cooking_temperature )); ?>"><i class="os-icon os-icon-thin-temperature"></i> <span><?php echo $cooking_temperature; ?></span></li><?php } ?>
+          <?php if($recipe_cooking_time){ ?><li class="single-meta-cooking-time tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Cooking Time: %s', 'neptune-by-osetin' ), $recipe_cooking_time )); ?>"><i class="os-icon os-icon-thin-clock-busy"></i> <span><?php echo $recipe_cooking_time; ?></span></li><?php } ?>
+          <?php if($recipe_serves){ ?><li class="single-meta-serves"><i class="os-icon os-icon-thin-serve"></i> <span><?php printf( __( 'Serves %d', 'neptune-by-osetin' ), $recipe_serves ); ?></span></li><?php } ?>
+          <?php if($recipe_difficulty_string){ ?><li class="single-meta-difficulty tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Recipe Difficulty: %s', 'neptune-by-osetin' ), $recipe_difficulty_string )); ?>"><i class="os-icon os-icon-thin-cook"></i> <span><?php echo $recipe_difficulty_string; ?></span></li><?php } ?>
+          <?php if($cooking_temperature){ ?><li class="single-meta-temperature tooltip-trigger" data-tooltip-header="<?php echo esc_attr(sprintf( __( 'Cooking Temperature: %s', 'neptune-by-osetin' ), $cooking_temperature )); ?>"><i class="os-icon os-icon-thin-temperature"></i> <span><?php echo $cooking_temperature; ?></span></li><?php } ?>
           <?php if($reviews_info){
                   echo '<li class="single-meta-rating"><a href="#osetinRecipeReviews">';
                   if($reviews_info->avg_rating && $reviews_info->total_reviews) {
@@ -151,12 +151,12 @@ get_header(); ?>
               <li class="single-meta-share">
                 <a href="#" class="post-control-share">
                   <i class="os-icon os-icon-ui-35"></i>
-                  <span><?php esc_html_e('Share', 'osetin'); ?></span>
+                  <span><?php esc_html_e('Share', 'neptune-by-osetin'); ?></span>
                 </a>
               </li>
               <?php if(function_exists('echo_tptn_post_count')){ 
                 echo '<li class="single-meta-views">';
-                echo '<span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'osetin') .'</span>';
+                echo '<span>'. do_shortcode('[tptn_views daily="0"]'). ' ' . esc_html__('Views', 'neptune-by-osetin') .'</span>';
                 
                 echo '</li>'; ?>
               <?php } ?>
@@ -176,11 +176,11 @@ get_header(); ?>
 
               <div class="single-ingredients <?php echo ($show_ingredients_on_mobile) ? 'visible-on-mobile' : 'hidden-on-mobile'; ?>">
                 <div class="close-btn"><i class="os-icon os-icon-plus"></i></div>
-                <h3><i class="os-icon os-icon-thin-paper-holes-text"></i> <?php esc_html_e('Ingredients', 'osetin'); ?></h3>
+                <h3><i class="os-icon os-icon-thin-paper-holes-text"></i> <?php esc_html_e('Ingredients', 'neptune-by-osetin'); ?></h3>
   
                 <?php if(osetin_get_field('recipe_serves')){ ?>
                   <div class="ingredient-serves">
-                    <div class="ingredient-serves-label"><?php esc_html_e('Adjust Servings:', 'osetin'); ?></div>
+                    <div class="ingredient-serves-label"><?php esc_html_e('Adjust Servings:', 'neptune-by-osetin'); ?></div>
                     <div class="servings-adjuster-control">
                       <div class="ingredient-serves-decr"><i class="os-icon os-icon-basic2-273_remove_delete_minus"></i></div>
                       <input class="ingredient-serves-num" type="text" data-initial-service-num="<?php echo get_field( 'recipe_serves' ); ?>" data-current-serves-num="<?php echo get_field( 'recipe_serves' ); ?>" value="<?php echo get_field( 'recipe_serves' );?>" />
@@ -253,7 +253,7 @@ get_header(); ?>
 
               <div class="single-nutritions <?php echo ($show_nutritions_on_mobile) ? 'visible-on-mobile' : 'hidden-on-mobile'; ?>">
                 <div class="close-btn"><i class="os-icon os-icon-plus"></i></div>
-                <h3><i class="os-icon os-icon-thin-info"></i> <?php esc_html_e('Nutritional information', 'osetin'); ?></h3>
+                <h3><i class="os-icon os-icon-thin-info"></i> <?php esc_html_e('Nutritional information', 'neptune-by-osetin'); ?></h3>
                 <div class="single-nutritions-list">
                   <?php
                   // loop through the rows of nutritions
@@ -274,7 +274,7 @@ get_header(); ?>
           if((osetin_get_field('allow_bookmarks', 'option') != 'no') && osetin_is_userpro_installed()){ ?>
             <div class="single-recipe-bookmark-box">
               <div class="close-btn"><i class="os-icon os-icon-plus"></i></div>
-              <h3><i class="os-icon os-icon-thin-book-bookmarked"></i> <?php esc_html_e('Bookmark this recipe', 'osetin'); ?></h3>
+              <h3><i class="os-icon os-icon-thin-book-bookmarked"></i> <?php esc_html_e('Bookmark this recipe', 'neptune-by-osetin'); ?></h3>
               <?php echo do_shortcode('[userpro_bookmark width="100%"]'); ?>
             </div>
           <?php } ?>
@@ -311,7 +311,7 @@ get_header(); ?>
 
               // FEATURES
               if (is_array($this_recipe_features_with_icons) || is_object($this_recipe_features_with_icons)){
-                $recipe_cuisine_and_features_html.= '<div class="single-recipe-features"><div class="single-recipe-features-header">'.__('Features:', 'osetin').'</div><ul>';
+                $recipe_cuisine_and_features_html.= '<div class="single-recipe-features"><div class="single-recipe-features-header">'.__('Features:', 'neptune-by-osetin').'</div><ul>';
                 foreach($this_recipe_features_with_icons as $feature){
                   $feature_term = $feature['term'];
                   $recipe_cuisine_and_features_html.= '<li><a href="'.esc_url(get_term_link($feature_term, 'feature')).'"><span class="tooltip-trigger" data-tooltip-header="'.esc_attr($feature_term->name).'"><img src="'.$feature['icon_url'].'" alt="'.esc_attr($feature_term->name).'"/></span></a></li>';
@@ -321,7 +321,7 @@ get_header(); ?>
 
               // CUISINES
               if (is_array($this_recipe_cuisines_with_icons) || is_object($this_recipe_cuisines_with_icons)){
-                $recipe_cuisine_and_features_html.= '<div class="single-recipe-cuisines"><div class="single-recipe-cuisines-header">'.__('Cuisine:', 'osetin').'</div><ul>';
+                $recipe_cuisine_and_features_html.= '<div class="single-recipe-cuisines"><div class="single-recipe-cuisines-header">'.__('Cuisine:', 'neptune-by-osetin').'</div><ul>';
                 foreach($this_recipe_cuisines_with_icons as $cuisine){
                   $cuisine_term = $cuisine['term'];
                   $recipe_cuisine_and_features_html.= '<li>
@@ -353,7 +353,7 @@ get_header(); ?>
           <div class="single-meta">
             <ul>
               <?php if($recipe_cooking_time){ ?><li class="single-meta-cooking-time"><i class="os-icon os-icon-thin-clock-busy"></i> <span><?php echo $recipe_cooking_time; ?></span></li><?php } ?>
-              <?php if($recipe_serves){ ?><li class="single-meta-serves"><i class="os-icon os-icon-thin-serve"></i> <span><?php printf( __( 'Serves %d', 'osetin' ), $recipe_serves ); ?></span></li><?php } ?>
+              <?php if($recipe_serves){ ?><li class="single-meta-serves"><i class="os-icon os-icon-thin-serve"></i> <span><?php printf( __( 'Serves %d', 'neptune-by-osetin' ), $recipe_serves ); ?></span></li><?php } ?>
               <?php if($recipe_difficulty_string){ ?><li class="single-meta-difficulty"><i class="os-icon os-icon-thin-cook"></i> <span><?php echo $recipe_difficulty_string; ?></span></li><?php } ?>
             </ul>
           </div>
@@ -377,7 +377,7 @@ get_header(); ?>
             <?php $searchable_ingredients = osetin_get_field('searchable_ingredients'); ?>
 
             <div class="single-print-ingredients">
-              <h2 class="bordered-title"><i class="os-icon os-icon-thin-paper-holes-text"></i> <span><?php esc_html_e('Ingredients', 'osetin'); ?></span></h2>
+              <h2 class="bordered-title"><i class="os-icon os-icon-thin-paper-holes-text"></i> <span><?php esc_html_e('Ingredients', 'neptune-by-osetin'); ?></span></h2>
               <ul>
                 <?php
                 // loop through the rows of ingredients
@@ -414,7 +414,7 @@ get_header(); ?>
           <?php // END PRINTABLE INGREDIENTS ?>
 
 
-          <h2 class="bordered-title"><i class="os-icon os-icon-thin-paper-list"></i> <span><?php esc_html_e('Directions', 'osetin'); ?></span></h2>
+          <h2 class="bordered-title"><i class="os-icon os-icon-thin-paper-list"></i> <span><?php esc_html_e('Directions', 'neptune-by-osetin'); ?></span></h2>
           <div class="single-content-self">
             <div class="single-sharing-box">
               <?php osetin_get_post_sharing_icons(); ?>
@@ -429,7 +429,7 @@ get_header(); ?>
           if( osetin_have_rows('steps') ){ ?>
 
             <div class="single-steps">
-              <h2 class="bordered-title"><span><?php esc_html_e('Steps', 'osetin'); ?></span></h2>
+              <h2 class="bordered-title"><span><?php esc_html_e('Steps', 'neptune-by-osetin'); ?></span></h2>
               <table class="recipe-steps-table">
                 <?php
                 $step_number = 0;
@@ -444,7 +444,7 @@ get_header(); ?>
                         <div class="single-step-number-value"><?php echo esc_html($step_number) ?></div>
                         <div class="single-step-control">
                           <i class="os-icon os-icon-circle-o"></i>
-                          <div class="single-step-complete-label"><?php esc_html_e('Done', 'osetin') ?></div>
+                          <div class="single-step-complete-label"><?php esc_html_e('Done', 'neptune-by-osetin') ?></div>
                         </div>
                       </div>
                       <?php if(get_sub_field('step_duration')){ ?>
@@ -496,7 +496,7 @@ get_header(); ?>
           <ul>
             <li class="social-bottom-comments">
               <i class="os-icon os-icon-thin-comments"></i> 
-              <a href="#singlePostComments"><?php comments_number( __('Comment', 'osetin'), '1 '.__('Comment', 'osetin'), '% '.__('Comments', 'osetin') ); ?></a>
+              <a href="#singlePostComments"><?php comments_number( __('Comment', 'neptune-by-osetin'), '1 '.__('Comment', 'neptune-by-osetin'), '% '.__('Comments', 'neptune-by-osetin') ); ?></a>
             </li>
             <li class="social-links">
               <?php echo get_user_social_links(get_the_author_meta( 'ID' )); ?>
@@ -526,7 +526,7 @@ get_header(); ?>
         if((osetin_get_field('allow_recipe_reviews', 'option') != 'no') && osetin_is_userpro_installed()){ ?>
           <div id="osetinRecipeReviews" class="single-post-reviews-w">
             <div class="existing-reviews-w">
-              <h3 class="box-heading"><i class="os-icon os-icon-thin-comment"></i> <?php _e('Recipe Reviews', 'osetin'); ?></h3>
+              <h3 class="box-heading"><i class="os-icon os-icon-thin-comment"></i> <?php _e('Recipe Reviews', 'neptune-by-osetin'); ?></h3>
               <?php 
               $reviews_args = array(
                 'nopaging' => true,
@@ -539,9 +539,9 @@ get_header(); ?>
                   echo '<div class="reviews-summary">';
                   if($reviews_info->avg_rating) {
                     $stars_html = osetin_build_stars($reviews_info->avg_rating);
-                    echo '<div class="review-summary-average"><span class="review-summary-label">'.esc_html__('Average Rating: ', 'osetin').'</span>'.$stars_html.'<span class="review-summary-average-stars">('.$reviews_info->avg_rating.')</span></div>';
+                    echo '<div class="review-summary-average"><span class="review-summary-label">'.esc_html__('Average Rating: ', 'neptune-by-osetin').'</span>'.$stars_html.'<span class="review-summary-average-stars">('.$reviews_info->avg_rating.')</span></div>';
                   }
-                  if($reviews_info->total_reviews) echo '<div class="review-summary-total"><span class="review-summary-label">'.esc_html__('Total Reviews: ', 'osetin').'</span><span class="review-summary-value">'.$reviews_info->total_reviews.'</span></div>';
+                  if($reviews_info->total_reviews) echo '<div class="review-summary-total"><span class="review-summary-label">'.esc_html__('Total Reviews: ', 'neptune-by-osetin').'</span><span class="review-summary-value">'.$reviews_info->total_reviews.'</span></div>';
                   echo '</div>';
                 }
                 while ( $osetin_reviews_query->have_posts() ) : $osetin_reviews_query->the_post(); ?>
@@ -591,7 +591,7 @@ get_header(); ?>
                   <?php
                 endwhile;
               }else{
-                echo '<div class="no-review-results">'.__('There are no reviews for this recipe yet, use a form below to write your review', 'osetin').'</div>';
+                echo '<div class="no-review-results">'.__('There are no reviews for this recipe yet, use a form below to write your review', 'neptune-by-osetin').'</div>';
               }
               wp_reset_postdata(); 
               ?>
@@ -610,16 +610,16 @@ get_header(); ?>
 
                 if($osetin_user_reviews_query->have_posts()){
                   // this user has already posted review for this recipe
-                  echo '<div class="thanks-for-review">'.__('Thank you for submitting your review, you can find it in a list above as soon as we process it.', 'osetin').'</div>';
+                  echo '<div class="thanks-for-review">'.__('Thank you for submitting your review, you can find it in a list above as soon as we process it.', 'neptune-by-osetin').'</div>';
                 }else{
                   echo '<div class="recipe-review-form-w" data-post-id="'.get_the_ID().'">';
-                  echo '<h3 class="form-header"><i class="os-icon os-icon-thin-comment"></i> '.__('Write your own review', 'osetin').'</h3>';
+                  echo '<h3 class="form-header"><i class="os-icon os-icon-thin-comment"></i> '.__('Write your own review', 'neptune-by-osetin').'</h3>';
                   include_once(ABSPATH.'wp-admin/includes/plugin.php');
                   acf_form(array(
                     'post_id'   => 'new_post',
                     'post_title'  => false,
                     'post_content'  => false,
-                    'submit_value' => __('Submit Review', 'osetin'),
+                    'submit_value' => __('Submit Review', 'neptune-by-osetin'),
                     'new_post'    => array(
                       'post_type'   => 'osetin_review',
                       'post_status' => 'pending'
@@ -629,7 +629,7 @@ get_header(); ?>
                 }
               }else{
                 echo '<div class="review-login-w">';
-                echo do_shortcode('[userpro template="login" login_heading="'.__('Login to write a review', 'osetin').'"]');
+                echo do_shortcode('[userpro template="login" login_heading="'.__('Login to write a review', 'neptune-by-osetin').'"]');
                 echo '</div>';
               }
             ?>
@@ -641,7 +641,7 @@ get_header(); ?>
             <a href="<?php echo get_permalink( $previous_post->ID ); ?>">
               <figure>
                 <?php echo osetin_get_post_thumbnail($previous_post->ID, 'osetin-medium-square-thumbnail'); ?>
-                <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-left"></i> <span><?php esc_html_e('previous', 'osetin'); ?></span></span></div>
+                <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-left"></i> <span><?php esc_html_e('previous', 'neptune-by-osetin'); ?></span></span></div>
               </figure>
               <span><?php echo get_the_title($previous_post->ID); ?></span>
             </a>
@@ -651,7 +651,7 @@ get_header(); ?>
             <a href="<?php echo get_permalink( $next_post->ID ); ?>">
               <figure>
                 <?php echo osetin_get_post_thumbnail($next_post->ID, 'osetin-medium-square-thumbnail'); ?>
-                <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-right"></i> <span><?php esc_html_e('next', 'osetin'); ?></span></span></div>
+                <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-right"></i> <span><?php esc_html_e('next', 'neptune-by-osetin'); ?></span></span></div>
               </figure>
               <span><?php echo get_the_title($next_post->ID); ?></span>
             </a>
@@ -728,7 +728,7 @@ get_header(); ?>
         <a href="<?php echo get_permalink( $previous_post->ID ); ?>">
           <figure>
             <?php echo osetin_get_post_thumbnail($previous_post->ID, 'osetin-medium-square-thumbnail'); ?>
-            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-left"></i> <span><?php esc_html_e('previous', 'osetin'); ?></span></span></div>
+            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-left"></i> <span><?php esc_html_e('previous', 'neptune-by-osetin'); ?></span></span></div>
           </figure>
           <span><?php echo get_the_title($previous_post->ID); ?></span>
         </a>
@@ -740,7 +740,7 @@ get_header(); ?>
         <a href="<?php echo get_permalink( $next_post->ID ); ?>">
           <figure>
             <?php echo osetin_get_post_thumbnail($next_post->ID, 'osetin-medium-square-thumbnail'); ?>
-            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-right"></i> <span><?php esc_html_e('next', 'osetin'); ?></span></span></div>
+            <div class="fader"><span class="fader-label"><i class="os-icon os-icon-chevron-right"></i> <span><?php esc_html_e('next', 'neptune-by-osetin'); ?></span></span></div>
           </figure>
           <span><?php echo get_the_title($next_post->ID); ?></span>
         </a>
@@ -749,7 +749,7 @@ get_header(); ?>
     <div class="os-container">
       <div class="related-recipes-w" style="<?php echo osetin_get_css_prop('background-image', $related_recipes_bg, false, 'background-repeat: repeat;'); ?>">
         <div class="related-recipes-heading">
-          <h2 class="bordered-title"><span><?php esc_html_e('Related Recipes:', 'osetin'); ?></span></h2>
+          <h2 class="bordered-title"><span><?php esc_html_e('Related Recipes:', 'neptune-by-osetin'); ?></span></h2>
           <?php the_tags( '<ul><li>', '</li><li>', '</li></ul>' ); ?>
         </div>
         <ul class="related-recipes">
