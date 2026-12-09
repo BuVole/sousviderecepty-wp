@@ -8,79 +8,263 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{ "slug": "bg", "name": "Pozadí", "color": "var(--sv-bg)" },
-				{ "slug": "surface", "name": "Plocha", "color": "var(--sv-surface)" },
-				{ "slug": "soft", "name": "Jemná plocha", "color": "var(--sv-soft)" },
-				{ "slug": "ink", "name": "Text", "color": "var(--sv-ink)" },
-				{ "slug": "muted", "name": "Tlumený text", "color": "var(--sv-muted)" },
-				{ "slug": "line", "name": "Linka", "color": "var(--sv-line)" },
-				{ "slug": "accent", "name": "Akcent", "color": "var(--sv-accent)" },
-				{ "slug": "accent-soft", "name": "Akcent jemný", "color": "var(--sv-accent-soft)" },
-				{ "slug": "water", "name": "Voda", "color": "var(--sv-water)" },
-				{ "slug": "water-soft", "name": "Voda jemná", "color": "var(--sv-water-soft)" }
+				{
+					"slug": "bg",
+					"name": "Pozadí",
+					"color": "var(--sv-bg)"
+				},
+				{
+					"slug": "surface",
+					"name": "Plocha",
+					"color": "var(--sv-surface)"
+				},
+				{
+					"slug": "soft",
+					"name": "Jemná plocha",
+					"color": "var(--sv-soft)"
+				},
+				{
+					"slug": "ink",
+					"name": "Text",
+					"color": "var(--sv-ink)"
+				},
+				{
+					"slug": "muted",
+					"name": "Tlumený text",
+					"color": "var(--sv-muted)"
+				},
+				{
+					"slug": "line",
+					"name": "Linka",
+					"color": "var(--sv-line)"
+				},
+				{
+					"slug": "accent",
+					"name": "Akcent",
+					"color": "var(--sv-accent)"
+				},
+				{
+					"slug": "accent-soft",
+					"name": "Akcent jemný",
+					"color": "var(--sv-accent-soft)"
+				},
+				{
+					"slug": "water",
+					"name": "Voda",
+					"color": "var(--sv-water)"
+				},
+				{
+					"slug": "water-soft",
+					"name": "Voda jemná",
+					"color": "var(--sv-water-soft)"
+				}
 			]
 		},
 		"typography": {
 			"fluid": true,
 			"defaultFontSizes": false,
 			"fontFamilies": [
-				{ "slug": "display", "name": "Fraunces", "fontFamily": "Fraunces, Georgia, serif" },
-				{ "slug": "body", "name": "Inter", "fontFamily": "Inter, system-ui, -apple-system, sans-serif" }
+				{
+					"slug": "display",
+					"name": "Fraunces",
+					"fontFamily": "Fraunces, Georgia, serif"
+				},
+				{
+					"slug": "body",
+					"name": "Inter",
+					"fontFamily": "Inter, system-ui, -apple-system, sans-serif"
+				}
 			],
 			"fontSizes": [
-				{ "slug": "small", "name": "Malé", "size": "0.875rem", "fluid": false },
-				{ "slug": "medium", "name": "Střední", "size": "1rem", "fluid": false },
-				{ "slug": "large", "name": "Velké", "size": "1.2rem", "fluid": { "min": "1.1rem", "max": "1.25rem" } },
-				{ "slug": "x-large", "name": "Nadpis", "size": "2rem", "fluid": { "min": "1.6rem", "max": "2.2rem" } },
-				{ "slug": "xx-large", "name": "Velký nadpis", "size": "3.5rem", "fluid": { "min": "2.2rem", "max": "3.8rem" } },
-				{ "slug": "huge", "name": "Obří", "size": "4.5rem", "fluid": { "min": "2.6rem", "max": "4.6rem" } }
+				{
+					"slug": "small",
+					"name": "Malé",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Střední",
+					"size": "1rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Velké",
+					"size": "1.2rem",
+					"fluid": {
+						"min": "1.1rem",
+						"max": "1.25rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Nadpis",
+					"size": "2rem",
+					"fluid": {
+						"min": "1.6rem",
+						"max": "2.2rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Velký nadpis",
+					"size": "3.5rem",
+					"fluid": {
+						"min": "2.2rem",
+						"max": "3.8rem"
+					}
+				},
+				{
+					"slug": "huge",
+					"name": "Obří",
+					"size": "4.5rem",
+					"fluid": {
+						"min": "2.6rem",
+						"max": "4.6rem"
+					}
+				}
 			]
 		},
 		"spacing": {
 			"defaultSpacingSizes": false,
 			"spacingSizes": [
-				{ "slug": "20", "name": "XS", "size": "0.5rem" },
-				{ "slug": "30", "name": "S", "size": "1rem" },
-				{ "slug": "40", "name": "M", "size": "1.5rem" },
-				{ "slug": "50", "name": "L", "size": "clamp(2rem, 4vw, 3rem)" },
-				{ "slug": "60", "name": "XL", "size": "clamp(3rem, 6vw, 4.5rem)" }
+				{
+					"slug": "20",
+					"name": "XS",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "30",
+					"name": "S",
+					"size": "1rem"
+				},
+				{
+					"slug": "40",
+					"name": "M",
+					"size": "1.5rem"
+				},
+				{
+					"slug": "50",
+					"name": "L",
+					"size": "clamp(2rem, 4vw, 3rem)"
+				},
+				{
+					"slug": "60",
+					"name": "XL",
+					"size": "clamp(3rem, 6vw, 4.5rem)"
+				}
 			]
 		},
-		"layout": { "contentSize": "760px", "wideSize": "1200px" }
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		}
 	},
 	"styles": {
-		"color": { "background": "var(--wp--preset--color--bg)", "text": "var(--wp--preset--color--ink)" },
-		"typography": { "fontFamily": "var(--wp--preset--font-family--body)", "fontSize": "var(--wp--preset--font-size--medium)", "lineHeight": "1.65" },
+		"color": {
+			"background": "var(--wp--preset--color--bg)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.65"
+		},
 		"spacing": {
-			"padding": { "left": "clamp(16px, 3vw, 28px)", "right": "clamp(16px, 3vw, 28px)" },
+			"padding": {
+				"left": "clamp(16px, 3vw, 28px)",
+				"right": "clamp(16px, 3vw, 28px)"
+			},
 			"blockGap": "1.25rem"
 		},
 		"elements": {
 			"heading": {
-				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "650", "lineHeight": "1.1", "letterSpacing": "-0.015em" }
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "650",
+					"lineHeight": "1.1",
+					"letterSpacing": "-0.015em"
+				}
 			},
-			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)", "fontWeight": "750" } },
-			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
+					"fontWeight": "750"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
 			"link": {
-				"color": { "text": "var(--wp--preset--color--accent)" },
-				":hover": { "color": { "text": "var(--wp--preset--color--ink)" } }
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--ink)"
+					}
+				}
 			},
 			"button": {
-				"border": { "radius": "999px" },
-				"color": { "background": "var(--wp--preset--color--accent)", "text": "var(--sv-accent-ink)" },
-				"typography": { "fontWeight": "600", "fontSize": "0.95rem" },
-				"spacing": { "padding": { "top": "0.7rem", "bottom": "0.7rem", "left": "1.25rem", "right": "1.25rem" } }
+				"border": {
+					"radius": "999px"
+				},
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "var(--sv-accent-ink)"
+				},
+				"typography": {
+					"fontWeight": "600",
+					"fontSize": "0.95rem"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.7rem",
+						"bottom": "0.7rem",
+						"left": "1.25rem",
+						"right": "1.25rem"
+					}
+				}
 			}
 		},
 		"blocks": {
-			"core/post-title": { "typography": { "fontWeight": "650" } },
-			"core/navigation": { "typography": { "fontSize": "0.95rem", "fontWeight": "500" } }
+			"core/post-title": {
+				"typography": {
+					"fontWeight": "650"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontSize": "0.95rem",
+					"fontWeight": "500"
+				}
+			}
 		}
 	},
 	"templateParts": [
-		{ "name": "header", "title": "Hlavička", "area": "header" },
-		{ "name": "footer", "title": "Patička", "area": "footer" },
-		{ "name": "recipe-card", "title": "Karta receptu", "area": "uncategorized" }
+		{
+			"name": "header",
+			"title": "Hlavička",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Patička",
+			"area": "footer"
+		},
+		{
+			"name": "recipe-card",
+			"title": "Karta receptu",
+			"area": "uncategorized"
+		},
+		{
+			"name": "latest-articles",
+			"title": "Nejnovější články",
+			"area": "uncategorized"
+		}
 	],
 	"customTemplates": []
 }

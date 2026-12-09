@@ -1,0 +1,32 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","wideSize":"1200px"}} -->
+<main class="wp-block-group">
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"40px","bottom":"10px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:40px;padding-bottom:10px">
+<!-- wp:html --><nav class="sv-crumbs"><a href="/">Úvod</a> › Články</nav><!-- /wp:html -->
+<!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"top":"10px"}}}} --><h1 class="wp-block-heading" style="margin-top:10px">O sous vide</h1><!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} --><p class="has-muted-color has-text-color has-large-font-size" style="max-width:760px">Návody, tipy a vysvětlení: jak sous vide funguje, jak dlouho vařit, jak maso skladovat a čemu se vyhnout.</p><!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:query {"queryId":40,"query":{"inherit":true},"align":"wide","className":"sv-articles"} -->
+<div class="wp-block-query alignwide sv-articles">
+<!-- wp:post-template -->
+<!-- wp:group {"className":"sv-article-card","layout":{"type":"default"}} -->
+<div class="wp-block-group sv-article-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10","sizeSlug":"sv-card"} /-->
+<!-- wp:post-date {"fontSize":"small","textColor":"muted"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":24,"textColor":"muted"} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Předchozí"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Další"} /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

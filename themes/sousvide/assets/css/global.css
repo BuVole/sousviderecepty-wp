@@ -223,3 +223,59 @@ img{height:auto}
 @media (max-width:781px){.sv-mosaic-q .wp-block-post-template{grid-template-rows:150px 150px}}
 .sv-nofilters{grid-template-columns:1fr}
 .sv-listing>.wp-block-query{margin:0}
+
+/* Tabulka teplot a časů */
+.sv-ct{margin-top:8px}
+.sv-ct-controls{position:sticky;top:0;z-index:5;background:var(--sv-bg);padding:14px 0 10px;display:grid;gap:12px;border-bottom:1px solid var(--sv-line)}
+.sv-ct-search input{width:100%;font:inherit;font-size:17px;padding:13px 18px;border:1px solid var(--sv-line);border-radius:999px;background:var(--sv-surface);color:var(--sv-ink)}
+.sv-ct-search input:focus{outline:2px solid var(--sv-accent);outline-offset:1px}
+.sv-ct-row2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sv-ct-temp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sv-muted)}
+.sv-ct-temp input{width:170px;accent-color:var(--sv-water)}
+.sv-ct-temp output{font-weight:700;color:var(--sv-ink);min-width:9ch}
+.sv-ct-x,.sv-ct-reset{border:0;background:none;color:var(--sv-accent);font:inherit;font-weight:600;cursor:pointer;padding:4px 6px}
+.sv-ct-tip{margin:0;font-size:14px;background:var(--sv-water-soft);color:var(--sv-ink);padding:10px 14px;border-radius:12px}
+.sv-ct-bar{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--sv-muted)}
+.sv-ct-bar select{font:inherit;border:1px solid var(--sv-line);border-radius:8px;padding:4px 8px;background:var(--sv-surface);color:var(--sv-ink)}
+.sv-ct-reset{margin-left:auto}
+.sv-deg-chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--d)}
+.d-r{--d:#d9542f}.d-mr{--d:#e48b3a}.d-m{--d:#c2a23a}.d-wd{--d:#8a6a55}.d-x{--d:var(--sv-muted)}
+.sv-deg{color:var(--d);font-weight:600}
+.sv-ct-table{display:flex;flex-direction:column;margin-top:6px}
+.sv-ct-head,.sv-ct-r{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(120px,.8fr) minmax(130px,.9fr) 1.4fr;gap:18px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--sv-line)}
+.sv-ct-head{order:-1;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sv-muted);padding-block:10px;border-bottom-width:2px}
+.sv-ct-r[hidden]{display:none}
+.sv-ct-r:hover{background:var(--sv-soft)}
+.sv-ct-r.is-star{background:linear-gradient(90deg,var(--sv-accent-soft),transparent 40%)}
+.sv-ct-food b{display:block;font-size:16px}
+.sv-ct-food small{display:block;color:var(--sv-muted);font-size:13px;margin-top:2px}
+.sv-ct-star{font-size:12px}
+.sv-ct-t b,.sv-ct-m b{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sv-ct-t b{font-family:var(--wp--preset--font-family--display);font-size:18px;color:var(--sv-water)}
+.sv-ct-scale{display:block;position:relative;height:6px;border-radius:3px;background:var(--sv-soft);margin-top:7px;max-width:160px}
+.sv-ct-scale>i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--sv-water),var(--sv-accent))}
+.sv-ct-scale--time>i{background:var(--sv-ink);opacity:.55}
+.sv-ct-res{font-size:14.5px;color:var(--sv-muted)}
+.sv-ct-res em{display:block;font-style:normal;color:#b06000;font-size:13px;margin-top:3px}
+.sv-ct-empty{order:99999;padding:30px 0;text-align:center;color:var(--sv-muted)}
+.sv-ct-legend{font-size:13px;margin-top:18px}
+@media (max-width:781px){
+	.sv-ct-controls{position:static}
+	.sv-ct-head{display:none}
+	.sv-ct-r{grid-template-columns:1fr 1fr;gap:6px 14px}
+	.sv-ct-food,.sv-ct-res{grid-column:1/-1}
+	.sv-ct-temp input{width:130px}
+}
+
+/* Články */
+.sv-articles .wp-block-post-template{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 24px;margin:0;padding:0;list-style:none}
+.sv-article-card .wp-block-post-featured-image{margin:0 0 12px}
+.sv-article-card .wp-block-post-featured-image img{border-radius:16px}
+.sv-article-card .wp-block-post-title{font-size:21px;line-height:1.25;margin:4px 0 8px}
+.sv-article-card .wp-block-post-title a{text-decoration:none;color:inherit}
+.sv-article-card .wp-block-post-title a:hover{color:var(--sv-accent)}
+.sv-article-card .wp-block-post-excerpt{font-size:15px;margin:0}
+.sv-article-card .wp-block-post-excerpt__more-text{display:none}
+.sv-nav .wp-block-navigation-item__content{white-space:nowrap}
+@media (min-width:782px) and (max-width:1100px){.sv-header .wp-block-search{display:none}}
+@media (min-width:782px) and (max-width:1000px){.sv-nav .wp-block-navigation-item:nth-child(n+2):nth-child(-n+4){display:none}}

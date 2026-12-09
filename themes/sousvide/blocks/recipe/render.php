@@ -97,6 +97,10 @@ $context = [
 						<li class="sep"><?php echo esc_html( $name ); ?></li>
 					<?php continue; endif;
 					$amount = (string) ( $i['ingredient_amount'] ?? '' );
+					if ( '' === trim( (string) $name ) && ! preg_match( '/^\s*[\d½¼¾]/u', $amount ) ) {
+						// Celý text suroviny je zapsaný v poli „množství“ – zobrazíme ho jako název.
+						[ $name, $amount ] = [ $amount, '' ];
+					}
 					$parsed = $base ? sousvide_parse_amount( $amount ) : null;
 					?>
 					<li><label><input type="checkbox">

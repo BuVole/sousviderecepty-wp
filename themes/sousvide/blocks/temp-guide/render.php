@@ -30,7 +30,7 @@ $archive = get_post_type_archive_link( 'osetin_recipe' );
 		<p class="sv-eyebrow" style="color:var(--sv-water)">Teplotní průvodce</p>
 		<h2>Jakou teplotu nastavit?</h2>
 		<p>Posuňte jezdec a uvidíte, co se při dané teplotě děje s masem a které recepty se při ní vaří.</p>
-		<a class="sv-btn sv-btn--water" data-wp-bind--href="state.listUrl" href="<?php echo esc_url( add_query_arg( 'teplota', 60, $archive ) ); ?>" <?php echo wp_interactivity_data_wp_context( [ 'archive' => $archive ] ); ?>>Recepty do této teploty →</a>
+		<a class="sv-btn sv-btn--water" data-wp-bind--href="state.listUrl" href="<?php echo esc_url( add_query_arg( 'teplota', 60, $archive ) ); ?>" <?php echo wp_interactivity_data_wp_context( [ 'archive' => $archive ] ); ?>>Recepty do této teploty →</a> <a class="sv-btn sv-btn--ghost" href="/sous-vide-tabulka-teplot-a-casu/">Celá tabulka teplot</a>
 	</div>
 	<div class="sv-dial">
 		<div class="sv-dial-val"><span data-wp-text="state.tempLabel">56</span> °C</div>

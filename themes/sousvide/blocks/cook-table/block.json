@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/cook-table",
+	"title": "Tabulka teplot a časů",
+	"category": "theme",
+	"description": "Interaktivní tabulka: hledání, kategorie, stupeň propečení, teplota lázně, řazení.",
+	"supports": { "html": false, "interactivity": true, "align": [ "wide" ] },
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}

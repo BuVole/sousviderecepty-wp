@@ -165,7 +165,7 @@ function sousvide_recipe( int $post_id ): array {
 		'difficulty'  => [ '1' => 'Snadná', '2' => 'Střední', '3' => 'Náročná' ][ $diff ] ?? '',
 		'sub_title'   => (string) sousvide_field( 'sub_title', $post_id ),
 		'quick'       => (string) sousvide_field( 'quick_description', $post_id ),
-		'ingredients' => is_array( $i = sousvide_field( 'ingredients', $post_id ) ) ? $i : [],
+		'ingredients' => sousvide_ingredients( $post_id ),
 		'steps'       => is_array( $s = sousvide_field( 'steps', $post_id ) ) ? $s : [],
 		'nutritions'  => is_array( $n = sousvide_field( 'nutritions', $post_id ) ) ? $n : [],
 	];
@@ -200,4 +200,26 @@ function sousvide_card_html( int $post_id, string $heading = 'h3', bool $eager =
 		esc_html( get_the_title( $post_id ) ),
 		$meta ? '<small>' . esc_html( $meta ) . '</small>' : ''
 	);
+}
+
+/**
+ * Ingredience receptu. Starší recepty (z Neptune) mají název suroviny jako odkaz na termín
+ * taxonomie recipe_ingredient (meta ingredients_N_ingredient_obj), ne jako text – doplníme ho.
+ */
+function sousvide_ingredients( int $post_id ): array {
+	$rows = sousvide_field( 'ingredients', $post_id );
+	if ( ! is_array( $rows ) ) {
+		return [];
+	}
+	foreach ( $rows as $n => &$row ) {
+		if ( '' !== trim( (string) ( $row['ingredient_name'] ?? '' ) ) ) {
+			continue;
+		}
+		$obj  = $row['ingredient_obj'] ?? get_post_meta( $post_id, "ingredients_{$n}_ingredient_obj", true );
+		$term = is_object( $obj ) ? $obj : ( is_numeric( $obj ) && $obj ? get_term( (int) $obj, 'recipe_ingredient' ) : null );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$row['ingredient_name'] = $term->name;
+		}
+	}
+	return $rows;
 }
