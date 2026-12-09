@@ -62,7 +62,7 @@ $min_fmt = static function ( int $m ): string {
 		<div class="sv-ct-row2">
 			<div class="sv-chips" role="group" aria-label="Stupeň propečení">
 				<?php foreach ( [ 'r' => 'Rare', 'mr' => 'Medium Rare', 'm' => 'Medium', 'wd' => 'Well Done' ] as $k => $label ) : ?>
-					<button type="button" class="sv-chip sv-deg-chip d-<?php echo $k; ?>" aria-pressed="false" <?php echo wp_interactivity_data_wp_context( [ 'v' => $k ] ); ?> data-wp-bind--aria-pressed="state.degOn" data-wp-on--click="actions.setDeg"><i></i><?php echo esc_html( $label ); ?></button>
+					<button type="button" class="sv-chip sv-deg-chip d-<?php echo $k; ?>" aria-pressed="false" <?php echo wp_interactivity_data_wp_context( [ 'v' => $k ] ); ?> data-wp-bind--aria-pressed="state.degOn" data-wp-bind--hidden="state.degOff" data-wp-on--click="actions.setDeg"><i></i><?php echo esc_html( $label ); ?></button>
 				<?php endforeach; ?>
 				<button type="button" class="sv-chip" aria-pressed="false" data-wp-bind--aria-pressed="context.star" data-wp-on--click="actions.toggleStar">⭐ Doporučené</button>
 			</div>

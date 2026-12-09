@@ -612,3 +612,4 @@ img{height:auto}
 .sv-team-card b,.sv-team-job,.sv-team-card p{text-wrap:balance}
 /* Obecně: nadpisy bez osamocených slov */
 h1,h2,h3,.sv-card b{text-wrap:balance}
+.sv-ct .sv-chip[hidden]{display:none}

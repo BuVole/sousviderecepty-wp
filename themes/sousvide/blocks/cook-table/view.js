@@ -32,6 +32,11 @@ const { state } = store( 'sousvide/cook-table', {
 			const c = getContext();
 			return c.cat === c.v;
 		},
+		get degOff() {
+			// Stupeň propečení, který ve vybrané kategorii nemá žádnou položku (zelenina, vejce, dezerty).
+			const c = getContext();
+			return ! state.rows.some( ( r ) => ( c.cat < 0 || r.c === c.cat ) && r.d === c.v );
+		},
 		get degOn() {
 			const c = getContext();
 			return c.deg === c.v;
@@ -52,6 +57,15 @@ const { state } = store( 'sousvide/cook-table', {
 		setCat() {
 			const c = getContext();
 			c.cat = c.v;
+			// Filtry, se kterými by kategorie zůstala prázdná, se zruší (např. Medium u zeleniny).
+			const any = () => state.rows.some( ( r ) => match( r, c ) );
+			if ( ! any() && c.deg ) c.deg = '';
+			if ( ! any() && c.temp ) {
+				c.temp = 0;
+				const t = document.getElementById( 'sv-ct-t' );
+				if ( t ) t.value = 40;
+			}
+			if ( ! any() && c.star ) c.star = false;
 		},
 		setDeg() {
 			const c = getContext();
