@@ -273,7 +273,7 @@ img{height:auto}
 .sv-ct-bar select{padding:7px 10px;border-radius:10px;font-size:14px}
 .sv-ct-reset{margin-left:0}
 .sv-ct-head{display:none}
-.sv-ct-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:16px;align-items:start}
+.sv-ct-table{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
 .sv-ct-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding:16px 18px;min-width:0;border:1px solid var(--sv-line);border-radius:16px;background:var(--sv-surface);border-bottom:1px solid var(--sv-line);height:100%;align-content:start;transition:border-color .15s,box-shadow .15s}
 .sv-ct-r:hover{background:var(--sv-surface);border-color:color-mix(in srgb,var(--sv-water) 45%,var(--sv-line));box-shadow:var(--sv-shadow)}
 .sv-ct-food,.sv-ct-res,.sv-ct-empty{grid-column:1/-1}
@@ -285,6 +285,12 @@ img{height:auto}
 .sv-ct-m b{font-size:16px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 .sv-ct-scale{max-width:none;background:var(--sv-line)}
 .sv-ct-res{font-size:14px}
+@media (min-width:782px){
+	/* Počítač: jeden sloupec, v řádku potravina – teplota – čas – výsledek */
+	.sv-ct-r{grid-template-columns:minmax(200px,1.3fr) minmax(150px,.75fr) minmax(170px,.85fr) minmax(0,1.4fr);align-items:center;gap:16px;padding:12px 16px 12px 20px}
+	.sv-ct-food,.sv-ct-res{grid-column:auto}
+	.sv-ct-res{font-size:14.5px}
+}
 @media (max-width:781px){
 	/* Mobil: filtry v jednom posuvném řádku */
 	.sv-ct-controls{gap:10px;padding-top:6px}
