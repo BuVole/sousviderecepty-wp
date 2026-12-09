@@ -66,11 +66,21 @@ $min_fmt = static function ( int $m ): string {
 				<?php endforeach; ?>
 				<button type="button" class="sv-chip" aria-pressed="false" data-wp-bind--aria-pressed="context.star" data-wp-on--click="actions.toggleStar">⭐ Doporučené</button>
 			</div>
+		</div>
+
+		<div class="sv-ct-panel">
 			<div class="sv-ct-temp">
 				<label for="sv-ct-t">Mám lázeň na</label>
 				<input id="sv-ct-t" type="range" min="40" max="90" step="1" value="40" data-wp-on--input="actions.setTemp">
 				<output data-wp-text="state.tempLabel">jakoukoli teplotu</output>
 				<button type="button" class="sv-ct-x" hidden data-wp-bind--hidden="!context.temp" data-wp-on--click="actions.clearTemp" aria-label="Zrušit teplotu">×</button>
+			</div>
+			<span class="sv-ct-sep" aria-hidden="true"></span>
+			<div class="sv-ct-sort" role="radiogroup" aria-label="Řadit">
+				<span class="sv-ct-sort-l">Řadit</span>
+				<?php foreach ( [ 'cat' => 'Kategorie', 'name' => 'Název', 'temp' => 'Teplota', 'time' => 'Čas' ] as $v => $l ) : ?>
+				<label><input type="radio" name="sv-ct-sort" value="<?php echo esc_attr( $v ); ?>"<?php checked( $v, 'cat' ); ?> data-wp-on--change="actions.setSort"><span><?php echo esc_html( $l ); ?></span></label>
+				<?php endforeach; ?>
 			</div>
 		</div>
 
@@ -78,12 +88,6 @@ $min_fmt = static function ( int $m ): string {
 
 		<div class="sv-ct-bar">
 			<span aria-live="polite"><b data-wp-text="state.count"><?php echo count( $rows ); ?></b> položek</span>
-			<div class="sv-ct-sort" role="radiogroup" aria-label="Řadit">
-				<span class="sv-ct-sort-l">Řadit</span>
-				<?php foreach ( [ 'cat' => 'Kategorie', 'name' => 'Název', 'temp' => 'Teplota', 'time' => 'Čas' ] as $v => $l ) : ?>
-				<label><input type="radio" name="sv-ct-sort" value="<?php echo esc_attr( $v ); ?>"<?php checked( $v, 'cat' ); ?> data-wp-on--change="actions.setSort"><span><?php echo esc_html( $l ); ?></span></label>
-				<?php endforeach; ?>
-			</div>
 			<button type="button" class="sv-ct-reset" hidden data-wp-bind--hidden="!state.filtered" data-wp-on--click="actions.reset">× Zrušit filtry</button>
 		</div>
 	</div>
