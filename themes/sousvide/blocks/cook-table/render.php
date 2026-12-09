@@ -78,14 +78,12 @@ $min_fmt = static function ( int $m ): string {
 
 		<div class="sv-ct-bar">
 			<span aria-live="polite"><b data-wp-text="state.count"><?php echo count( $rows ); ?></b> položek</span>
-			<label>Řadit:
-				<select data-wp-on--change="actions.setSort">
-					<option value="cat">podle kategorie</option>
-					<option value="name">podle názvu</option>
-					<option value="temp">podle teploty</option>
-					<option value="time">podle času</option>
-				</select>
-			</label>
+			<div class="sv-ct-sort" role="radiogroup" aria-label="Řadit">
+				<span class="sv-ct-sort-l">Řadit</span>
+				<?php foreach ( [ 'cat' => 'Kategorie', 'name' => 'Název', 'temp' => 'Teplota', 'time' => 'Čas' ] as $v => $l ) : ?>
+				<label><input type="radio" name="sv-ct-sort" value="<?php echo esc_attr( $v ); ?>"<?php checked( $v, 'cat' ); ?> data-wp-on--change="actions.setSort"><span><?php echo esc_html( $l ); ?></span></label>
+				<?php endforeach; ?>
+			</div>
 			<button type="button" class="sv-ct-reset" hidden data-wp-bind--hidden="!state.filtered" data-wp-on--click="actions.reset">× Zrušit filtry</button>
 		</div>
 	</div>
