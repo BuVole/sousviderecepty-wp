@@ -37,3 +37,4 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
   (nahraje šablonu, Yoast, kategorie 102, O nás, ukázkové stránky do konceptu, profily autorů, aktivace, cache)
 - `sh docs/nasazeni/vratit.sh` – okamžitý návrat ke šabloně Neptune
 - Zkouška nanečisto 9. 12. 2026 proběhla bez chyby; záloha zaloha-db-20261209-1711.sql.gz
+- **Nasazeno na ostrý web 9. 12. 2026 v 17:20** (záloha před nasazením: zaloha-db-20261209-1719.sql.gz)
