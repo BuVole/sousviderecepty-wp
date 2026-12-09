@@ -626,3 +626,4 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 	.sv-ct-panel .sv-ct-sort{grid-template-columns:repeat(4,1fr)}
 	.sv-ct-panel .sv-ct-sort label span{padding:7px 4px;text-align:center}
 }
+.sv-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
