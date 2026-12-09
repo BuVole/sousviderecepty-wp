@@ -41,6 +41,7 @@ img{height:auto}
 
 /* ===== Hlavička ===== */
 .sv-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--sv-line)}
+.sv-header.sv-header{padding-left:var(--wp--style--root--padding-left,16px);padding-right:var(--wp--style--root--padding-right,16px)}
 .sv-header::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--sv-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .admin-bar .sv-header{top:32px}
 @media (max-width:782px){.admin-bar .sv-header{top:0}}

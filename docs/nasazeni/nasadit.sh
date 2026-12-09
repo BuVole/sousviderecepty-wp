@@ -31,7 +31,7 @@ r "cd $WEB/web && wp eval-file ../private/nasazeni/autori/import.php $ARG 2>&1 |
 
 echo "== 6/6 Aktivace šablony a vymazání cache"
 if [ "$REZIM" = ostre ]; then
-  r "cd $WEB/web && wp theme activate sousvide && wp cache flush && wp fastest-cache clear all; wp transient delete sv_nav_cats; wp rewrite flush"
+  r "cd $WEB/web && wp theme activate sousvide && wp cache flush && wp fastest-cache clear all; rm -rf wp-content/cache/wpfc-minified/* wp-content/cache/all/* wp-content/cache/wpfc-mobile-cache/*; wp transient delete sv_nav_cats; wp rewrite flush"
   echo "HOTOVO. Zkontroluj https://www.sousviderecepty.cz/  (návrat: sh docs/nasazeni/vratit.sh)"
 else
   r "cd $WEB/web && wp theme list --fields=name,status | grep -E 'sousvide|neptune'" || true

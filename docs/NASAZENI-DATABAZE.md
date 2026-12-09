@@ -38,3 +38,8 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 - `sh docs/nasazeni/vratit.sh` – okamžitý návrat ke šabloně Neptune
 - Zkouška nanečisto 9. 12. 2026 proběhla bez chyby; záloha zaloha-db-20261209-1711.sql.gz
 - **Nasazeno na ostrý web 9. 12. 2026 v 17:20** (záloha před nasazením: zaloha-db-20261209-1719.sql.gz)
+
+## Úpravy šablony po nasazení
+Po nahrání změn šablony na ostrý web vždy smazat i cache WP Fastest Cache včetně sloučených stylů
+(`wp fastest-cache clear all` je nemaže):
+`rm -rf wp-content/cache/wpfc-minified/* wp-content/cache/all/* wp-content/cache/wpfc-mobile-cache/*`

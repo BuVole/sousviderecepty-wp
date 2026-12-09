@@ -3,17 +3,22 @@ import { store, getContext, getElement } from '@wordpress/interactivity';
 
 const hover = matchMedia( '(hover: hover) and (pointer: fine)' );
 let closeTimer;
+let hoverOpenedAt = 0;
 
 store( 'sousvide/nav', {
 	actions: {
 		toggleMega() {
 			const c = getContext();
+			// Myš už panel otevřela najetím – klik ho nesmí hned zase zavřít.
+			if ( c.mega && hover.matches && Date.now() - hoverOpenedAt < 600 ) return;
 			c.mega = ! c.mega;
 		},
 		hoverOpen() {
 			if ( ! hover.matches ) return;
 			clearTimeout( closeTimer );
-			getContext().mega = true;
+			const c = getContext();
+			if ( ! c.mega ) hoverOpenedAt = Date.now();
+			c.mega = true;
 		},
 		hoverClose() {
 			if ( ! hover.matches ) return;
