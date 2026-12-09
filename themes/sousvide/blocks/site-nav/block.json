@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/site-nav",
+	"title": "Hlavička webu (logo, menu, hledání)",
+	"category": "theme",
+	"supports": { "html": false, "interactivity": true },
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}
