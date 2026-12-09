@@ -27,5 +27,5 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 - [ ] Slevový kód: Bannery → Slevový kód (kód, odkaz do obchodu, platnost)
 
 ## Obsah k doplnění
-- [ ] 32 receptů bez počtu porcí (seznam: navrh/recepty-bez-porci.md mimo repozitář)
+- [ ] 32 receptů bez počtu porcí (seznam: docs/recepty-bez-porci.md)
 - [ ] 3 chybné odkazy v obsahu (recept 6001, příspěvky 3234, 5952, 5942) – čeká na schválení
