@@ -101,3 +101,19 @@ add_filter( 'render_block_core/navigation-link', function ( $html, $block ) {
 	}
 	return $html;
 }, 10, 2 );
+
+/**
+ * Contact Form 7 + reCAPTCHA načítat jen na stránkách, kde formulář opravdu je
+ * (jinak se odznak reCAPTCHA zobrazuje na celém webu a zpomaluje ho).
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	$post     = is_singular() ? get_post() : null;
+	$has_form = $post && ( has_shortcode( $post->post_content, 'contact-form-7' ) || has_block( 'contact-form-7/contact-form-selector', $post ) );
+	if ( $has_form ) {
+		return;
+	}
+	foreach ( [ 'google-recaptcha', 'wpcf7-recaptcha', 'contact-form-7', 'swv' ] as $h ) {
+		wp_dequeue_script( $h );
+	}
+	wp_dequeue_style( 'contact-form-7' );
+}, 100 );
