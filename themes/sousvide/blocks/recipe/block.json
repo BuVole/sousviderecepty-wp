@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/recipe",
+	"title": "Recept",
+	"category": "theme",
+	"description": "Celý recept: sous vide karta, ingredience s přepočtem porcí, postup s časovači a režim vaření.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "interactivity": true },
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}

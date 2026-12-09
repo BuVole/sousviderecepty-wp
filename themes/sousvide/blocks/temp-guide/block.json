@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/temp-guide",
+	"title": "Teplotní průvodce",
+	"category": "theme",
+	"description": "Jezdec s teplotou: co se při ní děje s masem a které recepty se při ní vaří.",
+	"supports": { "html": false, "interactivity": true, "align": [ "wide" ] },
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}

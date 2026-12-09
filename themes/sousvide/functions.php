@@ -1,0 +1,90 @@
+<?php
+/**
+ * Sous vide recepty – bloková šablona.
+ *
+ * Recepty (post type osetin_recipe) a jejich pole (ACF) zakládá plugin osetin-helper.
+ * Šablona je jen čte: nic v databázi nepřepisuje, kromě pomocných skrytých polí
+ * _sv_temp_c a _sv_minutes (čísla pro filtrování), která dopočítává z původních textů.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SOUSVIDE_VERSION', '0.1.0' );
+define( 'SOUSVIDE_DIR', get_template_directory() );
+define( 'SOUSVIDE_URI', get_template_directory_uri() );
+
+require SOUSVIDE_DIR . '/inc/recipe-data.php';
+require SOUSVIDE_DIR . '/inc/schema.php';
+require SOUSVIDE_DIR . '/inc/filters.php';
+
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/global.css' );
+	add_image_size( 'sv-card', 640, 480, true );
+	add_image_size( 'sv-hero', 1600, 800, true );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	// Písma: zatím z Google Fonts. Před spuštěním na ostrém webu je stáhneme do šablony (GDPR).
+	wp_enqueue_style( 'sousvide-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Inter:wght@400;500;600;700&display=swap', [], null );
+	wp_enqueue_style( 'sousvide', SOUSVIDE_URI . '/assets/css/global.css', [], SOUSVIDE_VERSION );
+} );
+
+add_filter( 'wp_resource_hints', function ( $urls, $type ) {
+	if ( 'preconnect' === $type ) {
+		$urls[] = [ 'href' => 'https://fonts.gstatic.com', 'crossorigin' ];
+	}
+	return $urls;
+}, 10, 2 );
+
+/* Bloky šablony (dynamické, vykreslované na serveru). */
+add_action( 'init', function () {
+	foreach ( [ 'recipe', 'related', 'card', 'temp-guide', 'filters', 'categories' ] as $block ) {
+		register_block_type( SOUSVIDE_DIR . '/blocks/' . $block );
+	}
+} );
+
+/* Starý Neptune přidával recepty do hlavního výpisu; u blokové šablony řídíme výpisy přes Query Loop. */
+add_action( 'after_setup_theme', function () {
+	remove_filter( 'pre_get_posts', 'my_get_posts' );
+}, 20 );
+
+/* Archiv receptů a kategorie: 12 na stránku, i recepty v kategoriích a štítcích. */
+add_action( 'pre_get_posts', function ( WP_Query $q ) {
+	if ( is_admin() || ! $q->is_main_query() ) {
+		return;
+	}
+	if ( $q->is_category() || $q->is_tag() || $q->is_tax( [ 'recipe_feature', 'recipe_cuisine', 'recipe_ingredient' ] ) || $q->is_search() ) {
+		$q->set( 'post_type', [ 'osetin_recipe', 'post' ] );
+	}
+	if ( $q->is_post_type_archive( 'osetin_recipe' ) || $q->is_category() || $q->is_tax() ) {
+		$q->set( 'posts_per_page', 12 );
+	}
+} );
+
+/* Plynulé přechody mezi stránkami (View Transitions) a přednačítání odkazů. */
+add_action( 'wp_head', function () {
+	echo "<meta name=\"theme-color\" content=\"#fffdfa\" media=\"(prefers-color-scheme: light)\">\n";
+	echo "<meta name=\"theme-color\" content=\"#141312\" media=\"(prefers-color-scheme: dark)\">\n";
+}, 1 );
+
+add_filter( 'wp_speculation_rules_configuration', function ( $config ) {
+	if ( is_array( $config ) ) {
+		$config['mode']      = 'prerender';
+		$config['eagerness'] = 'moderate';
+	}
+	return $config;
+} );
+
+/* Přepínač světlý/tmavý režim: nastaví data-theme dřív, než se stránka vykreslí (bez probliknutí). */
+add_action( 'wp_head', function () {
+	echo "<script>try{var t=localStorage.getItem('sv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>\n";
+}, 2 );
+
+/* Název archivu receptů česky (plugin osetin-helper má anglický „Recipes“). */
+add_filter( 'post_type_archive_title', function ( $title, $post_type ) {
+	return 'osetin_recipe' === $post_type ? 'Recepty' : $title;
+}, 10, 2 );

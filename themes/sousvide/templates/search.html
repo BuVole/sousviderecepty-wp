@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","wideSize":"1200px"}} -->
+<main class="wp-block-group">
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"40px","bottom":"10px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:40px;padding-bottom:10px">
+<!-- wp:html --><nav class="sv-crumbs"><a href="/">Úvod</a> › Hledání</nav><!-- /wp:html -->
+<!-- wp:query-title {"type":"search","style":{"spacing":{"margin":{"top":"10px"}}}} /-->
+<!-- wp:search {"label":"Hledat","showLabel":false,"buttonText":"Hledat","buttonPosition":"button-inside","className":"sv-bigsearch"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"align":"wide","className":"sv-listing sv-nofilters","style":{"spacing":{"margin":{"top":"30px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide sv-listing sv-nofilters" style="margin-top:30px">
+
+<!-- wp:query {"queryId":20,"query":{"inherit":true},"className":"sv-grid"} -->
+<div class="wp-block-query sv-grid">
+<!-- wp:post-template -->
+<!-- wp:sousvide/card /-->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Předchozí"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Další"} /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph --><p>Žádný recept neodpovídá zvoleným filtrům. Zkuste některý filtr zrušit.</p><!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

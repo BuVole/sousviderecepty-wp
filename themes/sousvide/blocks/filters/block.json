@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/filters",
+	"title": "Filtry receptů",
+	"category": "theme",
+	"description": "Filtry podle suroviny, času v lázni, teploty a stravy. Funguje jako odkazy, bez JavaScriptu.",
+	"supports": { "html": false },
+	"render": "file:./render.php"
+}

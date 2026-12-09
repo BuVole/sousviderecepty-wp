@@ -1,0 +1,56 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","wideSize":"1200px"}} -->
+<main class="wp-block-group">
+
+<!-- wp:columns {"align":"wide","verticalAlignment":"center","className":"sv-home-hero","style":{"spacing":{"padding":{"top":"44px","bottom":"20px"},"blockGap":{"left":"40px"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center sv-home-hero" style="padding-top:44px;padding-bottom:20px">
+<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%">
+<!-- wp:paragraph {"className":"sv-eyebrow"} --><p class="sv-eyebrow">Přes 480 receptů · přesné teploty a časy</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"fontSize":"huge","style":{"typography":{"letterSpacing":"-0.03em","fontWeight":"750"}}} -->
+<h1 class="wp-block-heading has-huge-font-size" style="font-weight:750;letter-spacing:-0.03em">Vařte přesně.<br><em>Každý den.</em></h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
+<p class="has-muted-color has-text-color has-large-font-size">Sous vide recepty s ověřenou teplotou a časem. Od steaku za 45 minut po svíčkovou, která se vaří celý den.</p>
+<!-- /wp:paragraph -->
+<!-- wp:search {"label":"Hledat recept","showLabel":false,"placeholder":"Co dnes uvaříte? Např. kuřecí prsa","buttonText":"Hledat","buttonPosition":"button-inside","className":"sv-bigsearch"} /-->
+<!-- wp:html -->
+<div class="sv-chips" style="margin-top:18px"><a class="sv-chip" href="/?s=steak">Steak</a><a class="sv-chip" href="/?s=kuřecí+prsa">Kuřecí prsa</a><a class="sv-chip" href="/?s=losos">Losos</a><a class="sv-chip" href="/?s=žebra">Vepřová žebra</a><a class="sv-chip" href="/recipe/?cas=do-1h">Do 1 hodiny</a><a class="sv-chip" href="/category/recepty/na-gril/">Na gril</a></div>
+<!-- /wp:html -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center">
+<!-- wp:query {"queryId":10,"query":{"perPage":3,"pages":1,"postType":"osetin_recipe","order":"desc","orderBy":"date","inherit":false},"className":"sv-mosaic-q"} -->
+<div class="wp-block-query sv-mosaic-q"><!-- wp:post-template -->
+<!-- wp:sousvide/card /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"64px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="margin-top:64px">
+<!-- wp:html --><div class="sv-sechead" style="margin-bottom:22px"><h2 style="margin:0">Nejnovější recepty</h2><a href="/recipe/">Všechny recepty →</a></div><!-- /wp:html -->
+<!-- wp:query {"queryId":11,"query":{"perPage":8,"pages":1,"offset":3,"postType":"osetin_recipe","order":"desc","orderBy":"date","inherit":false},"className":"sv-grid"} -->
+<div class="wp-block-query sv-grid"><!-- wp:post-template -->
+<!-- wp:sousvide/card /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:sousvide/temp-guide {"align":"wide","style":{"spacing":{"margin":{"top":"64px"}}}} /-->
+
+<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"64px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="margin-top:64px">
+<!-- wp:heading {"style":{"spacing":{"margin":{"bottom":"22px"}}}} --><h2 class="wp-block-heading" style="margin-bottom:22px">Podle suroviny</h2><!-- /wp:heading -->
+<!-- wp:sousvide/categories /-->
+</div>
+<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

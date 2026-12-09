@@ -1,0 +1,225 @@
+/* ===== Barvy a světlý / tmavý režim ===== */
+:root{
+	--sv-bg:#fffdfa; --sv-surface:#ffffff; --sv-soft:#f5f2ec; --sv-soft2:#ece7de;
+	--sv-ink:#1b1a18; --sv-muted:#6c6963; --sv-line:#e6e1d8;
+	--sv-accent:#c4472c; --sv-accent-ink:#ffffff; --sv-accent-soft:#fbece6;
+	--sv-water:#176b87; --sv-water-ink:#ffffff; --sv-water-soft:#e5f2f6;
+	--sv-radius:16px; --sv-shadow:0 12px 40px rgba(30,20,10,.08);
+	color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+	--sv-bg:#141312; --sv-surface:#1c1b19; --sv-soft:#23211f; --sv-soft2:#2c2a27;
+	--sv-ink:#f2efe9; --sv-muted:#a8a39b; --sv-line:#33302c;
+	--sv-accent:#ec7a5e; --sv-accent-ink:#1b1a18; --sv-accent-soft:#3a2620;
+	--sv-water:#6cc3df; --sv-water-ink:#0d2a33; --sv-water-soft:#16313a; --sv-shadow:0 12px 40px rgba(0,0,0,.4);
+	color-scheme:dark}}
+:root[data-theme=dark]{
+	--sv-bg:#141312; --sv-surface:#1c1b19; --sv-soft:#23211f; --sv-soft2:#2c2a27;
+	--sv-ink:#f2efe9; --sv-muted:#a8a39b; --sv-line:#33302c;
+	--sv-accent:#ec7a5e; --sv-accent-ink:#1b1a18; --sv-accent-soft:#3a2620;
+	--sv-water:#6cc3df; --sv-water-ink:#0d2a33; --sv-water-soft:#16313a; --sv-shadow:0 12px 40px rgba(0,0,0,.4);
+	color-scheme:dark}
+
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{-webkit-font-smoothing:antialiased}
+img{height:auto}
+:where(a){text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--sv-accent);outline-offset:2px}
+.sv-eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--sv-accent);margin:0}
+.sv-muted{color:var(--sv-muted)}
+
+/* ===== Tlačítka a čipy ===== */
+.sv-btn,.wp-block-button.is-style-ghost .wp-block-button__link{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:.7rem 1.25rem;font:600 .95rem/1.2 var(--wp--preset--font-family--body);background:var(--sv-accent);color:var(--sv-accent-ink);text-decoration:none;cursor:pointer}
+.sv-btn--ghost,.wp-block-button.is-style-ghost .wp-block-button__link{background:var(--sv-soft);color:var(--sv-ink)}
+.sv-btn--water{background:var(--sv-water);color:var(--sv-water-ink)}
+.sv-btn:hover{filter:brightness(.95)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.sv-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sv-line);background:var(--sv-surface);color:var(--sv-ink);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;cursor:pointer}
+.sv-chip:hover{border-color:var(--sv-muted);color:var(--sv-ink)}
+.sv-chip[aria-pressed=true],.sv-chip[aria-current]{background:var(--sv-ink);color:var(--sv-bg);border-color:var(--sv-ink)}
+
+/* ===== Hlavička ===== */
+.sv-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sv-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--sv-line)}
+.admin-bar .sv-header{top:32px}
+@media (max-width:782px){.admin-bar .sv-header{top:0}}
+.sv-logo{font-family:var(--wp--preset--font-family--display);font-weight:750;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--sv-ink)!important;white-space:nowrap}
+.sv-logo i{width:30px;height:30px;border-radius:9px;background:var(--sv-water);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-family:var(--wp--preset--font-family--body);font-weight:700}
+.sv-logo span{color:var(--sv-accent)}
+.sv-header .wp-block-navigation a{padding:8px 12px;border-radius:999px;color:var(--sv-muted)}
+.sv-header .wp-block-navigation a:hover,.sv-header .wp-block-navigation .current-menu-item>a{color:var(--sv-ink);background:var(--sv-soft)}
+.sv-header .wp-block-search__inside-wrapper{background:var(--sv-soft);border:0;border-radius:999px;padding:2px 4px 2px 14px}
+.sv-header .wp-block-search__input{background:none;border:0;font-size:14px;color:var(--sv-ink);min-width:190px}
+.sv-header .wp-block-search__button{background:none;color:var(--sv-muted);padding:6px 10px}
+.sv-theme-toggle{width:40px;height:40px;border-radius:50%;border:0;background:var(--sv-soft);color:var(--sv-ink);display:grid;place-items:center;cursor:pointer;font-size:16px}
+@media (max-width:900px){.sv-header .wp-block-search{display:none}}
+
+/* ===== Karta receptu ===== */
+.sv-grid .wp-block-post-template,.sv-grid.wp-block-post-template{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;padding:0;margin:0}
+.sv-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--sv-ink)!important}
+.sv-card .ph{position:relative;aspect-ratio:4/3;border-radius:var(--sv-radius);overflow:hidden;background:var(--sv-soft)}
+.sv-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sv-card:hover .ph img{transform:scale(1.04)}
+.sv-card b{font-family:var(--wp--preset--font-family--display);font-size:19px;font-weight:650;line-height:1.2}
+.sv-card small{font-size:13px;color:var(--sv-muted);margin-top:-4px}
+.sv-badges{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.sv-badge{background:rgba(255,255,255,.94);color:#1b1a18;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.sv-badge--t{background:var(--sv-water);color:#fff}
+.sv-grid .wp-block-post{list-style:none}
+
+/* ===== Sekce ===== */
+.sv-sechead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sv-sechead a{font-weight:600;white-space:nowrap;text-decoration:none}
+
+/* ===== Úvod ===== */
+.sv-home-hero h1 em{font-style:italic;color:var(--sv-accent);font-weight:500}
+.sv-bigsearch .wp-block-search__inside-wrapper{background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--sv-shadow);max-width:540px}
+.sv-bigsearch .wp-block-search__input{border:0;background:none;font-size:17px;color:var(--sv-ink)}
+.sv-bigsearch .wp-block-search__button{border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font-weight:600;padding:10px 20px;margin:0}
+.sv-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.sv-mosaic a{border-radius:var(--sv-radius);overflow:hidden;position:relative;display:block}
+.sv-mosaic a:first-child{grid-row:span 2}
+.sv-mosaic img{width:100%;height:100%;object-fit:cover}
+.sv-mosaic span{position:absolute;left:12px;bottom:12px;right:12px;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+@media (max-width:781px){.sv-mosaic{grid-template-rows:150px 150px}}
+
+/* ===== Teplotní průvodce ===== */
+.sv-guide{background:var(--sv-water-soft);border-radius:24px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center}
+.sv-guide h2{margin:8px 0 12px}
+.sv-guide p{color:var(--sv-muted)}
+.sv-dial{background:var(--sv-surface);border-radius:var(--sv-radius);padding:24px;box-shadow:var(--sv-shadow)}
+.sv-dial-val{font-family:var(--wp--preset--font-family--display);font-size:56px;font-weight:750;color:var(--sv-water);line-height:1}
+.sv-dial input[type=range]{width:100%;accent-color:var(--sv-water);margin:18px 0 8px}
+.sv-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--sv-muted);gap:6px}
+.sv-dial-what{margin-top:14px;font-size:15px;min-height:72px}
+.sv-dial-what a{color:var(--sv-water)}
+@media (max-width:800px){.sv-guide{grid-template-columns:1fr}}
+
+/* ===== Kategorie (dlaždice) ===== */
+.sv-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sv-cat{background:var(--sv-soft);border-radius:var(--sv-radius);padding:18px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--sv-ink)!important;transition:background .2s}
+.sv-cat:hover{background:var(--sv-soft2)}
+.sv-cat b{font-size:28px;line-height:1.2}
+.sv-cat span{font-weight:600}
+.sv-cat small{color:var(--sv-muted)}
+
+/* ===== Výpis s filtry ===== */
+.sv-listing{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.sv-filters{position:sticky;top:90px;display:flex;flex-direction:column;gap:24px}
+.sv-filters h4{margin:0 0 10px;font:600 12.5px/1.2 var(--wp--preset--font-family--body);text-transform:uppercase;letter-spacing:.08em;color:var(--sv-muted)}
+.sv-filters input[type=range]{width:100%;accent-color:var(--sv-water)}
+.sv-filters .sv-reset{font-size:14px;font-weight:600}
+.sv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--sv-muted);margin-bottom:20px}
+.sv-toolbar select{font:inherit;border:1px solid var(--sv-line);border-radius:999px;padding:7px 12px;background:var(--sv-surface);color:var(--sv-ink)}
+@media (max-width:900px){.sv-listing{grid-template-columns:1fr}.sv-filters{position:static}}
+.wp-block-query-pagination{gap:8px;margin-top:36px;font-weight:600}
+.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{padding:6px 12px;border-radius:999px;text-decoration:none}
+.wp-block-query-pagination .current{background:var(--sv-ink);color:var(--sv-bg)}
+
+/* ===== Recept ===== */
+.sv-crumbs{font-size:13px;color:var(--sv-muted)}
+.sv-crumbs a{color:inherit;text-decoration:none}
+.sv-r-sub{font-size:clamp(17px,2vw,20px);color:var(--sv-muted);max-width:760px}
+.sv-r-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sv-r-hero{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:var(--sv-soft)}
+.sv-r-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.sv-svcard{display:grid;grid-template-columns:1.2fr 1.2fr repeat(4,1fr);margin:-48px 24px 0;position:relative;background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:var(--sv-radius);box-shadow:var(--sv-shadow);overflow:hidden}
+.sv-svcard>div{padding:18px;border-left:1px solid var(--sv-line)}
+.sv-svcard>div:first-child{border-left:0}
+.sv-svcard small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--sv-muted)}
+.sv-svcard b{font-size:18px;font-weight:650}
+.sv-svcard .w{background:var(--sv-water-soft)}
+.sv-svcard .w b{color:var(--sv-water);font-size:28px;font-family:var(--wp--preset--font-family--display)}
+@media (max-width:900px){.sv-svcard{grid-template-columns:1fr 1fr 1fr;margin:-30px 8px 0}.sv-svcard>div:nth-child(4){border-left:0}.sv-svcard>div:nth-child(n+4){border-top:1px solid var(--sv-line)}}
+@media (max-width:520px){.sv-svcard{grid-template-columns:1fr 1fr}.sv-svcard>div{border-left:0!important;border-top:1px solid var(--sv-line)}.sv-svcard>div:nth-child(-n+2){border-top:0}.sv-svcard>div:nth-child(even){border-left:1px solid var(--sv-line)!important}}
+.sv-intro{display:grid;grid-template-columns:1fr 300px;gap:48px;margin-top:44px}
+.sv-intro .sv-quick{font-size:18px}
+.sv-intro .sv-quick p:first-child{margin-top:0}
+.sv-why{background:var(--sv-soft);border-radius:var(--sv-radius);padding:20px;font-size:14.5px}
+.sv-why b{display:block;margin-bottom:6px}
+.sv-why ul{margin:0;padding-left:18px}
+@media (max-width:900px){.sv-intro{grid-template-columns:1fr}}
+.sv-r-body{display:grid;grid-template-columns:360px 1fr;gap:56px;margin:50px 0 30px;align-items:start}
+.sv-ing{position:sticky;top:90px;background:var(--sv-soft);border-radius:var(--sv-radius);padding:24px}
+.sv-ing h2,.sv-steps h2,.sv-nut h2{font-size:28px;margin:0 0 14px}
+.sv-servings{display:flex;align-items:center;justify-content:space-between;background:var(--sv-surface);border-radius:999px;padding:6px;margin-bottom:14px}
+.sv-servings button{width:34px;height:34px;border-radius:50%;border:0;background:var(--sv-soft);color:var(--sv-ink);font-size:18px;font-weight:600;cursor:pointer}
+.sv-servings span{font-weight:600}
+.sv-ing ul{list-style:none;margin:0;padding:0}
+.sv-ing li{border-bottom:1px solid var(--sv-line);padding:9px 0;font-size:15px}
+.sv-ing li:last-child{border-bottom:0}
+.sv-ing li.sep{font-weight:700;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;color:var(--sv-accent);border:0;padding:18px 0 2px}
+.sv-ing li.sep:first-child{padding-top:4px}
+.sv-ing label{display:flex;gap:10px;cursor:pointer;align-items:baseline}
+.sv-ing input{accent-color:var(--sv-accent);transform:translateY(2px)}
+.sv-ing .amt{min-width:78px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sv-ing .note{display:block;color:var(--sv-muted);font-size:13px}
+.sv-ing input:checked~span{opacity:.4;text-decoration:line-through}
+.sv-ing .sv-btn{width:100%;justify-content:center;margin-top:16px}
+.sv-steps ol{list-style:none;margin:0;padding:0}
+.sv-steps>ol>li{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:0 0 30px;position:relative}
+.sv-steps>ol>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:6px;width:2px;background:var(--sv-line)}
+.sv-num{width:44px;height:44px;border-radius:50%;background:var(--sv-accent-soft);color:var(--sv-accent);display:grid;place-items:center;font-weight:700;position:relative}
+.sv-steps li.is-sv .sv-num{background:var(--sv-water);color:#fff}
+.sv-steps h3{font-family:var(--wp--preset--font-family--body);font-size:19px;font-weight:650;letter-spacing:0;margin:9px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sv-timer{font:600 13px/1.4 var(--wp--preset--font-family--body);border:1px solid var(--sv-line);background:var(--sv-surface);color:var(--sv-ink);border-radius:999px;padding:3px 11px;cursor:pointer;font-variant-numeric:tabular-nums}
+.sv-timer.is-running{border-color:var(--sv-water);color:var(--sv-water)}
+.sv-steps p{margin:0 0 8px}
+.sv-steps mark{background:var(--sv-water-soft);color:var(--sv-water);font-weight:600;border-radius:6px;padding:0 4px}
+.sv-step-imgs{display:flex;gap:10px;margin-top:10px;overflow-x:auto}
+.sv-step-imgs img{width:180px;height:130px;object-fit:cover;border-radius:12px;flex:none}
+@media (max-width:900px){.sv-r-body{grid-template-columns:1fr}.sv-ing{position:static}}
+.sv-nut dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:0}
+.sv-nut dl>div{background:var(--sv-soft);border-radius:12px;padding:12px 14px}
+.sv-nut dt{font-size:12px;color:var(--sv-muted);text-transform:uppercase;letter-spacing:.06em}
+.sv-nut dd{margin:0;font-weight:650;font-size:18px}
+.sv-jump{position:fixed;left:18px;bottom:18px;z-index:15;box-shadow:var(--sv-shadow)}
+.sv-jump[hidden]{display:none}
+
+/* Režim vaření */
+.sv-cook{position:fixed;inset:0;z-index:100000;background:var(--sv-bg);color:var(--sv-ink);display:flex;flex-direction:column}
+.sv-cook[hidden]{display:none}
+.sv-cook-top,.sv-cook-bot{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;gap:10px}
+.sv-cook-top{border-bottom:1px solid var(--sv-line)}
+.sv-cook-bot{border-top:1px solid var(--sv-line)}
+.sv-cook-top small{color:var(--sv-muted)}
+.sv-cook-main{flex:1;display:grid;place-items:center;padding:24px;overflow:auto}
+.sv-cook-step{max-width:780px;text-align:center}
+.sv-cook-step h2{font-size:clamp(30px,5vw,52px);margin:12px 0 18px}
+.sv-cook-step p{font-size:clamp(19px,2.4vw,26px);line-height:1.5;margin:0}
+.sv-cook-step[hidden]{display:none}
+.sv-dots{display:flex;gap:6px}
+.sv-dots i{width:8px;height:8px;border-radius:50%;background:var(--sv-line)}
+.sv-dots i.on{background:var(--sv-accent)}
+
+/* Související */
+.sv-related{border-top:1px solid var(--sv-line);padding-top:50px}
+.sv-rtabs{display:flex;gap:8px;margin:0 0 22px;overflow-x:auto;padding-bottom:4px}
+.sv-rpanel[hidden]{display:none}
+.sv-rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 20px}
+
+/* ===== Patička ===== */
+.sv-footer{background:var(--sv-soft);color:var(--sv-muted);font-size:14px}
+.sv-footer a{color:var(--sv-muted);text-decoration:none}
+.sv-footer a:hover{color:var(--sv-ink)}
+.sv-footer h4{color:var(--sv-ink);font:600 14px/1.4 var(--wp--preset--font-family--body);margin:0 0 8px}
+
+/* Běžné články (staré příspěvky) */
+.sv-prose{font-size:18px}
+.sv-prose img{border-radius:12px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*){animation:none!important}}
+@media print{.sv-header,.sv-footer,.sv-jump,.sv-r-actions,.sv-related,.sv-servings,.sv-ing .sv-btn,.sv-why,.sv-cook{display:none!important}.sv-r-body{grid-template-columns:1fr}.sv-ing{position:static;background:none}.sv-svcard{margin:10px 0;box-shadow:none}}
+
+/* Mozaika na úvodu */
+.sv-mosaic-q .wp-block-post-template{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:14px;margin:0;padding:0;list-style:none}
+.sv-mosaic-q .wp-block-post:first-child{grid-row:span 2}
+.sv-mosaic-q .sv-card{position:relative;height:100%;gap:0}
+.sv-mosaic-q .sv-card .ph{aspect-ratio:auto;height:100%}
+.sv-mosaic-q .sv-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
+.sv-mosaic-q .sv-card b{position:absolute;left:14px;right:14px;bottom:44px;color:#fff;font-size:17px;z-index:2}
+.sv-mosaic-q .sv-card small{display:none}
+.sv-mosaic-q .sv-badges{z-index:2}
+@media (max-width:781px){.sv-mosaic-q .wp-block-post-template{grid-template-rows:150px 150px}}
+.sv-nofilters{grid-template-columns:1fr}
+.sv-listing>.wp-block-query{margin:0}

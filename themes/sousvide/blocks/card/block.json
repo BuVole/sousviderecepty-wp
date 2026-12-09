@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/card",
+	"title": "Karta receptu",
+	"category": "theme",
+	"description": "Fotka, teplota, čas a název receptu. Používá se uvnitř Query Loop.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false },
+	"render": "file:./render.php"
+}
