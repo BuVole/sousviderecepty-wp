@@ -487,7 +487,7 @@ img{height:auto}
 .sv-author-box-name{font:650 22px/1.2 var(--wp--preset--font-family--display);color:var(--sv-ink);text-decoration:none}
 .sv-author-box-job{display:block;color:var(--sv-accent);font-weight:600;font-size:14px;margin-top:2px}
 .sv-author-box p{margin:8px 0 0;font-size:15px}
-.sv-author-box-more{display:inline-block;margin-top:10px;font-weight:700;color:var(--sv-accent);text-decoration:none}
+.sv-author-box-more{display:table;margin-top:10px;font-weight:700;color:var(--sv-accent);text-decoration:none}
 .sv-r-by{margin:12px 0 0}
 .sv-r-by a{display:inline-flex;align-items:center;gap:9px;color:var(--sv-muted);text-decoration:none;font-size:15px}
 .sv-r-by b{color:var(--sv-ink)}

@@ -14,6 +14,6 @@ $label = 'osetin_recipe' === $post->post_type ? 'Recept připravil(a)' : 'Člán
 		<a class="sv-author-box-name" href="<?php echo esc_url( $a['url'] ); ?>" rel="author"><?php echo esc_html( $a['name'] ); ?></a>
 		<?php if ( $a['job'] ) : ?><span class="sv-author-box-job"><?php echo esc_html( $a['job'] ); ?></span><?php endif; ?>
 		<?php if ( $a['short'] ) : ?><p><?php echo esc_html( $a['short'] ); ?></p><?php endif; ?>
-		<a class="sv-author-box-more" href="<?php echo esc_url( $a['url'] ); ?>">Další <?php echo $a['recipes'] ? 'recepty' : 'články'; ?> autora →</a>
+		<a class="sv-author-box-more" href="<?php echo esc_url( $a['url'] ); ?>">Více od autora →</a>
 	</div>
 </aside>
