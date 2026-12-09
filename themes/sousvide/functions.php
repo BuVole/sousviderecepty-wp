@@ -137,6 +137,11 @@ add_action( 'template_redirect', function () {
 		'contact-us'                       => '/kontakt/',
 		'about-us'                         => '/o-nas/',
 		'our-authors'                      => '/o-nas/',
+		// Kategorie zrušené při úklidu 9. 12. 2026 (duplicity).
+		'category/kureci'                  => '/category/recepty/drubez/',
+		'category/nezarazene/kureci-nezarazene' => '/category/recepty/drubez/',
+		'category/veprove'                 => '/category/recepty/veprove-maso/',
+		'category/uncategorized'           => '/recipe/',
 	];
 	$slug = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	if ( isset( $map[ $slug ] ) ) {
