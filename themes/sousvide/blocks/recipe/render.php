@@ -49,7 +49,7 @@ $context = [
 			<?php if ( $main ) : ?> › <a href="<?php echo esc_url( get_term_link( $main ) ); ?>"><?php echo esc_html( $main->name ); ?></a><?php endif; ?>
 			<?php if ( $cuis && ! is_wp_error( $cuis ) ) : ?> › <a href="<?php echo esc_url( get_term_link( $cuis[0] ) ); ?>"><?php echo esc_html( $cuis[0]->name ); ?> kuchyně</a><?php endif; ?>
 		</nav>
-		<h1 class="sv-r-title" style="margin:14px 0 0;max-width:920px"><?php echo esc_html( $title ); ?></h1>
+		<h1 class="sv-r-title"><?php echo esc_html( $title ); ?></h1>
 		<?php if ( $r['sub_title'] ) : ?><p class="sv-r-sub"><?php echo esc_html( $r['sub_title'] ); ?></p><?php endif; ?>
 		<div class="sv-r-actions">
 			<a class="sv-btn" href="#postup">↓ Přejít na recept</a>

@@ -465,3 +465,7 @@ img{height:auto}
 }
 @media print{.sv-promo-tab,.sv-promo{display:none}}
 .sv-promo-tab[aria-expanded=true]{opacity:0;pointer-events:none}
+/* Nadpis receptu: širší, vyvážené zalomení, místo pod nadpisem */
+.sv-r-title{margin:14px 0 0;max-width:1100px;text-wrap:balance;line-height:1.08}
+.sv-r-sub{margin:12px 0 0}
+.sv-r-actions{margin-top:22px}
