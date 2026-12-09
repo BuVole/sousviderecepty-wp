@@ -497,3 +497,23 @@ img{height:auto}
 .sv-byline .wp-block-post-author__avatar img{border-radius:50%}
 .sv-byline .wp-block-post-author__name{font-weight:600}
 .sv-byline .wp-block-post-author__content{display:flex}
+
+/* ===== O nás: redakce ===== */
+.sv-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.sv-team-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px;border-radius:var(--sv-radius);background:var(--sv-soft);color:var(--sv-ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.sv-team-card:hover{transform:translateY(-3px);box-shadow:var(--sv-shadow)}
+.sv-team-card img{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:14px}
+.sv-team-card b{font:650 20px/1.2 var(--wp--preset--font-family--display)}
+.sv-team-job{color:var(--sv-accent);font-weight:600;font-size:14px;margin-top:4px}
+.sv-team-card p{font-size:14px;margin:10px 0 0;color:var(--sv-muted)}
+.sv-team-card small{margin-top:auto;padding-top:12px;color:var(--sv-muted);font-size:13px}
+.sv-about-contact{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:64px;padding:30px 34px;border-radius:var(--sv-radius);background:var(--sv-accent-soft)}
+.sv-about-contact h2{margin:0 0 4px}.sv-about-contact p{margin:0}
+.sv-footer-copy{margin-top:18px;color:var(--sv-muted);font-size:14px}
+.sv-fb{flex:none}
+.sv-menu-fb{color:#1877f2}
+.sv-menu-fb:hover{background:#e7f0fe}
+:root[data-theme=dark] .sv-menu-fb{color:#6aa8ff}
+:root[data-theme=dark] .sv-menu-fb:hover{background:#1b2a3f}
+.sv-drawer-fb{display:flex!important;align-items:center;gap:8px;margin-top:14px!important;color:#1877f2!important}
+@media (max-width:1060px) and (min-width:782px){.sv-menu-fb{font-size:0;gap:0;padding:9px 11px}.sv-menu-fb .sv-fb{width:18px;height:18px}}

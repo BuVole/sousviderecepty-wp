@@ -26,6 +26,9 @@ function sousvide_author_fields( WP_User $user ): void {
 			<textarea id="sv-short" name="sv_short" rows="2" class="large-text" placeholder="1–2 věty pod recepty a články"><?php echo esc_textarea( get_user_meta( $user->ID, 'sv_short', true ) ); ?></textarea>
 			<p class="description">Delší bio pište do pole „Biografické údaje“ výše – zobrazí se na stránce autora.</p>
 		</td></tr>
+		<tr><th>Stránka O nás</th><td>
+			<label><input type="checkbox" name="sv_hide_team" value="1" <?php checked( (bool) get_user_meta( $user->ID, 'sv_hide_team', true ) ); ?>> Nezobrazovat v redakci na stránce O nás</label>
+		</td></tr>
 	</table>
 	<script>
 	jQuery(function($){
@@ -50,6 +53,7 @@ function sousvide_author_save( int $user_id ): void {
 	check_admin_referer( 'update-user_' . $user_id );
 	update_user_meta( $user_id, 'sv_avatar', absint( $_POST['sv_avatar'] ?? 0 ) ?: '' );
 	update_user_meta( $user_id, 'sv_job', sanitize_text_field( wp_unslash( $_POST['sv_job'] ?? '' ) ) );
+	update_user_meta( $user_id, 'sv_hide_team', empty( $_POST['sv_hide_team'] ) ? '' : '1' );
 	update_user_meta( $user_id, 'sv_short', sanitize_textarea_field( wp_unslash( $_POST['sv_short'] ?? '' ) ) );
 }
 add_action( 'personal_options_update', 'sousvide_author_save' );

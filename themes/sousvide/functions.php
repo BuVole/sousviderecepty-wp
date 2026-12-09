@@ -45,7 +45,7 @@ add_action( 'wp_head', function () {
 
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
-	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner', 'site-nav', 'author', 'author-box' ] as $block ) {
+	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner', 'site-nav', 'author', 'author-box', 'team' ] as $block ) {
 		register_block_type( SOUSVIDE_DIR . '/blocks/' . $block );
 	}
 } );

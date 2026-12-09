@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/team",
+	"title": "Redakce (autoři webu)",
+	"category": "theme",
+	"description": "Autoři, kteří mají na webu recepty nebo články. Skrytí: v profilu uživatele.",
+	"supports": { "html": false, "align": [ "wide" ] },
+	"render": "file:./render.php"
+}
