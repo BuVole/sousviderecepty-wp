@@ -377,3 +377,9 @@ img{height:auto}
 .sv-nav .sv-seg.is-current:not(.sv-seg--head){background:none!important}
 .sv-nav .sv-seg--last{margin-right:10px!important}
 }
+/* Bannery jen jako obrázek */
+.sv-ad-card,.sv-ad-box{display:block;position:relative;border-radius:var(--sv-radius);overflow:hidden;background:var(--sv-soft);box-shadow:var(--sv-shadow)}
+.sv-ad-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.sv-ad-card:hover img{transform:scale(1.03)}
+.sv-ad-box{margin-top:22px}
+.sv-ad-box img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;transition:transform .5s}

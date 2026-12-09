@@ -65,8 +65,6 @@ function sousvide_banner_meta( int $id ): array {
 		'from'     => (string) get_post_meta( $id, '_sv_from', true ),
 		'to'       => (string) get_post_meta( $id, '_sv_to', true ),
 		'label'    => (string) get_post_meta( $id, '_sv_label', true ),
-		'cta'      => (string) get_post_meta( $id, '_sv_cta', true ),
-		'text'     => (string) get_post_meta( $id, '_sv_text', true ),
 		'mobile'   => (int) get_post_meta( $id, '_sv_mobile_image', true ),
 		'weight'   => max( 1, (int) get_post_meta( $id, '_sv_weight', true ) ?: 1 ),
 		'clicks'   => (int) get_post_meta( $id, '_sv_clicks', true ),
@@ -130,11 +128,6 @@ function sousvide_banner_metabox( WP_Post $post ): void {
 			<p class="description">Nic nezaškrtnuto = všude. Zaškrtnuté = jen ve výpisu těchto kategorií a u receptů z nich (např. banner na nože jen u masa).</p></td></tr>
 		<tr><th>Platnost</th><td>od <input type="date" name="sv_from" value="<?php echo esc_attr( $m['from'] ); ?>"> do <input type="date" name="sv_to" value="<?php echo esc_attr( $m['to'] ); ?>">
 			<p class="description">Nepovinné. Mimo toto období se banner nezobrazí.</p></td></tr>
-		<tr><th><label for="sv_text">Krátký text</label></th>
-			<td><input type="text" id="sv_text" name="sv_text" value="<?php echo esc_attr( $m['text'] ); ?>" class="large-text" placeholder="Např. Vakuovačka se slevou 20 % s kódem SOUSVIDE">
-			<p class="description">U karty se zobrazí pod obrázkem místo názvu receptu. Nepovinné – jinak se použije název banneru.</p></td></tr>
-		<tr><th><label for="sv_cta">Text tlačítka</label></th>
-			<td><input type="text" id="sv_cta" name="sv_cta" value="<?php echo esc_attr( $m['cta'] ); ?>" placeholder="Zobrazit nabídku"></td></tr>
 		<tr><th><label for="sv_label">Štítek</label></th>
 			<td><input type="text" id="sv_label" name="sv_label" value="<?php echo esc_attr( $m['label'] ); ?>" placeholder="Partner">
 			<p class="description">Zobrazí se v rohu banneru. Reklamu je potřeba označit (např. „Partner“, „Reklama“, „Doporučujeme“).</p></td></tr>
@@ -184,8 +177,6 @@ add_action( 'save_post_sv_banner', function ( int $id ) {
 	update_post_meta( $id, '_sv_cats', array_map( 'intval', (array) ( $_POST['sv_cats'] ?? [] ) ) );
 	update_post_meta( $id, '_sv_from', $date( $_POST['sv_from'] ?? '' ) );
 	update_post_meta( $id, '_sv_to', $date( $_POST['sv_to'] ?? '' ) );
-	update_post_meta( $id, '_sv_text', sanitize_text_field( wp_unslash( $_POST['sv_text'] ?? '' ) ) );
-	update_post_meta( $id, '_sv_cta', sanitize_text_field( wp_unslash( $_POST['sv_cta'] ?? '' ) ) );
 	update_post_meta( $id, '_sv_label', sanitize_text_field( wp_unslash( $_POST['sv_label'] ?? '' ) ) );
 	update_post_meta( $id, '_sv_mobile_image', (int) ( $_POST['sv_mobile_image'] ?? 0 ) );
 	update_post_meta( $id, '_sv_weight', max( 1, min( 10, (int) ( $_POST['sv_weight'] ?? 1 ) ) ) );
@@ -286,10 +277,8 @@ function sousvide_banner_link( int $id ): string {
 function sousvide_banner_html( int $id, string $tag = 'div' ): string {
 	$m     = sousvide_banner_meta( $id );
 	$title = get_the_title( $id );
-	$text  = $m['text'] ?: $title;
 	$attrs = 'href="' . esc_url( sousvide_banner_link( $id ) ) . '" target="_blank" rel="sponsored noopener nofollow"';
 	$label = '<span class="sv-ad-label">' . esc_html( $m['label'] ) . '</span>';
-	$cta   = $m['cta'] ? '<span class="sv-ad-cta">' . esc_html( $m['cta'] ) . ' →</span>' : '';
 
 	switch ( $m['format'] ) {
 		case 'wide':
@@ -301,12 +290,10 @@ function sousvide_banner_html( int $id, string $tag = 'div' ): string {
 			$inner = '<a class="sv-ad-wide" ' . $attrs . '>' . $img . $label . '</a>';
 			break;
 		case 'box':
-			$inner = '<a class="sv-ad-box" ' . $attrs . '><span class="ph">' . get_the_post_thumbnail( $id, 'large', [ 'alt' => esc_attr( $title ), 'loading' => 'lazy', 'sizes' => '360px' ] ) . $label . '</span>'
-				. ( $m['text'] ? '<span class="sv-ad-text">' . esc_html( $m['text'] ) . '</span>' : '' ) . $cta . '</a>';
+			$inner = '<a class="sv-ad-box" ' . $attrs . '>' . get_the_post_thumbnail( $id, 'large', [ 'alt' => esc_attr( $title ), 'loading' => 'lazy', 'sizes' => '360px' ] ) . $label . '</a>';
 			break;
 		default: // card
-			$inner = '<a class="sv-card sv-ad-card" ' . $attrs . '><span class="ph">' . get_the_post_thumbnail( $id, 'sv-card', [ 'alt' => esc_attr( $title ), 'loading' => 'lazy', 'sizes' => '(max-width: 600px) 100vw, 320px' ] ) . $label . '</span>'
-				. '<b>' . esc_html( $text ) . '</b>' . ( $cta ?: '<small>' . esc_html( $title ) . '</small>' ) . '</a>';
+			$inner = '<a class="sv-ad-card" ' . $attrs . '>' . get_the_post_thumbnail( $id, 'sv-card', [ 'alt' => esc_attr( $title ), 'loading' => 'lazy', 'sizes' => '(max-width: 600px) 100vw, 320px' ] ) . $label . '</a>';
 	}
 	return sprintf( '<%1$s class="sv-ad sv-ad--%2$s%3$s" data-banner="%4$d">%5$s</%1$s>', $tag, esc_attr( $m['format'] ), 'li' === $tag ? ' wp-block-post' : '', $id, $inner );
 }
