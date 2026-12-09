@@ -71,7 +71,7 @@ $logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.webp' ) 
 		<form class="sv-hsearch" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="sv-q">Hledat</label>
 			<input id="sv-q" type="search" name="s" placeholder="Hledat recept…" value="<?php echo esc_attr( get_search_query() ); ?>">
-			<button type="submit" aria-label="Hledat">⌕</button>
+			<button type="submit" aria-label="Hledat" data-wp-on--click="actions.searchBtn">⌕</button>
 		</form>
 		<button class="sv-theme-toggle" type="button" aria-label="Přepnout světlý / tmavý režim" data-wp-on--click="actions.toggleTheme">◐</button>
 		<button class="sv-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sv-drawer" data-wp-bind--aria-expanded="context.drawer" data-wp-on--click="actions.toggleDrawer"><span></span></button>

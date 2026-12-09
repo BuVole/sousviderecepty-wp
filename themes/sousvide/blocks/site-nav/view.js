@@ -25,6 +25,14 @@ store( 'sousvide/nav', {
 			const c = getContext();
 			closeTimer = setTimeout( () => ( c.mega = false ), 180 );
 		},
+		searchBtn( e ) {
+			// Prázdné pole: tlačítko lupy jen otevře/zaměří hledání, neodesílá.
+			const i = e.target.closest( 'form' ).querySelector( 'input' );
+			if ( ! i.value.trim() ) {
+				e.preventDefault();
+				i.focus();
+			}
+		},
 		toggleDrawer() {
 			const c = getContext();
 			c.drawer = ! c.drawer;
