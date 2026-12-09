@@ -21,6 +21,7 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 ## Autoři (Uživatelé → profil)
 - [ ] Skutečné jméno pro „ladyambientte“ a „Damiján“ + „Zobrazovat jméno“
 - [ ] Fotka, specializace, krátké představení, bio, sociální sítě (pole Yoast)
+  Na testovacím webu jsou vyplněné u uživatelů 1, 3, 27, 28, 29, 30, 32, 33, 35 (avatary s iniciálami) – přenést skriptem (meta sv_avatar, sv_job, sv_short, description) a avatary nahrát do médií
 
 ## Nastavení šablony
 - [ ] Bannery: nahrát skutečné bannery (Bannery → Přidat). Testovací bannery na testovacím webu: 6023, 6025, 6028
@@ -28,4 +29,4 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 
 ## Obsah k doplnění
 - [ ] 32 receptů bez počtu porcí (seznam: docs/recepty-bez-porci.md)
-- [ ] 3 chybné odkazy v obsahu (recept 6001, příspěvky 3234, 5952, 5942) – čeká na schválení
+- [x] 4 chybné odkazy v obsahu (recept 6001, příspěvky 3234, 5952, 5942) – opraveno na ostrém webu 9. 12. 2026
