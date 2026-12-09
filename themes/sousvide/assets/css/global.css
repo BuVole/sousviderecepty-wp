@@ -383,3 +383,5 @@ img{height:auto}
 .sv-ad-card:hover img{transform:scale(1.03)}
 .sv-ad-box{margin-top:22px}
 .sv-ad-box img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;transition:transform .5s}
+/* Široký banner přes celý řádek: mřížka dorovná případnou mezeru dalšími recepty */
+.sv-grid .wp-block-post-template{grid-auto-flow:row dense}

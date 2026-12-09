@@ -345,6 +345,12 @@ add_filter( 'render_block_core/query', function ( $html, $block ) {
 	// Rozdělíme výpis za koncem každé položky </li> a vložíme bannery na jejich pozice.
 	$parts = preg_split( '#(</li>)#', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$items = (int) floor( count( $parts ) / 2 );
+	// Karta zabere jedno místo v mřížce – poslední recept odebereme, ať nezačíná nový neúplný řádek.
+	$has_card = in_array( 'card', array_map( fn( $x ) => sousvide_banner_meta( $x[1] )['format'], $ins ), true );
+	if ( $has_card && $items > 1 ) {
+		array_splice( $parts, ( $items - 1 ) * 2, 2 );
+		$items--;
+	}
 	usort( $ins, fn( $a, $b ) => $b[0] <=> $a[0] ); // odzadu, ať se nemění indexy
 	foreach ( $ins as [ $pos, $id ] ) {
 		$pos = min( $pos, $items ); // ve krátkém výpisu banner na konec
