@@ -279,3 +279,9 @@ img{height:auto}
 .sv-nav .wp-block-navigation-item__content{white-space:nowrap}
 @media (min-width:782px) and (max-width:1100px){.sv-header .wp-block-search{display:none}}
 @media (min-width:782px) and (max-width:1000px){.sv-nav .wp-block-navigation-item:nth-child(n+2):nth-child(-n+4){display:none}}
+
+/* Mřížky: zrušit svislý odstup, který WordPress přidává mezi položky ve sloupci */
+.wp-block-post-template.is-layout-flow > *,
+.sv-grid .wp-block-post-template > *,
+.sv-mosaic-q .wp-block-post-template > *,
+.sv-articles .wp-block-post-template > *{margin-block:0}
