@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "login": "hally",
+    "sv_job": "Návody a recepty",
+    "sv_short": "Pomáháme domácím kuchařům zvládnout sous vide jednoduše, bezpečně a s předvídatelným výsledkem.",
+    "description": "Pomáháme domácím kuchařům zvládnout sous vide jednoduše, bezpečně a s předvídatelným výsledkem. Připravujeme praktické recepty, přehledy teplot a časů i rady pro správnou přípravu masa, ryb, zeleniny a dezertů.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-hally.png"
+  },
+  {
+    "id": 3,
+    "login": "ladyambientte",
+    "sv_job": "Recepty a články",
+    "sv_short": "Recepty od roku 2016: bezlepková a zeleninová jídla, dipy, omáčky i hovězí klasika.",
+    "description": "Na Sous vide receptech od roku 2016. Nejvíc receptů tu najdete bezlepkových a zeleninových – vegetariánských i veganských, k tomu dipy, omáčky a zálivky, ale také hovězí klasiku nebo pálivá kuřecí křidélka.\n\nČlánky se věnují praktickým otázkám kolem vaření ve vodní lázni: jak s metodou sous vide začít, co s ní doma zvládnete a jak správně uchovávat suroviny.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-ladyambientte.png"
+  },
+  {
+    "id": 27,
+    "login": "Tulpova",
+    "sv_job": "Recepty · francouzská kuchyně",
+    "sv_short": "Cestovatelka s perem a vidličkou v ruce – francouzská cibulačka, vejce Benedikt nebo ossobuco.",
+    "description": "Cestovatelka s perem a vidličkou v ruce. Při svých cestách nevynechá žádnou příležitost k dlouhé konverzaci o jídle a víně.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-tulpova.png"
+  },
+  {
+    "id": 28,
+    "login": "Veronika",
+    "sv_job": "Recepty · zahraniční kuchyně",
+    "sv_short": "Cestovatelka s vášní pro každou zahraniční kuchyni.",
+    "description": "Cestovatelka s vášní pro každou zahraniční kuchyni.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-veronika.png"
+  },
+  {
+    "id": 29,
+    "login": "andyhruba",
+    "sv_job": "Recepty · gril a low carb",
+    "sv_short": "„Žádná láska není tak opravdová, jako láska k jídlu.“",
+    "description": "„Žádná láska není tak opravdová, jako láska k jídlu.“",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-andyhruba.png"
+  },
+  {
+    "id": 30,
+    "login": "Dohnalova",
+    "sv_job": "Recepty · světové kuchyně",
+    "sv_short": "Cestovatelka s velkou vášní pro jídlo: „Kolik kuchyní ochutnáš, tolikrát jsi člověkem.“",
+    "description": "Cestovatelka s velkou vášní pro jídlo, která se drží hesla \"kolik kuchyní ochutnáš, tolikrát jsi člověkem\"",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-dohnalova.png"
+  },
+  {
+    "id": 32,
+    "login": "Monika",
+    "sv_job": "Recepty · gril a low carb",
+    "sv_short": "Recepty vybírám tak, aby je zvládl každý – maso má být jemné a šťavnaté.",
+    "description": "Miluji vaření, ač jsem v podstatě neustále začátečník. Nyní sem objevila i sous vide vaření a byla to láska na první pohled. Recepty vybírám tak, aby je mohl i náš malý chlapec nebo praděda. Maso je jemné, šťavnaté. Budu ráda, když se semnou přidáte na cestu objevování této nádherné metody přípravy jídla.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-monika.png"
+  },
+  {
+    "id": 33,
+    "login": "Barca",
+    "sv_job": "Recepty",
+    "sv_short": "Recepty z vepřového masa připravené metodou sous vide.",
+    "description": "Na webu přispívá recepty z vepřového masa připravovaného metodou sous vide, například vepřovou panenku v pancettě.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-barca.png"
+  },
+  {
+    "id": 35,
+    "login": "terezakrejcu",
+    "sv_job": "Recepty · drůbež, gril a low carb",
+    "sv_short": "Low carb, drůbež a jídla z grilu – recepty od roku 2016.",
+    "description": "Recepty na Sous vide receptech od roku 2016. Nejčastěji low carb jídla, drůbež a maso dokončené na grilu – krůtí prsa s křupavou kůží, vepřová krkovička nebo hovězí žebro na červeném kari. Najdete tu ale i zeleninu, třeba nakládaný květák, a dezerty jako crème brûlée.",
+    "sv_hide_team": "",
+    "avatar_file": "avatar-terezakrejcu.png"
+  }
+]

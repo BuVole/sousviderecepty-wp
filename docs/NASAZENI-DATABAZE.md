@@ -30,3 +30,10 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 ## Obsah k doplnění
 - [ ] 32 receptů bez počtu porcí (seznam: docs/recepty-bez-porci.md)
 - [x] 4 chybné odkazy v obsahu (recept 6001, příspěvky 3234, 5952, 5942) – opraveno na ostrém webu 9. 12. 2026
+
+## Skripty (docs/nasazeni/)
+- `sh docs/nasazeni/zaloha.sh` – záloha ostré DB a wp-content do `private/` na serveru
+- `sh docs/nasazeni/nasadit.sh` – zkouška nanečisto (nic nemění), `… nasadit.sh ostre` – skutečné nasazení
+  (nahraje šablonu, Yoast, kategorie 102, O nás, ukázkové stránky do konceptu, profily autorů, aktivace, cache)
+- `sh docs/nasazeni/vratit.sh` – okamžitý návrat ke šabloně Neptune
+- Zkouška nanečisto 9. 12. 2026 proběhla bez chyby; záloha zaloha-db-20261209-1711.sql.gz
