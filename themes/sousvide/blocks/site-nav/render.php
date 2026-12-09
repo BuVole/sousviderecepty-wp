@@ -30,7 +30,7 @@ $table   = '/sous-vide-tabulka-teplot-a-casu/';
 $articles = '/category/sous-vide/';
 $fb      = 'https://www.facebook.com/groups/sousvidevareni';
 $fb_icon = '<svg class="sv-fb" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
-$logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.png' ) ) . '" width="360" height="192" alt="Sous vide recepty">';
+$logo    = '<img src="' . esc_url( get_theme_file_uri( 'assets/img/logo.webp' ) ) . '?v=2" width="360" height="192" alt="Sous vide recepty">';
 ?>
 <div <?php echo get_block_wrapper_attributes( [ 'class' => 'sv-hbar' ] ); ?>
 	data-wp-interactive="sousvide/nav"

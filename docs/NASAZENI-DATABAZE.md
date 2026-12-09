@@ -43,3 +43,4 @@ Databázi testovacího webu na ostrý web **nekopírujeme**.
 Po nahrání změn šablony na ostrý web vždy smazat i cache WP Fastest Cache včetně sloučených stylů
 (`wp fastest-cache clear all` je nemaže):
 `rm -rf wp-content/cache/wpfc-minified/* wp-content/cache/all/* wp-content/cache/wpfc-mobile-cache/*`
+- 9. 12. 2026: plugin Brave Popup Builder odinstalován (ostrý i testovací web) – nepoužívaný, nahrazen záložkou Slevový kód
