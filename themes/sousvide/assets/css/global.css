@@ -318,7 +318,7 @@ img{height:auto}
 .sv-nav .sv-nav-cta .wp-block-navigation-item__content{background:var(--sv-water);color:#fff!important;border-radius:999px;padding:7px 16px;font-weight:700;box-shadow:0 4px 14px -6px var(--sv-water);transition:transform .15s}
 .sv-nav .sv-nav-cta .wp-block-navigation-item__content:hover{transform:translateY(-1px);text-decoration:none}
 }
-@media (min-width:782px) and (max-width:1050px){.sv-nav .wp-block-navigation-item:first-child,.sv-nav .wp-block-navigation-item:nth-child(5){display:none}}
+@media (min-width:782px) and (max-width:1050px){.sv-nav .wp-block-navigation-item:nth-child(5){display:none}}
 .sv-nav .is-current:not(.sv-nav-cta) > .wp-block-navigation-item__content{color:var(--sv-accent)}
 .sv-nav .sv-seg.is-current{background:var(--sv-accent-soft)}
 /* Mobilní menu */
@@ -330,4 +330,50 @@ img{height:auto}
 @media (max-width:599px){
 .sv-nav .is-menu-open .sv-seg .wp-block-navigation-item__content{border-radius:0}
 .sv-nav .is-menu-open .sv-nav-cta .wp-block-navigation-item__content{background:var(--sv-water);color:#fff!important;border-radius:999px;font-weight:700}
+}
+/* Menu v jednom řádku, segment bez mezer */
+@media (min-width:600px){
+.sv-nav .wp-block-navigation__container{flex-wrap:nowrap!important;gap:0!important}
+.sv-nav .wp-block-navigation-item:not(.sv-seg){margin:0 2px!important}
+.sv-nav .sv-seg .wp-block-navigation-item__content{border-radius:0!important;background:none!important}
+.sv-nav .sv-seg + .sv-seg{border-left:1px solid color-mix(in srgb,var(--sv-ink) 12%,transparent)}
+.sv-header .wp-block-search__input{min-width:0;width:150px}
+}
+@media (min-width:782px) and (max-width:1180px){.sv-header .wp-block-search{display:none}}
+
+/* Bannery */
+.sv-ad{position:relative;list-style:none}
+.sv-ad a{text-decoration:none;color:var(--sv-ink)}
+.sv-ad-label{position:absolute;top:10px;left:10px;z-index:2;background:color-mix(in srgb,#000 55%,transparent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.sv-ad-card .ph{display:block}
+.sv-ad-card small{color:var(--sv-muted);font-size:13px}
+.sv-ad-cta{font-size:14px;font-weight:700;color:var(--sv-accent)}
+.sv-ad--card{outline:1px dashed transparent}
+.sv-grid .sv-ad--wide{grid-column:1/-1}
+.sv-ad-wide{display:block;position:relative;border-radius:var(--sv-radius);overflow:hidden;background:var(--sv-soft);box-shadow:var(--sv-shadow)}
+.sv-ad-wide img{display:block;width:100%;height:auto;aspect-ratio:24/5;object-fit:cover;transition:transform .5s}
+.sv-ad-wide:hover img,.sv-ad-box:hover img{transform:scale(1.02)}
+@media (max-width:600px){.sv-ad-wide picture img{aspect-ratio:3/2}}
+.sv-ad-box{display:flex;flex-direction:column;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid var(--sv-line)}
+.sv-ad-box .ph{display:block;position:relative;border-radius:14px;overflow:hidden}
+.sv-ad-box img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;transition:transform .5s}
+.sv-ad-text{font-size:15px;font-weight:600}
+.sv-ad-slot{margin-block:40px}
+@media print{.sv-ad,.sv-ad-slot{display:none!important}}
+
+/* Menu: „Recepty“ = vyplněný začátek oválu, Hovězí · Drůbež · Ryby = navazující obrysová část */
+@media (min-width:600px){
+.sv-nav .sv-seg{background:none!important;border:1.5px solid var(--sv-accent);border-width:1.5px 0;margin:0!important}
+.sv-nav .sv-seg + .sv-seg:not(.sv-seg--head){border-left:0}
+.sv-nav .sv-seg + .sv-seg + .sv-seg .wp-block-navigation-item__content::before{content:"·";margin-right:10px;color:var(--sv-accent);opacity:.6}
+.sv-nav .sv-seg--head{background:var(--sv-accent)!important;border-radius:999px 0 0 999px;border-left-width:1.5px}
+.sv-nav .sv-seg--head .wp-block-navigation-item__content{color:#fff!important;font-weight:700;padding:7px 14px 7px 18px!important}
+.sv-nav .sv-seg--head:hover{background:color-mix(in srgb,var(--sv-accent) 85%,#000)!important}
+.sv-nav .sv-seg:not(.sv-seg--head) .wp-block-navigation-item__content{color:var(--sv-ink);padding:7px 8px!important}
+.sv-nav .sv-seg:nth-child(2) .wp-block-navigation-item__content{padding-left:14px!important}
+.sv-nav .sv-seg--last{border-right-width:1.5px;border-radius:0 999px 999px 0}
+.sv-nav .sv-seg--last .wp-block-navigation-item__content{padding-right:16px!important}
+.sv-nav .sv-seg:not(.sv-seg--head):hover .wp-block-navigation-item__content,.sv-nav .sv-seg.is-current:not(.sv-seg--head) .wp-block-navigation-item__content{color:var(--sv-accent)}
+.sv-nav .sv-seg.is-current:not(.sv-seg--head){background:none!important}
+.sv-nav .sv-seg--last{margin-right:10px!important}
 }

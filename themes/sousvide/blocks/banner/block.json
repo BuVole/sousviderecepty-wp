@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/banner",
+	"title": "Banner (partner)",
+	"category": "theme",
+	"description": "Zobrazí banner z Bannery v administraci podle formátu a umístění.",
+	"attributes": {
+		"format": { "type": "string", "default": "wide" },
+		"place": { "type": "string", "default": "article" }
+	},
+	"supports": { "html": false, "align": [ "wide" ] },
+	"render": "file:./render.php"
+}

@@ -16,6 +16,7 @@ define( 'SOUSVIDE_URI', get_template_directory_uri() );
 require SOUSVIDE_DIR . '/inc/recipe-data.php';
 require SOUSVIDE_DIR . '/inc/schema.php';
 require SOUSVIDE_DIR . '/inc/filters.php';
+require SOUSVIDE_DIR . '/inc/banners.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
@@ -42,7 +43,7 @@ add_filter( 'wp_resource_hints', function ( $urls, $type ) {
 
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
-	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories' ] as $block ) {
+	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner' ] as $block ) {
 		register_block_type( SOUSVIDE_DIR . '/blocks/' . $block );
 	}
 } );

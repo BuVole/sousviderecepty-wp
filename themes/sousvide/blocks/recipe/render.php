@@ -110,6 +110,7 @@ $context = [
 				<?php endforeach; ?>
 			</ul>
 			<button type="button" class="sv-btn sv-btn--ghost" data-wp-on--click="actions.copyList" data-wp-text="state.copyLabel">Kopírovat nákupní seznam</button>
+			<?php echo sousvide_banner_for( 'box', 'recipe', wp_get_post_categories( $post_id ) ); // phpcs:ignore ?>
 		</aside>
 		<?php endif; ?>
 
