@@ -354,8 +354,7 @@ img{height:auto}
 .sv-ad-wide img{display:block;width:100%;height:auto;aspect-ratio:24/5;object-fit:cover;transition:transform .5s}
 .sv-ad-wide:hover img,.sv-ad-box:hover img{transform:scale(1.02)}
 @media (max-width:600px){.sv-ad-wide picture img{aspect-ratio:3/2}}
-.sv-ad-box{display:flex;flex-direction:column;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid var(--sv-line)}
-.sv-ad-box .ph{display:block;position:relative;border-radius:14px;overflow:hidden}
+.sv-ad--box{margin-top:22px;padding-top:20px;border-top:1px solid var(--sv-line)}
 .sv-ad-box img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;transition:transform .5s}
 .sv-ad-text{font-size:15px;font-weight:600}
 .sv-ad-slot{margin-block:40px}
@@ -381,7 +380,7 @@ img{height:auto}
 .sv-ad-card,.sv-ad-box{display:block;position:relative;border-radius:var(--sv-radius);overflow:hidden;background:var(--sv-soft);box-shadow:var(--sv-shadow)}
 .sv-ad-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
 .sv-ad-card:hover img{transform:scale(1.03)}
-.sv-ad-box{margin-top:22px}
+
 .sv-ad-box img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;transition:transform .5s}
 /* Široký banner přes celý řádek: mřížka dorovná případnou mezeru dalšími recepty */
 .sv-grid .wp-block-post-template{grid-auto-flow:row dense}
