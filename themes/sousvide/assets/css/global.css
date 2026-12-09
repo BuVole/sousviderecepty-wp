@@ -262,11 +262,35 @@ img{height:auto}
 .sv-ct-empty{order:99999;padding:30px 0;text-align:center;color:var(--sv-muted)}
 .sv-ct-legend{font-size:13px;margin-top:18px}
 @media (max-width:781px){
-	.sv-ct-controls{position:static}
+	/* Tabulka teplot na mobilu: filtry v jednom posuvném řádku, posuvník jako karta, položky jako karty */
+	.sv-ct-controls{position:static;gap:10px;padding-top:6px;border-bottom:0}
+	.sv-ct-search input{font-size:16px;padding:12px 16px}
+	.sv-ct .sv-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--wp--style--root--padding-left,16px));padding:2px var(--wp--style--root--padding-left,16px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+	.sv-ct .sv-chips::-webkit-scrollbar{display:none}
+	.sv-ct .sv-chip{white-space:nowrap;flex:none;padding:8px 14px;font-size:14px}
+	.sv-ct-row2{display:grid;gap:10px}
+	.sv-ct-temp{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 8px;background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:14px;padding:10px 14px}
+	.sv-ct-temp label{font-size:13px}
+	.sv-ct-temp output{min-width:0;text-align:right;font-size:15px}
+	.sv-ct-temp input{grid-column:1/-1;grid-row:2;width:100%;margin:6px 0 2px}
+	.sv-ct-bar{justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:4px 0 10px;border-bottom:1px solid var(--sv-line)}
+	.sv-ct-bar label{display:flex;align-items:center;gap:6px}
+	.sv-ct-bar select{padding:7px 10px;border-radius:10px;font-size:14px}
+	.sv-ct-reset{margin-left:0;flex-basis:100%;text-align:left;padding-left:0}
 	.sv-ct-head{display:none}
-	.sv-ct-r{grid-template-columns:1fr 1fr;gap:6px 14px}
+	.sv-ct-table{gap:10px;margin-top:12px}
+	.sv-ct-r{grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px;border:1px solid var(--sv-line);border-radius:16px;background:var(--sv-surface)}
+	.sv-ct-r:hover{background:var(--sv-surface)}
+	.sv-ct-r.is-star{background:var(--sv-surface);box-shadow:inset 4px 0 0 var(--sv-accent)}
 	.sv-ct-food,.sv-ct-res{grid-column:1/-1}
-	.sv-ct-temp input{width:130px}
+	.sv-ct-t,.sv-ct-m{background:var(--sv-soft);border-radius:12px;padding:8px 10px}
+	.sv-ct-t::before,.sv-ct-m::before{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sv-muted);margin-bottom:2px}
+	.sv-ct-t::before{content:"Teplota"}
+	.sv-ct-m::before{content:"Čas"}
+	.sv-ct-t b{font-size:19px}
+	.sv-ct-m b{font-size:16px}
+	.sv-ct-scale{max-width:none;background:var(--sv-line)}
+	.sv-ct-res{font-size:14px}
 }
 
 /* Články */

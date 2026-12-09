@@ -32,16 +32,36 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	// Písma jsou přímo v šabloně (assets/fonts), nic se nenačítá z Googlu.
-	wp_enqueue_style( 'sousvide-fonts', SOUSVIDE_URI . '/assets/css/fonts.css', [], SOUSVIDE_VERSION );
+	wp_enqueue_style( 'sousvide-fonts', SOUSVIDE_URI . '/assets/css/fonts.css', [], SOUSVIDE_VERSION . '.' . filemtime( get_theme_file_path( 'assets/css/fonts.css' ) ) );
 	wp_enqueue_style( 'sousvide', SOUSVIDE_URI . '/assets/css/global.css', [ 'sousvide-fonts' ], SOUSVIDE_VERSION . '.' . filemtime( get_theme_file_path( 'assets/css/global.css' ) ) );
 } );
 
 // Přednačtení hlavních řezů (latinka), ať se text nevykresluje náhradním písmem.
 add_action( 'wp_head', function () {
-	foreach ( [ 'inter-latin', 'fraunces-latin' ] as $f ) {
-		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( SOUSVIDE_URI . "/assets/fonts/{$f}.woff2" ) );
+	foreach ( [ 'inter-latin', 'inter-latin-ext', 'fraunces-latin' ] as $f ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( SOUSVIDE_URI . "/assets/fonts/{$f}.woff2?v=2" ) );
 	}
 }, 2 );
+
+/* Rychlost: nenačítat styly a skripty pluginů, které na webu nic nezobrazují. */
+add_action( 'wp_enqueue_scripts', function () {
+	// Widget Options – bloková šablona nemá klasické widgety.
+	wp_dequeue_style( 'widgetopts-styles' );
+	// Brave Popup Builder (≈ 200 kB) – jen když je nějaké vyskakovací okno zveřejněné.
+	$popups = get_transient( 'sv_brave_live' );
+	if ( false === $popups ) {
+		$popups = (int) ( new WP_Query( [ 'post_type' => 'popup', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids', 'no_found_rows' => true ] ) )->post_count;
+		set_transient( 'sv_brave_live', $popups, HOUR_IN_SECONDS );
+	}
+	if ( ! $popups ) {
+		// Brave přidává soubory až ve wp_footer (priorita 10) – odebrat hned po něm.
+		add_action( 'wp_footer', function () {
+			wp_dequeue_script( 'bravepop_front_js' );
+			wp_dequeue_style( 'bravepop_front_css' );
+		}, 11 );
+	}
+}, 100 );
+add_action( 'save_post_popup', function () { delete_transient( 'sv_brave_live' ); } );
 
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
