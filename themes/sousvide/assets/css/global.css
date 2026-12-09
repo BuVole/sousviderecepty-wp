@@ -517,3 +517,28 @@ img{height:auto}
 :root[data-theme=dark] .sv-menu-fb:hover{background:#1b2a3f}
 .sv-drawer-fb{display:flex!important;align-items:center;gap:8px;margin-top:14px!important;color:#1877f2!important}
 @media (max-width:1060px) and (min-width:782px){.sv-menu-fb{font-size:0;gap:0;padding:9px 11px}.sv-menu-fb .sv-fb{width:18px;height:18px}}
+
+/* ===== Kontaktní formulář (Contact Form 7) ===== */
+.wpcf7{margin-top:28px;padding:32px;border-radius:24px;background:var(--sv-surface);border:1px solid var(--sv-line);box-shadow:var(--sv-shadow)}
+.wpcf7-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.wpcf7-form>p{margin:0;grid-column:1/-1}
+.wpcf7-form>p:nth-of-type(1),.wpcf7-form>p:nth-of-type(2){grid-column:auto}
+.wpcf7-form label{display:block;font-weight:600;font-size:14px;color:var(--sv-ink)}
+.wpcf7-form br{display:none}
+.wpcf7-form-control-wrap{display:block;margin-top:7px}
+.wpcf7-form input[type=text],.wpcf7-form input[type=email],.wpcf7-form input[type=tel],.wpcf7-form textarea,.wpcf7-form select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--sv-ink);background:var(--sv-soft);border:1.5px solid transparent;border-radius:14px;padding:13px 16px;transition:border-color .15s,background .15s,box-shadow .15s}
+.wpcf7-form textarea{min-height:170px;resize:vertical;line-height:1.55}
+.wpcf7-form input:hover,.wpcf7-form textarea:hover{border-color:var(--sv-line)}
+.wpcf7-form input:focus,.wpcf7-form textarea:focus{outline:none;background:var(--sv-surface);border-color:var(--sv-accent);box-shadow:0 0 0 4px var(--sv-accent-soft)}
+.wpcf7-form input[type=submit]{appearance:none;border:0;border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font:700 16px var(--wp--preset--font-family--body);padding:14px 30px;cursor:pointer;transition:transform .15s,filter .15s}
+.wpcf7-form input[type=submit]:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.wpcf7-form input[type=submit]:disabled{opacity:.6;cursor:wait}
+.wpcf7-spinner{vertical-align:middle;margin-left:12px}
+.wpcf7-not-valid{border-color:#d33!important;background:#fff5f5!important}
+:root[data-theme=dark] .wpcf7-not-valid{background:#3a1f1e!important}
+.wpcf7-not-valid-tip{color:#d33;font-size:13px;font-weight:500;margin-top:6px}
+.wpcf7 form .wpcf7-response-output{grid-column:1/-1;margin:4px 0 0;padding:14px 18px;border-radius:14px;border:0;font-weight:500}
+.wpcf7 form.sent .wpcf7-response-output{background:#e8f6ee;color:#1d6b3d}
+.wpcf7 form.invalid .wpcf7-response-output,.wpcf7 form.unaccepted .wpcf7-response-output,.wpcf7 form.failed .wpcf7-response-output,.wpcf7 form.spam .wpcf7-response-output{background:#fdecea;color:#a3261c}
+@media (max-width:640px){.wpcf7{padding:22px 18px}.wpcf7-form{grid-template-columns:1fr}.wpcf7-form>p:nth-of-type(1),.wpcf7-form>p:nth-of-type(2){grid-column:1/-1}.wpcf7-form input[type=submit]{width:100%}}
+.wpcf7-form>p:empty,.wpcf7-form>.akismet-fields-container,.wpcf7-form>p:has(> .akismet-fields-container){display:none}

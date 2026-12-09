@@ -118,3 +118,23 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_dequeue_style( 'contact-form-7' );
 }, 100 );
+
+/** Staré adresy (skryté stránky po původní šabloně) → nové stránky, 301. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$map  = [
+		'recepty'                          => '/recipe/',
+		'hledejte-recept-podle-ingredience' => '/recipe/',
+		'search-by-ingredients'            => '/recipe/',
+		'contact-us'                       => '/kontakt/',
+		'about-us'                         => '/o-nas/',
+		'our-authors'                      => '/o-nas/',
+	];
+	$slug = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( isset( $map[ $slug ] ) ) {
+		wp_safe_redirect( home_url( $map[ $slug ] ), 301, 'sousvide' );
+		exit;
+	}
+} );
