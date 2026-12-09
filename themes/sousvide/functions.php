@@ -88,3 +88,14 @@ add_action( 'wp_head', function () {
 add_filter( 'post_type_archive_title', function ( $title, $post_type ) {
 	return 'osetin_recipe' === $post_type ? 'Recepty' : $title;
 }, 10, 2 );
+
+/* Označí aktivní položku menu (vlastní odkazy WordPress sám neoznačí). */
+add_filter( 'render_block_core/navigation-link', function ( $html, $block ) {
+	$url  = wp_parse_url( $block['attrs']['url'] ?? '', PHP_URL_PATH );
+	$path = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	if ( $url && '/' !== $url && $path && str_starts_with( $path, $url ) ) {
+		$html = preg_replace( '/class="wp-block-navigation-item /', 'class="wp-block-navigation-item is-current ', $html, 1 );
+		$html = preg_replace( '/<a /', '<a aria-current="page" ', $html, 1 );
+	}
+	return $html;
+}, 10, 2 );
