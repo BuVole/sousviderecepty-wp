@@ -50,6 +50,9 @@ $context = [
 			<?php if ( $cuis && ! is_wp_error( $cuis ) ) : ?> › <a href="<?php echo esc_url( get_term_link( $cuis[0] ) ); ?>"><?php echo esc_html( $cuis[0]->name ); ?> kuchyně</a><?php endif; ?>
 		</nav>
 		<h1 class="sv-r-title"><?php echo esc_html( $title ); ?></h1>
+		<?php $sv_author = sousvide_author( (int) get_post_field( 'post_author', $post_id ) ); if ( $sv_author ) : ?>
+			<p class="sv-r-by"><a href="<?php echo esc_url( $sv_author['url'] ); ?>" rel="author"><?php echo get_avatar( $sv_author['id'], 28, '', '', [ 'loading' => 'eager' ] ); ?><span>Recept: <b><?php echo esc_html( $sv_author['name'] ); ?></b></span></a></p>
+		<?php endif; ?>
 		<?php if ( $r['sub_title'] ) : ?><p class="sv-r-sub"><?php echo esc_html( $r['sub_title'] ); ?></p><?php endif; ?>
 		<div class="sv-r-actions">
 			<a class="sv-btn" href="#postup">↓ Přejít na recept</a>

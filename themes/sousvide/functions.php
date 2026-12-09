@@ -18,6 +18,7 @@ require SOUSVIDE_DIR . '/inc/schema.php';
 require SOUSVIDE_DIR . '/inc/filters.php';
 require SOUSVIDE_DIR . '/inc/banners.php';
 require SOUSVIDE_DIR . '/inc/promo.php';
+require SOUSVIDE_DIR . '/inc/authors.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
@@ -30,21 +31,21 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	// Písma: zatím z Google Fonts. Před spuštěním na ostrém webu je stáhneme do šablony (GDPR).
-	wp_enqueue_style( 'sousvide-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Inter:wght@400;500;600;700&display=swap', [], null );
-	wp_enqueue_style( 'sousvide', SOUSVIDE_URI . '/assets/css/global.css', [], SOUSVIDE_VERSION . '.' . filemtime( get_theme_file_path( 'assets/css/global.css' ) ) );
+	// Písma jsou přímo v šabloně (assets/fonts), nic se nenačítá z Googlu.
+	wp_enqueue_style( 'sousvide-fonts', SOUSVIDE_URI . '/assets/css/fonts.css', [], SOUSVIDE_VERSION );
+	wp_enqueue_style( 'sousvide', SOUSVIDE_URI . '/assets/css/global.css', [ 'sousvide-fonts' ], SOUSVIDE_VERSION . '.' . filemtime( get_theme_file_path( 'assets/css/global.css' ) ) );
 } );
 
-add_filter( 'wp_resource_hints', function ( $urls, $type ) {
-	if ( 'preconnect' === $type ) {
-		$urls[] = [ 'href' => 'https://fonts.gstatic.com', 'crossorigin' ];
+// Přednačtení hlavních řezů (latinka), ať se text nevykresluje náhradním písmem.
+add_action( 'wp_head', function () {
+	foreach ( [ 'inter-latin', 'fraunces-latin' ] as $f ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( SOUSVIDE_URI . "/assets/fonts/{$f}.woff2" ) );
 	}
-	return $urls;
-}, 10, 2 );
+}, 2 );
 
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
-	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner', 'site-nav' ] as $block ) {
+	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner', 'site-nav', 'author', 'author-box' ] as $block ) {
 		register_block_type( SOUSVIDE_DIR . '/blocks/' . $block );
 	}
 } );

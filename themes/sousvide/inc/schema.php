@@ -40,7 +40,7 @@ function sousvide_recipe_schema( int $post_id ): array {
 		'description'   => $desc,
 		'datePublished' => get_the_date( 'c', $post_id ),
 		'dateModified'  => get_the_modified_date( 'c', $post_id ),
-		'author'        => [ '@type' => 'Person', 'name' => get_the_author_meta( 'display_name', $post->post_author ) ],
+		'author'        => [ '@type' => 'Person', 'name' => get_the_author_meta( 'display_name', $post->post_author ), 'url' => get_author_posts_url( $post->post_author ) ],
 		'recipeYield'   => $r['serves_text'] ?: null,
 		'prepTime'      => sousvide_iso_duration( $r['prep'] ),
 		'cookTime'      => sousvide_iso_duration( $r['sv_text'] ),

@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sousvide/author",
+	"title": "Profil autora",
+	"category": "theme",
+	"attributes": { "section": { "type": "string", "default": "profile" } },
+	"supports": { "html": false, "align": [ "wide" ] },
+	"render": "file:./render.php"
+}

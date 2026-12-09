@@ -469,3 +469,31 @@ img{height:auto}
 .sv-r-title{margin:14px 0 0;max-width:1100px;text-wrap:balance;line-height:1.08}
 .sv-r-sub{margin:12px 0 0}
 .sv-r-actions{margin-top:22px}
+
+/* ===== Autoři ===== */
+.sv-author{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:start;padding:44px 0 36px;border-bottom:1px solid var(--sv-line);margin-bottom:40px}
+.sv-author-photo img{width:220px;height:220px;border-radius:50%;object-fit:cover;display:block;box-shadow:var(--sv-shadow);background:var(--sv-soft)}
+.sv-author h1{margin:10px 0 4px}
+.sv-author-job{margin:0;color:var(--sv-accent);font-weight:700}
+.sv-author-stats{margin:6px 0 0;color:var(--sv-muted);font-size:15px}
+.sv-author-bio{max-width:68ch;margin-top:18px;font-size:17px;line-height:1.7}
+.sv-author-social{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.sv-author-other h2,.sv-author-h{margin:0 0 22px}
+.sv-author-other .sv-article-card{list-style:none}
+@media (max-width:700px){.sv-author{grid-template-columns:1fr;gap:20px;padding-top:28px}.sv-author-photo img{width:120px;height:120px}}
+.sv-author-box{display:flex;gap:20px;align-items:flex-start;margin:48px auto 0;padding:24px;border-radius:var(--sv-radius);background:var(--sv-soft);max-width:760px}
+.sv-author-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block}
+.sv-author-box small{display:block;color:var(--sv-muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.sv-author-box-name{font:650 22px/1.2 var(--wp--preset--font-family--display);color:var(--sv-ink);text-decoration:none}
+.sv-author-box-job{display:block;color:var(--sv-accent);font-weight:600;font-size:14px;margin-top:2px}
+.sv-author-box p{margin:8px 0 0;font-size:15px}
+.sv-author-box-more{display:inline-block;margin-top:10px;font-weight:700;color:var(--sv-accent);text-decoration:none}
+.sv-r-by{margin:12px 0 0}
+.sv-r-by a{display:inline-flex;align-items:center;gap:9px;color:var(--sv-muted);text-decoration:none;font-size:15px}
+.sv-r-by b{color:var(--sv-ink)}
+.sv-r-by img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.sv-byline{gap:6px 14px;align-items:center;font-size:15px;margin-top:10px}
+.sv-byline .wp-block-post-author{display:flex;align-items:center;gap:8px}
+.sv-byline .wp-block-post-author__avatar img{border-radius:50%}
+.sv-byline .wp-block-post-author__name{font-weight:600}
+.sv-byline .wp-block-post-author__content{display:flex}
