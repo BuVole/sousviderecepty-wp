@@ -1,0 +1,38 @@
+<!doctype html><html lang=cs><head><meta charset=utf-8><style>@font-face{font-family:Fraunces;font-weight:500 750;src:url(fraunces-latin.woff2)}@font-face{font-family:Fraunces;font-weight:500 750;src:url(fraunces-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(fraunces-italic-latin.woff2)}@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(fraunces-italic-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:400 700;src:url(inter-latin.woff2)}@font-face{font-family:Inter;font-weight:400 700;src:url(inter-latin-ext.woff2);unicode-range:U+0100-024F}
+*{box-sizing:border-box;margin:0}
+body{background:#fffdfa;font-family:Inter;color:#1b1a18;overflow:hidden;position:relative}
+.bgdeco{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#fbe9e7 0,transparent 45%),radial-gradient(circle at 10% 95%,#e5f2f6 0,transparent 40%)}
+.wrap{position:relative}
+.logo{height:84px;width:auto;margin-bottom:26px}
+.kicker{display:inline-block;background:#b32125;color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.95em;padding:8px 16px;border-radius:999px;margin-bottom:22px}
+.txt h1{font-family:Fraunces;font-weight:750;line-height:1;letter-spacing:-.03em}
+.txt h1 em{font-weight:500;color:#b32125}
+.txt p{color:#57534e;line-height:1.45;margin-top:22px}
+.url{display:inline-block;margin-top:26px;font-weight:700;color:#176b87;font-size:1.15em}
+.laptop .screen{width:calc(1440px*var(--s) + 24px);height:calc(900px*var(--s) + 24px);background:#1b1a18;border-radius:22px;padding:12px;box-shadow:0 40px 90px -30px rgba(40,20,10,.45);overflow:hidden}
+.laptop .base{width:calc(1440px*var(--s) + 110px);height:18px;margin-left:-43px;background:linear-gradient(#d9d5cf,#b9b4ac);border-radius:0 0 18px 18px}
+.laptop iframe{transform:scale(var(--s));transform-origin:0 0;border:0;border-radius:6px;background:#fff}
+.phone .pscreen{width:calc(390px*var(--s) + 22px);height:calc(844px*var(--s) + 22px);background:#1b1a18;border-radius:calc(54px*var(--s));padding:11px;box-shadow:0 40px 80px -20px rgba(40,20,10,.5);overflow:hidden}
+.phone iframe{transform:scale(var(--s));transform-origin:0 0;border:0;border-radius:calc(40px);background:#fff}
+.logo{display:block}.kicker{align-self:inherit}
+
+.laptop iframe.shift,.phone iframe.shift{transform:scale(var(--s)) translateY(var(--y))}
+html,body{width:1200px;height:630px}
+
+.wrap{display:grid;grid-template-columns:470px 1fr;align-items:center;height:100%;padding:0 0 0 64px}
+.txt h1{font-size:62px} .txt p{font-size:22px;max-width:400px}
+.dev{position:relative;height:100%}
+.laptop{position:absolute;left:10px;top:112px;--s:.4}
+.phone{position:absolute;left:425px;top:150px;--s:.5}
+.txt{display:flex;flex-direction:column;align-items:flex-start}
+</style></head><body><div class=bgdeco></div><div class=wrap>
+<div class=txt><img class=logo src=logo.png alt=""><span class=kicker>Novinka na webu</span>
+<h1>Kolik stupňů?<br><em>Už žádné hádání.</em></h1>
+<p>Interaktivní tabulka teplot a časů: 100 potravin, stupně propečení a posuvník. Nastavte, na kolik máte lázeň, a hned uvidíte, co uvařit.</p>
+<span class=url>sousviderecepty.cz</span></div>
+<div class=dev>
+<div class=laptop><div class=screen><iframe class=shift style="--y:-300px" src="https://novy.sousviderecepty.cz/sous-vide-tabulka-teplot-a-casu/" width=1440 height=1200 scrolling=no></iframe></div><div class=base></div></div>
+<div class=phone><div class=pscreen><iframe class=shift style="--y:-3828px" src="https://novy.sousviderecepty.cz/" width=390 height=4672 scrolling=no></iframe></div></div>
+</div></div></body></html>
