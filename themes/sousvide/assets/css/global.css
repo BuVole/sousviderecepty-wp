@@ -627,3 +627,36 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 	.sv-ct-panel .sv-ct-sort label span{padding:7px 4px;text-align:center}
 }
 .sv-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Srdíčko u receptu */
+.sv-like{gap:6px}
+.sv-like .sv-like-i{font-size:17px;line-height:1;color:var(--sv-muted);transition:transform .2s,color .2s}
+.sv-like:hover .sv-like-i{color:var(--sv-accent)}
+.sv-like[aria-pressed=true]{border-color:var(--sv-accent);color:var(--sv-accent)}
+.sv-like[aria-pressed=true] .sv-like-i{color:var(--sv-accent);transform:scale(1.15)}
+/* Komentáře */
+.sv-comments-wrap{scroll-margin-top:90px}
+.sv-comments .wp-block-comments-title{font-size:clamp(24px,3vw,30px);margin:0 0 22px}
+.sv-comments .wp-block-comment-template{list-style:none;margin:0;padding:0}
+.sv-comments .wp-block-comment-template ol{list-style:none;margin:12px 0 0;padding-left:clamp(16px,4vw,40px);border-left:2px solid var(--sv-line)}
+.sv-comment{background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.sv-comment-head{gap:12px;margin-bottom:8px}
+.sv-comment-head .wp-block-avatar img{border-radius:50%;display:block}
+.sv-comment .wp-block-comment-author-name{font-weight:700;font-size:15px}
+.sv-comment .wp-block-comment-author-name a{color:var(--sv-ink);text-decoration:none}
+.sv-comment .wp-block-comment-date{font-size:13px;color:var(--sv-muted)}
+.sv-comment .wp-block-comment-date a{color:inherit;text-decoration:none}
+.sv-comment .wp-block-comment-content{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.sv-comment{min-width:0}
+.sv-comment .wp-block-comment-content p{margin:0 0 .6em}
+.sv-comment .wp-block-comment-reply-link a{font-size:14px;font-weight:600;color:var(--sv-accent);text-decoration:none}
+.sv-comments .wp-block-comments-pagination{margin:8px 0 24px;gap:10px;font-weight:600}
+.sv-comments .wp-block-post-comments-form{margin-top:28px;background:var(--sv-soft);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.sv-comments .comment-reply-title{font-size:22px;margin:0 0 10px}
+.sv-comments .comment-form label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.sv-comments .comment-form input[type=text],.sv-comments .comment-form input[type=email],.sv-comments .comment-form input[type=url],.sv-comments .comment-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--sv-line);border-radius:12px;background:var(--sv-surface);color:var(--sv-ink);font:inherit;font-size:16px;padding:10px 14px}
+.sv-comments .comment-form textarea{min-height:130px}
+.sv-comments .comment-form .form-submit input[type=submit]{background:var(--sv-accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+.sv-comments .comment-form-cookies-consent{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.sv-comments .comment-form-cookies-consent label{font-weight:400;margin:0}
+.sv-comments .comment-notes,.sv-comments .logged-in-as{font-size:14px;color:var(--sv-muted)}
+.sv-comments .comment-form-url{display:none}

@@ -119,6 +119,21 @@ const { state, actions } = store( 'sousvide/recipe', {
 				else yield navigator.clipboard.writeText( data.url );
 			} catch ( e ) {}
 		},
+		*like() {
+			// Srdíčko: přidat / odebrat. Stránka je v cache, proto vrácený počet přepíše ten zobrazený.
+			const c = getContext();
+			const action = c.liked ? 'unvote' : 'vote';
+			c.liked = ! c.liked;
+			c.likes += c.liked ? 1 : -1;
+			try {
+				const res = yield fetch( c.likeUrl + '?action=' + action, { method: 'POST', credentials: 'same-origin' } );
+				const data = yield res.json();
+				if ( typeof data.count === 'number' ) {
+					c.likes = data.count;
+					c.liked = !! data.liked;
+				}
+			} catch ( e ) {}
+		},
 		*copyList() {
 			const c = getContext();
 			const { ref } = getElement();
@@ -133,6 +148,10 @@ const { state, actions } = store( 'sousvide/recipe', {
 		},
 	},
 	callbacks: {
+		initLike() {
+			const c = getContext();
+			c.liked = document.cookie.split( '; ' ).some( ( x ) => x.startsWith( 'osetin_vote_' + c.likeId + '=' ) );
+		},
 		watchBody() {
 			const c = getContext();
 			const body = document.getElementById( 'postup' );

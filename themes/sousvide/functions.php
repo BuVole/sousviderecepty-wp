@@ -19,6 +19,8 @@ require SOUSVIDE_DIR . '/inc/filters.php';
 require SOUSVIDE_DIR . '/inc/banners.php';
 require SOUSVIDE_DIR . '/inc/promo.php';
 require SOUSVIDE_DIR . '/inc/authors.php';
+require SOUSVIDE_DIR . '/inc/likes.php';
+require SOUSVIDE_DIR . '/inc/comments.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );

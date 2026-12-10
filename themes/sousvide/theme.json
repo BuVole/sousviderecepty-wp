@@ -264,6 +264,11 @@
 			"name": "latest-articles",
 			"title": "Nejnovější články",
 			"area": "uncategorized"
+		},
+		{
+			"name": "comments",
+			"title": "Komentáře",
+			"area": "uncategorized"
 		}
 	],
 	"customTemplates": []

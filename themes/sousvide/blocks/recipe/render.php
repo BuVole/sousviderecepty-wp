@@ -36,6 +36,10 @@ $context = [
 	'lockOk'   => null,
 	'bodyVisible' => false,
 	'copied'   => false,
+	'likes'    => sousvide_likes( $post_id ),
+	'liked'    => false,
+	'likeId'   => $post_id,
+	'likeUrl'  => rest_url( 'sousvide/v1/like/' . $post_id ),
 ];
 ?>
 <article <?php echo get_block_wrapper_attributes( [ 'class' => 'sv-recipe' ] ); ?>
@@ -57,6 +61,8 @@ $context = [
 		<div class="sv-r-actions">
 			<a class="sv-btn" href="#postup">↓ Přejít na recept</a>
 			<?php if ( $steps ) : ?><button type="button" class="sv-btn sv-btn--ghost" data-wp-on--click="actions.openCook">▶ Režim vaření</button><?php endif; ?>
+			<button type="button" class="sv-btn sv-btn--ghost sv-like" aria-pressed="false" data-wp-init="callbacks.initLike" data-wp-bind--aria-pressed="context.liked" data-wp-on--click="actions.like" aria-label="Líbí se mi"><span class="sv-like-i" aria-hidden="true">♥</span> <span data-wp-text="context.likes"><?php echo (int) sousvide_likes( $post_id ); ?></span></button>
+			<?php $sv_cc = (int) get_comments_number( $post_id ); if ( $sv_cc || comments_open( $post_id ) ) : ?><a class="sv-btn sv-btn--ghost sv-ccount" href="#komentare"><span aria-hidden="true">💬</span> <?php echo $sv_cc ? esc_html( $sv_cc ) : 'Komentovat'; ?><span class="screen-reader-text"> komentářů</span></a><?php endif; ?>
 			<button type="button" class="sv-btn sv-btn--ghost" data-wp-on--click="actions.print">Tisk</button>
 			<button type="button" class="sv-btn sv-btn--ghost" data-wp-on--click="actions.share">Sdílet</button>
 		</div>
