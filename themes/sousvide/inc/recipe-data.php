@@ -188,12 +188,13 @@ function sousvide_recipe( int $post_id ): array {
 }
 
 /** HTML karty receptu (výpisy, související recepty). */
-function sousvide_card_html( int $post_id, string $heading = 'h3', bool $eager = false ): string {
+function sousvide_card_html( int $post_id, string $heading = 'h3', bool $eager = false, string $sizes = '' ): string {
 	$r    = sousvide_recipe( $post_id );
 	$main = sousvide_main_category( $post_id );
 	$img  = get_the_post_thumbnail( $post_id, 'sv-card', [
-		'loading' => $eager ? 'eager' : 'lazy',
-		'sizes'   => '(max-width: 600px) 100vw, 320px',
+		'loading'       => $eager ? 'eager' : 'lazy',
+		'fetchpriority' => $eager ? 'high' : 'auto',
+		'sizes'         => $sizes ?: '(max-width: 600px) 100vw, 320px',
 		'alt'     => '',
 	] );
 	$badges = '';

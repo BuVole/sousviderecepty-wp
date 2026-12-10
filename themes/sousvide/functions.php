@@ -22,6 +22,7 @@ require SOUSVIDE_DIR . '/inc/authors.php';
 require SOUSVIDE_DIR . '/inc/likes.php';
 require SOUSVIDE_DIR . '/inc/comments.php';
 require SOUSVIDE_DIR . '/inc/seo.php';
+require SOUSVIDE_DIR . '/inc/webp.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
@@ -51,6 +52,18 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Widget Options – bloková šablona nemá klasické widgety.
 	wp_dequeue_style( 'widgetopts-styles' );
 }, 100 );
+
+/* Kterým Query Loopem se právě vykresluje (karta podle toho volí velikost obrázku). */
+add_filter( 'pre_render_block', function ( $pre, $parsed ) {
+	if ( 'core/query' === ( $parsed['blockName'] ?? '' ) ) {
+		$GLOBALS['sousvide_query_id'] = (int) ( $parsed['attrs']['queryId'] ?? 0 );
+	}
+	return $pre;
+}, 10, 2 );
+add_filter( 'render_block_core/query', function ( $html ) {
+	$GLOBALS['sousvide_query_id'] = 0;
+	return $html;
+} );
 
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
