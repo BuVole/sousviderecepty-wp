@@ -147,6 +147,10 @@ function sousvide_time_text( $text ): string {
 	if ( preg_match( '/^\d+$/', $t ) ) {
 		return '0' === $t ? '' : sousvide_format_minutes( (int) $t );
 	}
+	// „220 min“ → „3 h 40 min“
+	if ( preg_match( '/^(\d+)\s*min[a-zá]*\.?$/u', $t, $m ) && (int) $m[1] >= 60 ) {
+		return sousvide_format_minutes( (int) $m[1] );
+	}
 	return $t;
 }
 

@@ -125,15 +125,6 @@ img{height:auto}
 .sv-r-actions{display:flex;flex-wrap:wrap;gap:8px}
 .sv-r-hero{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:var(--sv-soft)}
 .sv-r-hero img{width:100%;height:100%;object-fit:cover;display:block}
-.sv-svcard{display:grid;grid-template-columns:1.2fr 1.2fr repeat(4,1fr);margin:-48px 24px 0;position:relative;background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:var(--sv-radius);box-shadow:var(--sv-shadow);overflow:hidden}
-.sv-svcard>div{padding:18px;border-left:1px solid var(--sv-line)}
-.sv-svcard>div:first-child{border-left:0}
-.sv-svcard small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--sv-muted)}
-.sv-svcard b{font-size:18px;font-weight:650}
-.sv-svcard .w{background:var(--sv-water-soft)}
-.sv-svcard .w b{color:var(--sv-water);font-size:28px;font-family:var(--wp--preset--font-family--display)}
-@media (max-width:900px){.sv-svcard{grid-template-columns:1fr 1fr 1fr;margin:-30px 8px 0}.sv-svcard>div:nth-child(4){border-left:0}.sv-svcard>div:nth-child(n+4){border-top:1px solid var(--sv-line)}}
-@media (max-width:520px){.sv-svcard{grid-template-columns:1fr 1fr}.sv-svcard>div{border-left:0!important;border-top:1px solid var(--sv-line)}.sv-svcard>div:nth-child(-n+2){border-top:0}.sv-svcard>div:nth-child(even){border-left:1px solid var(--sv-line)!important}}
 .sv-intro{display:grid;grid-template-columns:1fr 300px;gap:48px;margin-top:44px}
 .sv-intro .sv-quick{font-size:18px}
 .sv-intro .sv-quick p:first-child{margin-top:0}
@@ -696,3 +687,35 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 .sv-seg a:hover{color:var(--sv-ink)}
 .sv-seg a[aria-current]{background:var(--sv-surface);color:var(--sv-accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (max-width:900px){.sv-seg{max-width:380px}}
+
+/* Lišta s údaji receptu (teplota, čas, příprava…) */
+.sv-svcard{display:flex;margin:-56px 28px 0;position:relative;background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:20px;box-shadow:0 18px 40px -22px rgba(40,20,10,.35);overflow:hidden}
+.sv-svcard--flat{margin:24px 0 0}
+.sv-stat{display:flex;flex-direction:column;min-width:0;padding:20px 22px}
+.sv-stat svg{flex:none;margin-bottom:12px}
+.sv-stat small{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--sv-muted);margin-bottom:4px}
+.sv-stat b{font-size:18px;font-weight:650;line-height:1.25;color:var(--sv-ink);display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.sv-sv-main{display:flex;flex:none;background:linear-gradient(135deg,#1a7896,#0e4a60);color:#fff}
+.sv-sv-main .sv-stat{min-width:200px;padding:22px 28px}
+.sv-sv-main .sv-stat+.sv-stat{border-left:1px solid rgba(255,255,255,.16)}
+.sv-sv-main svg{color:#9fdcf0}
+.sv-sv-main small{color:rgba(255,255,255,.72)}
+.sv-sv-main b{color:#fff;font:650 34px/1.05 var(--wp--preset--font-family--display);letter-spacing:-.01em}
+.sv-sv-more{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;background:var(--sv-line)}
+.sv-sv-more .sv-stat{background:var(--sv-surface);justify-content:flex-start}
+.sv-sv-more svg{color:var(--sv-accent)}
+.sv-dots{display:inline-flex;gap:4px}
+.sv-dots i{width:8px;height:8px;border-radius:50%;background:var(--sv-line)}
+.sv-dots[data-l="1"] i:nth-child(-n+1),.sv-dots[data-l="2"] i:nth-child(-n+2),.sv-dots[data-l="3"] i{background:var(--sv-accent)}
+@media (max-width:900px){
+	.sv-svcard{flex-direction:column;margin:-32px 10px 0}
+	.sv-svcard--flat{margin:20px 0 0}
+	.sv-sv-main .sv-stat{flex:1;min-width:0;padding:18px 20px}
+	.sv-sv-main b{font-size:28px}
+	.sv-sv-more{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto}
+	.sv-sv-more .sv-stat{padding:14px 20px}
+	.sv-sv-more .sv-stat:last-child:nth-child(odd){grid-column:1/-1}
+	.sv-sv-more svg{margin-bottom:8px;width:18px;height:18px}
+	.sv-stat b{font-size:16.5px}
+}
+@media print{.sv-svcard{margin:10px 0;box-shadow:none}.sv-sv-main{background:none;color:inherit}.sv-sv-main b,.sv-sv-main small,.sv-sv-main svg{color:#000}}

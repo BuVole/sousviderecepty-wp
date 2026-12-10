@@ -74,13 +74,40 @@ $context = [
 		</figure>
 	<?php endif; ?>
 
-	<div class="sv-svcard" <?php echo has_post_thumbnail( $post_id ) ? '' : 'style="margin-top:24px"'; ?>>
-		<?php if ( $r['temp_text'] ) : ?><div class="w"><small>Teplota lázně</small><b><?php echo esc_html( $r['temp'] ? sousvide_format_temp( $r['temp'] ) : $r['temp_text'] ); ?></b></div><?php endif; ?>
-		<?php if ( $r['sv_text'] ) : ?><div class="w"><small>Čas v lázni</small><b><?php echo esc_html( $r['sv_text'] ); ?></b></div><?php endif; ?>
-		<?php if ( $r['prep'] ) : ?><div><small>Příprava</small><b><?php echo esc_html( $r['prep'] ); ?></b></div><?php endif; ?>
-		<?php if ( $r['total'] ) : ?><div><small>Celkem</small><b><?php echo esc_html( $r['total'] ); ?></b></div><?php endif; ?>
-		<?php if ( $r['serves_text'] ) : ?><div><small>Porce</small><b><?php echo esc_html( $r['serves_text'] ); ?></b></div><?php endif; ?>
-		<?php if ( $r['difficulty'] ) : ?><div><small>Obtížnost</small><b><?php echo esc_html( $r['difficulty'] ); ?></b></div><?php endif; ?>
+	<?php
+	$sv_ico = static function ( string $k ): string {
+		$p = [
+			'temp'  => '<path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/>',
+			'time'  => '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/>',
+			'prep'  => '<path d="M4 20 15.5 8.5M14 4l6 6-3.5 3.5-6-6z"/>',
+			'total' => '<path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/>',
+			'serve' => '<path d="M3 12h18M5 12a7 7 0 0 1 14 0M12 5V3M2 16h20"/>',
+			'diff'  => '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',
+		][ $k ];
+		return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
+	};
+	$sv_level = (int) array_search( $r['difficulty'], [ 1 => 'Snadná', 2 => 'Střední', 3 => 'Náročná' ], true );
+	$sv_more  = array_filter( [
+		'prep'  => [ 'Příprava', $r['prep'] ],
+		'total' => [ 'Celkem', $r['total'] ],
+		'serve' => [ 'Porce', $r['serves_text'] ],
+		'diff'  => [ 'Obtížnost', $r['difficulty'] ],
+	], static fn( $i ) => '' !== (string) $i[1] );
+	?>
+	<div class="sv-svcard<?php echo has_post_thumbnail( $post_id ) ? '' : ' sv-svcard--flat'; ?>">
+		<?php if ( $r['temp_text'] || $r['sv_text'] ) : ?>
+		<div class="sv-sv-main">
+			<?php if ( $r['temp_text'] ) : ?><div class="sv-stat"><?php echo $sv_ico( 'temp' ); // phpcs:ignore ?><small>Teplota lázně</small><b><?php echo esc_html( $r['temp'] ? sousvide_format_temp( $r['temp'] ) : $r['temp_text'] ); ?></b></div><?php endif; ?>
+			<?php if ( $r['sv_text'] ) : ?><div class="sv-stat"><?php echo $sv_ico( 'time' ); // phpcs:ignore ?><small>Čas v lázni</small><b><?php echo esc_html( $r['sv_text'] ); ?></b></div><?php endif; ?>
+		</div>
+		<?php endif; ?>
+		<?php if ( $sv_more ) : ?>
+		<div class="sv-sv-more">
+			<?php foreach ( $sv_more as $k => $i ) : ?>
+			<div class="sv-stat"><?php echo $sv_ico( $k ); // phpcs:ignore ?><small><?php echo esc_html( $i[0] ); ?></small><b><?php echo esc_html( $i[1] ); ?><?php if ( 'diff' === $k && $sv_level ) : ?><span class="sv-dots" data-l="<?php echo $sv_level; ?>" aria-hidden="true"><i></i><i></i><i></i></span><?php endif; ?></b></div>
+			<?php endforeach; ?>
+		</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="sv-intro">
