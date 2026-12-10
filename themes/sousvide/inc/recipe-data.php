@@ -187,14 +187,17 @@ function sousvide_card_html( int $post_id, string $heading = 'h3', bool $eager =
 	if ( $r['sv_minutes'] ) {
 		$badges .= '<span class="sv-badge">⏱ ' . esc_html( sousvide_format_minutes( $r['sv_minutes'] ) ) . '</span>';
 	}
+	$likes = function_exists( 'sousvide_likes' ) ? sousvide_likes( $post_id ) : 0;
+	$like  = $likes ? '<span class="sv-card-like" aria-label="' . esc_attr( $likes . ' lidem se líbí' ) . '">♥ ' . $likes . '</span>' : '';
 	$meta = $main ? $main->name : '';
 	if ( $r['difficulty'] ) {
 		$meta .= ( $meta ? ' · ' : '' ) . $r['difficulty'];
 	}
 	return sprintf(
-		'<a class="sv-card" href="%s"><div class="ph">%s%s</div><b role="heading" aria-level="%d">%s</b>%s</a>',
+		'<a class="sv-card" href="%s"><div class="ph">%s%s%s</div><b role="heading" aria-level="%d">%s</b>%s</a>',
 		esc_url( get_permalink( $post_id ) ),
 		$img,
+		$like,
 		$badges ? '<div class="sv-badges">' . $badges . '</div>' : '',
 		'h2' === $heading ? 2 : 3,
 		esc_html( get_the_title( $post_id ) ),

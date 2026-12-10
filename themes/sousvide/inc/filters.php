@@ -61,6 +61,19 @@ function sousvide_apply_filters( array $args ): array {
 		$args['meta_key'] = '_sv_minutes';
 		$args['orderby']  = 'meta_value_num';
 		$args['order']    = 'ASC';
+	} elseif ( 'oblibene' === $sort ) {
+		// Recepty bez srdíček (bez meta) musí zůstat ve výpisu – proto LEFT JOIN přes EXISTS/NOT EXISTS.
+		$meta                 = $args['meta_query'] ?? [];
+		$meta['sv_likes_any'] = [
+			'relation' => 'OR',
+			'sv_likes' => [ 'key' => '_osetin_vote', 'compare' => 'EXISTS', 'type' => 'NUMERIC' ],
+			[ 'key' => '_osetin_vote', 'compare' => 'NOT EXISTS' ],
+		];
+		if ( ! isset( $meta['relation'] ) ) {
+			$meta['relation'] = 'AND';
+		}
+		$args['meta_query'] = $meta;
+		$args['orderby']    = [ 'sv_likes' => 'DESC', 'date' => 'DESC' ];
 	} elseif ( 'teplota' === $sort ) {
 		$args['meta_key'] = '_sv_temp_c';
 		$args['orderby']  = 'meta_value_num';

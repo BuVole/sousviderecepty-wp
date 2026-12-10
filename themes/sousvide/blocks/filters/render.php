@@ -21,6 +21,11 @@ $is_cat = is_category();
 $cur    = $is_cat ? get_queried_object()->slug : '';
 ?>
 <aside <?php echo get_block_wrapper_attributes( [ 'class' => 'sv-filters' ] ); ?> aria-label="Filtry receptů">
+	<?php $sv_sort = sanitize_key( $_GET['razeni'] ?? '' ); $sv_sargs = array_filter( [ 'surovina' => $f['surovina'], 'cas' => $f['cas'], 'teplota' => $f['teplota'] ?: '', 'strava' => $f['strava'] ] ); ?>
+	<div><h4>Řadit</h4><div class="sv-seg" role="group" aria-label="Řazení receptů">
+		<a href="<?php echo esc_url( add_query_arg( $sv_sargs, $base ) ); ?>"<?php echo 'oblibene' !== $sv_sort ? ' aria-current="true"' : ''; ?> rel="nofollow">Nejnovější</a>
+		<a href="<?php echo esc_url( add_query_arg( $sv_sargs + [ 'razeni' => 'oblibene' ], $base ) ); ?>"<?php echo 'oblibene' === $sv_sort ? ' aria-current="true"' : ''; ?> rel="nofollow">♥ Nejoblíbenější</a>
+	</div></div>
 	<?php if ( ! $is_cat || ! in_array( $cur, [ 'hovezi-maso', 'veprove-maso', 'drubez', 'ryby', 'zelenina' ], true ) ) : ?>
 	<div><h4>Surovina</h4><div class="sv-chips">
 		<?php foreach ( [ 'hovezi-maso' => 'Hovězí', 'veprove-maso' => 'Vepřové', 'drubez' => 'Drůbež', 'ryby' => 'Ryby', 'zelenina' => 'Zelenina', 'zverina-skopove-a-jehneci' => 'Zvěřina a jehněčí', 'vejce' => 'Vejce', 'dezerty' => 'Dezerty' ] as $slug => $label ) {
