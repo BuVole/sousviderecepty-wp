@@ -719,3 +719,5 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 	.sv-stat b{font-size:16.5px}
 }
 @media print{.sv-svcard{margin:10px 0;box-shadow:none}.sv-sv-main{background:none;color:inherit}.sv-sv-main b,.sv-sv-main small,.sv-sv-main svg{color:#000}}
+
+.sv-author-box{box-sizing:border-box}
