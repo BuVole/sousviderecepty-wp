@@ -43,6 +43,7 @@ add_action( 'rest_api_init', function () {
 				return [ 'count' => $count, 'liked' => $voted ];
 			}
 			update_post_meta( $id, '_osetin_vote', $count );
+			update_post_meta( $id, '_sv_likes', $count );
 			return [ 'count' => $count, 'liked' => $voted ];
 		},
 	] );

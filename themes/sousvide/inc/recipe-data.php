@@ -75,6 +75,8 @@ function sousvide_sync_numeric_meta( int $post_id ): void {
 		update_post_meta( $post_id, '_sv_temp_c', $temp );
 	}
 	update_post_meta( $post_id, '_sv_minutes', $mins );
+	$votes = array_map( 'intval', (array) get_post_meta( $post_id, '_osetin_vote' ) );
+	update_post_meta( $post_id, '_sv_likes', $votes ? max( $votes ) : 0 );
 }
 
 add_action( 'acf/save_post', function ( $post_id ) {
