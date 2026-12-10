@@ -137,7 +137,7 @@ $context = [
 						// Celý text suroviny je zapsaný v poli „množství“ – zobrazíme ho jako název.
 						[ $name, $amount ] = [ $amount, '' ];
 					}
-					$parsed = $base ? sousvide_parse_amount( $amount ) : null;
+					$parsed = ( $base && preg_match( '/\d|[½¼¾⅓⅔⅛]/u', $amount ) ) ? [ 't' => $amount ] : null;
 					?>
 					<li><label><input type="checkbox">
 						<span class="amt"<?php if ( $parsed ) { echo ' ' . wp_interactivity_data_wp_context( $parsed ) . ' data-wp-text="state.amount"'; } ?>><?php echo esc_html( $amount ); ?></span>
