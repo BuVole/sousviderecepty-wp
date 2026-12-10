@@ -40,7 +40,8 @@ function sousvide_parse_minutes( $text ): int {
 		$hit  = true;
 	}
 	if ( ! $hit && preg_match( '/(\d+)/', $s, $n ) ) {
-		$min = (int) $n[1] * 60;
+		// Holé číslo bez jednotky (starší recepty: „5“, „170“) jsou vždy minuty.
+		$min = (int) $n[1];
 	}
 	return $min;
 }
@@ -138,6 +139,15 @@ function sousvide_parse_amount( string $amount ): ?array {
 	];
 }
 
+/** Holé číslo bez jednotky („5“, „170“) zobrazit jako minuty, ostatní text beze změny. */
+function sousvide_time_text( $text ): string {
+	$t = trim( (string) $text );
+	if ( preg_match( '/^\d+$/', $t ) ) {
+		return '0' === $t ? '' : sousvide_format_minutes( (int) $t );
+	}
+	return $t;
+}
+
 /** Počet porcí z textu „6 porcí“ → 6. */
 function sousvide_servings( $text ): int {
 	return ( is_string( $text ) && preg_match( '/(\d+)/', $text, $m ) ) ? max( 1, (int) $m[1] ) : 0;
@@ -156,10 +166,10 @@ function sousvide_recipe( int $post_id ): array {
 	return $cache[ $post_id ] = [
 		'temp_text'   => trim( $temp_text ),
 		'temp'        => sousvide_parse_temp( $temp_text ),
-		'sv_text'     => trim( $sv_text ),
+		'sv_text'     => sousvide_time_text( $sv_text ),
 		'sv_minutes'  => sousvide_parse_minutes( $sv_text ),
-		'prep'        => trim( (string) sousvide_field( 'recipe_preparation_time', $post_id ) ),
-		'total'       => trim( (string) sousvide_field( 'recipe_cooking_time', $post_id ) ),
+		'prep'        => sousvide_time_text( sousvide_field( 'recipe_preparation_time', $post_id ) ),
+		'total'       => sousvide_time_text( sousvide_field( 'recipe_cooking_time', $post_id ) ),
 		'serves_text' => trim( (string) sousvide_field( 'recipe_serves', $post_id ) ),
 		'serves'      => sousvide_servings( sousvide_field( 'recipe_serves', $post_id ) ),
 		'difficulty'  => [ '1' => 'Snadná', '2' => 'Střední', '3' => 'Náročná' ][ $diff ] ?? '',
