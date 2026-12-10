@@ -1,6 +1,6 @@
-<!doctype html><html lang=cs><head><meta charset=utf-8><style>@font-face{font-family:Fraunces;font-weight:500 750;src:url(fraunces-latin.woff2)}@font-face{font-family:Fraunces;font-weight:500 750;src:url(fraunces-latin-ext.woff2);unicode-range:U+0100-024F}
-@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(fraunces-italic-latin.woff2)}@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(fraunces-italic-latin-ext.woff2);unicode-range:U+0100-024F}
-@font-face{font-family:Inter;font-weight:400 700;src:url(inter-latin.woff2)}@font-face{font-family:Inter;font-weight:400 700;src:url(inter-latin-ext.woff2);unicode-range:U+0100-024F}
+<!doctype html><html lang=cs><head><meta charset=utf-8><style>@font-face{font-family:Fraunces;font-weight:500 750;src:url(../../../themes/sousvide/assets/fonts/fraunces-latin.woff2)}@font-face{font-family:Fraunces;font-weight:500 750;src:url(../../../themes/sousvide/assets/fonts/fraunces-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(../../../themes/sousvide/assets/fonts/fraunces-italic-latin.woff2)}@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(../../../themes/sousvide/assets/fonts/fraunces-italic-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:400 700;src:url(../../../themes/sousvide/assets/fonts/inter-latin.woff2)}@font-face{font-family:Inter;font-weight:400 700;src:url(../../../themes/sousvide/assets/fonts/inter-latin-ext.woff2);unicode-range:U+0100-024F}
 *{box-sizing:border-box;margin:0}
 body{background:#fffdfa;font-family:Inter;color:#1b1a18;overflow:hidden;position:relative}
 .bgdeco{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#fbe9e7 0,transparent 45%),radial-gradient(circle at 10% 95%,#e5f2f6 0,transparent 40%)}
@@ -18,6 +18,12 @@ body{background:#fffdfa;font-family:Inter;color:#1b1a18;overflow:hidden;position
 .phone iframe{transform:scale(var(--s));transform-origin:0 0;border:0;border-radius:calc(40px);background:#fff}
 .logo{display:block}.kicker{align-self:inherit}
 
+/* Obsah obrazovky oříznout přesně na displej (jinak při posunu zajede přes rámeček). */
+.vp{position:relative;overflow:hidden;background:#fff;isolation:isolate}
+.laptop .vp{width:calc(1440px*var(--s));height:calc(900px*var(--s));border-radius:8px}
+.phone .vp{width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(44px*var(--s))}
+.laptop iframe,.phone iframe{display:block;border-radius:0}
+
 .laptop iframe.shift,.phone iframe.shift{transform:scale(var(--s)) translateY(var(--y))}
 html,body{width:1080px;height:1350px}
 
@@ -28,11 +34,11 @@ html,body{width:1080px;height:1350px}
 .laptop{position:absolute;left:-10px;top:80px;--s:.6}
 .phone{position:absolute;left:640px;top:250px;--s:.72}
 </style></head><body><div class=bgdeco></div><div class=wrap>
-<div class=txt><img class=logo src=logo.png alt=""><span class=kicker>Novinka na webu</span>
+<div class=txt><img class=logo src=../../../themes/sousvide/assets/img/logo.png alt=""><span class=kicker>Novinka na webu</span>
 <h1>Kolik stupňů?<br><em>Už žádné hádání.</em></h1>
 <p>Interaktivní tabulka teplot a časů: 100 potravin, stupně propečení a posuvník. Nastavte, na kolik máte lázeň, a hned uvidíte, co uvařit.</p>
 <span class=url>sousviderecepty.cz</span></div>
 <div class=dev>
-<div class=laptop><div class=screen><iframe class=shift style="--y:-300px" src="https://novy.sousviderecepty.cz/sous-vide-tabulka-teplot-a-casu/" width=1440 height=1200 scrolling=no></iframe></div><div class=base></div></div>
-<div class=phone><div class=pscreen><iframe class=shift style="--y:-3828px" src="https://novy.sousviderecepty.cz/" width=390 height=4672 scrolling=no></iframe></div></div>
+<div class=laptop><div class=screen><div class=vp><iframe class=shift style="--y:-375px" src="https://novy.sousviderecepty.cz/sous-vide-tabulka-teplot-a-casu/" width=1440 height=1400 scrolling=no></iframe></div></div><div class=base></div></div>
+<div class=phone><div class=pscreen><div class=vp><iframe class=shift style="--y:-3828px" src="https://novy.sousviderecepty.cz/" width=390 height=4672 scrolling=no></iframe></div></div></div>
 </div></div></body></html>

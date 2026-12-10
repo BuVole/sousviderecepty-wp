@@ -17,3 +17,9 @@ body{background:#fffdfa;font-family:Inter;color:#1b1a18;overflow:hidden;position
 .phone .pscreen{width:calc(390px*var(--s) + 22px);height:calc(844px*var(--s) + 22px);background:#1b1a18;border-radius:calc(54px*var(--s));padding:11px;box-shadow:0 40px 80px -20px rgba(40,20,10,.5);overflow:hidden}
 .phone iframe{transform:scale(var(--s));transform-origin:0 0;border:0;border-radius:calc(40px);background:#fff}
 .logo{display:block}.kicker{align-self:inherit}
+
+/* Obsah obrazovky oříznout přesně na displej (jinak při posunu zajede přes rámeček). */
+.vp{position:relative;overflow:hidden;background:#fff;isolation:isolate}
+.laptop .vp{width:calc(1440px*var(--s));height:calc(900px*var(--s));border-radius:8px}
+.phone .vp{width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(44px*var(--s))}
+.laptop iframe,.phone iframe{display:block;border-radius:0}
