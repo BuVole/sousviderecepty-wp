@@ -1,0 +1,60 @@
+<!doctype html><html lang=cs><head><meta charset=utf-8><style>
+@font-face{font-family:Fraunces;font-weight:500 750;src:url(../../themes/sousvide/assets/fonts/fraunces-latin.woff2)}@font-face{font-family:Fraunces;font-weight:500 750;src:url(../../themes/sousvide/assets/fonts/fraunces-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(../../themes/sousvide/assets/fonts/fraunces-italic-latin.woff2)}@font-face{font-family:Fraunces;font-style:italic;font-weight:500 750;src:url(../../themes/sousvide/assets/fonts/fraunces-italic-latin-ext.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:400 700;src:url(../../themes/sousvide/assets/fonts/inter-latin.woff2)}@font-face{font-family:Inter;font-weight:400 700;src:url(../../themes/sousvide/assets/fonts/inter-latin-ext.woff2);unicode-range:U+0100-024F}
+:root{--red:#b32125;--blue:#176b87;--ink:#1b1a18;--cream:#fffdfa;--dark:#1b1a18}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;background:#f3efe8;font-family:Inter;color:var(--ink);padding:56px}
+h1{font:750 44px Fraunces;letter-spacing:-.02em}
+.lead{color:#57534e;font-size:19px;margin:8px 0 40px}
+.c{background:#fff;border-radius:24px;padding:36px 40px;margin-bottom:28px;display:grid;grid-template-columns:300px 1fr;gap:36px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
+.c h2{font:700 28px Fraunces;margin-bottom:8px}.c h2 span{color:var(--red)}
+.c p{color:#57534e;font-size:15.5px;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.tile>div{white-space:nowrap}
+.tile{border-radius:16px;display:flex;align-items:center;justify-content:center;height:170px;border:1px solid #e7e1d8}
+.t-light{background:var(--cream)}.t-dark{background:var(--dark);border-color:var(--dark)}.t-mono{background:#fff}
+.small{display:flex;gap:28px;align-items:center;margin-top:16px;padding:14px 18px;background:#faf7f2;border-radius:12px;font-size:13px;color:#78716c}
+.small .hdr{display:flex;align-items:center;height:56px;padding:0 16px;background:#fff;border:1px solid #e7e1d8;border-radius:10px}
+.fav{display:flex;gap:10px;align-items:end}
+svg{display:block}
+</style></head><body>
+<h1>Nové logo Sous vide recepty – 3 směry</h1>
+<p class=lead>Každý návrh: světlá a tmavá verze, jednobarevná, logo v hlavičce (výška 32 px) a favicon 32 a 16 px. Barvy a písmo vycházejí z nového webu (Fraunces, červená #b32125, vodní modrá #176b87).</p>
+
+<!-- ===== A ===== -->
+<template id=A-mark><svg viewBox="0 0 64 64" width="WW" height="WW"><circle cx="32" cy="32" r="30" fill="var(--red)"/><path d="M6 36c6.5 0 6.5-5 13-5s6.5 5 13 5 6.5-5 13-5 6.5 5 13 5v6a30 30 0 0 1-52 0z" fill="var(--blue)"/><path d="M6 36c6.5 0 6.5-5 13-5s6.5 5 13 5 6.5-5 13-5 6.5 5 13 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="28.5" y="10" width="7" height="22" rx="3.5" fill="#fff"/><circle cx="32" cy="34" r="6.5" fill="#fff"/><circle cx="32" cy="34" r="3.5" fill="var(--red)"/><rect x="30.5" y="16" width="3" height="16" rx="1.5" fill="var(--red)"/></svg></template>
+
+<div class=c><div><h2><span>A</span> Lázeň s teploměrem</h2><p>Kruhová značka: hladina vodní lázně a teploměr – dvě věci, o kterých web je (přesná teplota a čas). Nápis klidným serifovým písmem webu. Značka funguje i samostatně jako favicon a profilovka na sítích.</p></div>
+<div><div class=row>
+<div class="tile t-light" id=A1></div><div class="tile t-dark" id=A2></div><div class="tile t-mono mono" id=A3></div></div>
+<div class=small><div class=hdr id=A4></div><span>v hlavičce, 32 px</span><div class=fav id=A5></div><span>favicon 32 / 16 px</span></div></div></div>
+
+<!-- ===== B ===== -->
+<template id=B-mark><svg viewBox="0 0 64 64" width="WW" height="WW"><rect x="2" y="2" width="60" height="60" rx="16" fill="var(--red)"/><path d="M2 40c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 10 4v6a16 16 0 0 1-16 16H18A16 16 0 0 1 2 46z" fill="var(--blue)"/><text x="32" y="37" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="700" font-size="34" fill="#fff" letter-spacing="-1">sv</text></svg></template>
+
+<div class=c><div><h2><span>B</span> Monogram „sv“</h2><p>Kompaktní čtverec s monogramem psaným kurzívou z nadpisů webu, spodní část zalitá „vodou“. Nejlépe čitelný v malých velikostech (favicon, ikona aplikace). Moderní, jednoduchý, snadno zapamatovatelný.</p></div>
+<div><div class=row>
+<div class="tile t-light" id=B1></div><div class="tile t-dark" id=B2></div><div class="tile t-mono mono" id=B3></div></div>
+<div class=small><div class=hdr id=B4></div><span>v hlavičce, 32 px</span><div class=fav id=B5></div><span>favicon 32 / 16 px</span></div></div></div>
+
+<!-- ===== C ===== -->
+<template id=C-mark><svg viewBox="0 0 64 64" width="WW" height="WW"><path d="M16 6h32a4 4 0 0 1 4 4v30a20 20 0 0 1-40 0V10a4 4 0 0 1 4-4z" fill="var(--red)"/><path d="M12 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4v10a20 20 0 0 1-40 0z" fill="var(--blue)"/><path d="M12 14h40" stroke="#fff" stroke-width="3"/><text x="32" y="52" text-anchor="middle" font-family="Fraunces" font-weight="750" font-size="15" fill="#fff">°C</text></svg></template>
+
+<div class=c><div><h2><span>C</span> Vakuový sáček</h2><p>Silueta vakuového sáčku se svárem nahoře, ponořeného do lázně, a s „°C“. Nejvíc vypráví o metodě sous vide (vakuum + voda + teplota). Nápis ve dvou řádcích, hravější a výraznější.</p></div>
+<div><div class=row>
+<div class="tile t-light" id=C1></div><div class="tile t-dark" id=C2></div><div class="tile t-mono mono" id=C3></div></div>
+<div class=small><div class=hdr id=C4></div><span>v hlavičce, 32 px</span><div class=fav id=C5></div><span>favicon 32 / 16 px</span></div></div></div>
+
+<script>
+const word=(dark,size,variant,mono)=>{const ink=dark?'#fffdfa':'#1b1a18', red=mono?ink:(dark?'#ef6a64':'#b32125');
+ if(variant==='C') return `<div style="line-height:.9"><div style="font:750 ${size*0.62}px Fraunces;letter-spacing:-.02em;color:${ink}">sous vide</div><div style="font:600 ${size*0.25}px Inter;letter-spacing:.34em;color:${red};margin-top:${size*0.06}px">RECEPTY</div></div>`;
+ return `<div style="line-height:1"><span style="font:750 ${size*0.62}px Fraunces;letter-spacing:-.02em;color:${ink}">Sous vide</span> <span style="font:500 italic ${size*0.62}px Fraunces;color:${red}">recepty</span></div>`;};
+for(const v of ['A','B','C']){const t=document.getElementById(v+'-mark').innerHTML;
+ const mark=w=>t.replace(/WW/g,w);
+ const lock=(dark,s,mono)=>{let m=mark(s); if(mono) m=m.replace(/var\(--red\)|var\(--blue\)/g,'#1b1a18'); return `<div style="display:flex;align-items:center;gap:${s*0.28}px">${m}${word(dark,s,v,mono)}</div>`;};
+ document.getElementById(v+'1').innerHTML=lock(false,48);
+ document.getElementById(v+'2').innerHTML=lock(true,48).replace(/var\(--red\)/g,'#c8302f');
+ document.getElementById(v+'3').innerHTML=lock(false,48,true);
+ document.getElementById(v+'4').innerHTML=lock(false,32);
+ document.getElementById(v+'5').innerHTML=mark(32)+mark(16);}
+</script></body></html>

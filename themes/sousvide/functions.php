@@ -65,6 +65,19 @@ add_filter( 'render_block_core/query', function ( $html ) {
 	return $html;
 } );
 
+/* Logo (monogram „sv“) jako vložené SVG – barva nápisu se řídí světlým/tmavým režimem. */
+function sousvide_logo(): string {
+	static $svg = null;
+	if ( null === $svg ) {
+		$svg = trim( (string) file_get_contents( SOUSVIDE_DIR . '/assets/img/logo.svg' ) );
+		$svg = preg_replace( '/(<svg[^>]*>)/', '$1<title>Sous vide recepty</title>', $svg, 1 );
+	}
+	return $svg;
+}
+add_shortcode( 'sv_logo', function () {
+	return '<a class="sv-brand" href="' . esc_url( home_url( '/' ) ) . '">' . sousvide_logo() . '</a>';
+} );
+
 /* Bloky šablony (dynamické, vykreslované na serveru). */
 add_action( 'init', function () {
 	foreach ( [ 'recipe', 'cook-table', 'related', 'card', 'temp-guide', 'filters', 'categories', 'banner', 'site-nav', 'author', 'author-box', 'team' ] as $block ) {

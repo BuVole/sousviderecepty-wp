@@ -9,13 +9,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
 	--sv-bg:#141312; --sv-surface:#1c1b19; --sv-soft:#23211f; --sv-soft2:#2c2a27;
-	--sv-ink:#f2efe9; --sv-muted:#a8a39b; --sv-line:#33302c;
+	--sv-ink:#f2efe9; --sv-logo-accent:#ef6a64; --sv-muted:#a8a39b; --sv-line:#33302c;
 	--sv-accent:#ec6a62; --sv-accent-ink:#1b1a18; --sv-accent-soft:#3a1f1e;
 	--sv-water:#6cc3df; --sv-water-ink:#0d2a33; --sv-water-soft:#16313a; --sv-shadow:0 12px 40px rgba(0,0,0,.4);
 	color-scheme:dark}}
 :root[data-theme=dark]{
 	--sv-bg:#141312; --sv-surface:#1c1b19; --sv-soft:#23211f; --sv-soft2:#2c2a27;
-	--sv-ink:#f2efe9; --sv-muted:#a8a39b; --sv-line:#33302c;
+	--sv-ink:#f2efe9; --sv-logo-accent:#ef6a64; --sv-muted:#a8a39b; --sv-line:#33302c;
 	--sv-accent:#ec6a62; --sv-accent-ink:#1b1a18; --sv-accent-soft:#3a1f1e;
 	--sv-water:#6cc3df; --sv-water-ink:#0d2a33; --sv-water-soft:#16313a; --sv-shadow:0 12px 40px rgba(0,0,0,.4);
 	color-scheme:dark}
@@ -721,3 +721,10 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 @media print{.sv-svcard{margin:10px 0;box-shadow:none}.sv-sv-main{background:none;color:inherit}.sv-sv-main b,.sv-sv-main small,.sv-sv-main svg{color:#000}}
 
 .sv-author-box{box-sizing:border-box}
+
+/* Logo – monogram „sv“ (prosinec 2026) */
+.sv-brand{color:var(--sv-ink)}
+.sv-logo{display:block;height:40px;width:auto}
+.sv-footer .sv-brand{display:inline-block;margin-bottom:12px}
+.sv-footer .sv-logo{height:44px}
+@media (max-width:782px){.sv-header .sv-logo{height:32px}}
