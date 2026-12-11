@@ -74,7 +74,7 @@ img{height:auto}
 .sv-sechead a{font-weight:600;white-space:nowrap;text-decoration:none}
 
 /* ===== Úvod ===== */
-.sv-home-hero h1 em{font-style:italic;color:var(--sv-accent);font-weight:500}
+.sv-home-hero h1 em,.sv-claim em{font-style:italic;color:var(--sv-accent);font-weight:500}
 .sv-bigsearch .wp-block-search__inside-wrapper{background:var(--sv-surface);border:1px solid var(--sv-line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--sv-shadow);max-width:540px}
 .sv-bigsearch .wp-block-search__input{border:0;background:none;font-size:17px;color:var(--sv-ink)}
 .sv-bigsearch .wp-block-search__button{border-radius:999px;background:var(--sv-accent);color:var(--sv-accent-ink);font-weight:600;padding:10px 20px;margin:0}
@@ -728,3 +728,7 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 .sv-footer .sv-brand{display:inline-block;margin-bottom:12px}
 .sv-footer .sv-logo{height:44px}
 @media (max-width:782px){.sv-header .sv-logo{height:32px}}
+
+/* Úvod: H1 je stálý řádek nad hláškou (SEO), hláška je odstavec ve stylu nadpisu a náhodně se střídá */
+h1.sv-eyebrow{font-family:var(--wp--preset--font-family--body);font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.09em}
+.sv-claim{font-family:var(--wp--preset--font-family--display);font-weight:750;letter-spacing:-.03em;line-height:1.05;color:var(--sv-ink);margin-top:var(--wp--style--block-gap)}
