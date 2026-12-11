@@ -732,3 +732,6 @@ h1,h2,h3,.sv-card b{text-wrap:balance}
 /* Úvod: H1 je stálý řádek nad hláškou (SEO), hláška je odstavec ve stylu nadpisu a náhodně se střídá */
 h1.sv-eyebrow{font-family:var(--wp--preset--font-family--body);font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.09em}
 .sv-claim{font-family:var(--wp--preset--font-family--display);font-weight:750;letter-spacing:-.03em;line-height:1.05;color:var(--sv-ink);margin-top:var(--wp--style--block-gap)}
+
+/* Mozaika: z 12 oblíbených ukazujeme 3 (bez JS první tři) */
+.sv-mosaic-q .wp-block-post-template>li:nth-child(n+4){display:none}

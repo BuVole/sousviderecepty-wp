@@ -53,18 +53,6 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_dequeue_style( 'widgetopts-styles' );
 }, 100 );
 
-/* Kterým Query Loopem se právě vykresluje (karta podle toho volí velikost obrázku). */
-add_filter( 'pre_render_block', function ( $pre, $parsed ) {
-	if ( 'core/query' === ( $parsed['blockName'] ?? '' ) ) {
-		$GLOBALS['sousvide_query_id'] = (int) ( $parsed['attrs']['queryId'] ?? 0 );
-	}
-	return $pre;
-}, 10, 2 );
-add_filter( 'render_block_core/query', function ( $html ) {
-	$GLOBALS['sousvide_query_id'] = 0;
-	return $html;
-} );
-
 /* Logo (monogram „sv“) jako vložené SVG – barva nápisu se řídí světlým/tmavým režimem. */
 function sousvide_logo(): string {
 	static $svg = null;
@@ -102,6 +90,27 @@ add_action( 'pre_get_posts', function ( WP_Query $q ) {
 		$q->set( 'posts_per_page', 12 );
 	}
 } );
+
+/*
+ * Úvodní stránka nahoře: 12 nejoblíbenějších receptů (podle srdíček), prohlížeč z nich náhodně ukáže 3
+ * (skript v templates/front-page.html – náhoda v prohlížeči, protože HTML je v mezipaměti).
+ * Mřížka „Nejnovější recepty“ pod tím pak začíná od úplně nejnovějšího receptu.
+ */
+add_filter( 'query_loop_block_query_vars', function ( $vars, $block ) {
+	if ( ! is_front_page() ) {
+		return $vars;
+	}
+	$cls = (string) ( $block->parsed_block['attrs']['className'] ?? '' );
+	if ( str_contains( $cls, 'sv-mosaic-q' ) ) {
+		$vars['posts_per_page'] = 12;
+		$vars['meta_key']       = '_sv_likes';
+		$vars['orderby']        = [ 'meta_value_num' => 'DESC', 'date' => 'DESC' ];
+		unset( $vars['order'] );
+	} elseif ( str_contains( $cls, 'sv-grid' ) ) {
+		$vars['offset'] = 0;
+	}
+	return $vars;
+}, 20, 2 );
 
 /* Plynulé přechody mezi stránkami (View Transitions) a přednačítání odkazů. */
 add_action( 'wp_head', function () {

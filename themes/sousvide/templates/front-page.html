@@ -20,11 +20,12 @@
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
-<!-- wp:query {"queryId":10,"query":{"perPage":3,"pages":1,"postType":"osetin_recipe","order":"desc","orderBy":"date","inherit":false},"className":"sv-mosaic-q"} -->
+<!-- wp:query {"queryId":10,"query":{"perPage":12,"pages":1,"postType":"osetin_recipe","order":"desc","orderBy":"date","inherit":false},"className":"sv-mosaic-q"} -->
 <div class="wp-block-query sv-mosaic-q"><!-- wp:post-template -->
 <!-- wp:sousvide/card /-->
 <!-- /wp:post-template --></div>
 <!-- /wp:query -->
+<!-- wp:html --><script>(function(){var u=document.querySelector('.sv-mosaic-q .wp-block-post-template');if(!u)return;var c=[].slice.call(u.children);for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=c[i];c[i]=c[j];c[j]=t}c.forEach(function(li,k){if(k<3){u.appendChild(li);var im=li.querySelector('img');if(im){im.loading='eager';if(!k){im.sizes='(max-width: 782px) 100vw, 640px';im.fetchPriority='high'}}}else li.remove()});u.classList.add('is-picked')})()</script><!-- /wp:html -->
 </div>
 <!-- /wp:column -->
 </div>
