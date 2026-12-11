@@ -34,6 +34,14 @@ wp_interactivity_state( 'sousvide/cook-table', [
 	'rows' => array_map( fn( $r ) => [ 'c' => $r['c'], 'd' => $deg_class[ $r['deg'] ] ?? '', 'st' => $r['star'], 's' => $r['s'], 't0' => $r['t0'], 't1' => $r['t1'] ], $rows ),
 	'tips' => array_column( $cats, 'tip' ),
 	'total' => count( $rows ),
+	// Výchozí hodnoty odvozeného stavu pro server: bez JavaScriptu jsou vidět všechny řádky (v prohlížeči to přebírají gettery z view.js).
+	'visible'   => true,
+	'count'     => count( $rows ),
+	'filtered'  => false,
+	'degOff'    => false,
+	'degOn'     => false,
+	'tip'       => '',
+	'tempLabel' => 'jakoukoli teplotu',
 ] );
 
 $pct_t = static fn( $t ) => max( 0, min( 100, ( $t - 40 ) / 50 * 100 ) ); // stupnice 40–90 °C

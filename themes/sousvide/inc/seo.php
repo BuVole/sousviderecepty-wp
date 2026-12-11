@@ -104,6 +104,11 @@ add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
 			$dup[] = (int) $t->term_id;
 		}
 	}
+	// Kořenová kategorie Recepty přesměrovává na /recipe/ – v sitemapě mají být jen cílové adresy.
+	$root = get_term_by( 'slug', 'recepty', 'category' );
+	if ( $root ) {
+		$dup[] = (int) $root->term_id;
+	}
 	return array_merge( (array) $ids, sousvide_thin_term_ids(), $dup );
 } );
 

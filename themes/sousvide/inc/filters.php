@@ -97,3 +97,14 @@ add_filter( 'query_loop_block_query_vars', function ( $vars, $block ) {
 	}
 	return $vars;
 }, 10, 2 );
+
+/* Prázdný výsledek filtrů: nabídnout jednoznačné „Zrušit všechny filtry“ (audit – např. drůbež + veganské). */
+add_filter( 'render_block_core/query-no-results', function ( $html ) {
+	$keys = [ 'surovina', 'cas', 'teplota', 'strava' ];
+	if ( ! array_filter( array_map( fn( $k ) => $_GET[ $k ] ?? '', $keys ) ) ) {
+		return $html;
+	}
+	$url = remove_query_arg( array_merge( $keys, [ 'paged' ] ) );
+	$url = preg_replace( '#/page/\d+/?#', '/', $url );
+	return $html . '<p><a class="wp-element-button sv-btn" href="' . esc_url( $url ) . '">× Zrušit všechny filtry</a></p>';
+} );

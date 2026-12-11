@@ -29,8 +29,19 @@ function sousvide_parse_minutes( $text ): int {
 		return 0;
 	}
 	$s   = mb_strtolower( $text );
+	// Zlomky: „1 1/2 hodiny“, „1½ h“ → 1.5; „1/2 hodiny“, „½ h“ → 0.5
+	$s   = preg_replace( [ '/(\d+)\s*(?:1\/2|½)/u', '/(?<![\d.])(?:1\/2|½)/u', '/(\d+)\s*(?:1\/4|¼)/u', '/(\d+)\s*(?:3\/4|¾)/u' ], [ '$1.5', '0.5', '$1.25', '$1.75' ], $s );
 	$min = 0;
 	$hit = false;
+	// „48:30“ → 48 h 30 min
+	if ( preg_match( '/^\D*(\d{1,3}):(\d{2})\b/u', $s, $hm ) ) {
+		return (int) $hm[1] * 60 + (int) $hm[2];
+	}
+	// „2 dny“, „1 den“, „7 - 10 dnů“, „9 dní“
+	if ( preg_match( '/(\d+(?:[.,]\d+)?)\s*(?:[-–]\s*\d+(?:[.,]\d+)?\s*)?(?:dn|den|dní|dny)/u', $s, $d ) ) {
+		$min += (int) round( (float) str_replace( ',', '.', $d[1] ) * 1440 );
+		$hit  = true;
+	}
 	if ( preg_match( '/(\d+(?:[.,]\d+)?)\s*(?:[-–]\s*\d+(?:[.,]\d+)?\s*)?(?:hod|h\b|hr)/u', $s, $h ) ) {
 		$min += (int) round( (float) str_replace( ',', '.', $h[1] ) * 60 );
 		$hit  = true;
@@ -59,6 +70,10 @@ function sousvide_format_minutes( int $m ): string {
 	}
 	if ( $m < 60 ) {
 		return $m . ' min';
+	}
+	if ( $m > 4320 ) { // nad 3 dny (nakládání, zrání) ve dnech
+		$d = (int) round( $m / 1440 );
+		return $d . ' ' . ( $d < 5 ? 'dny' : 'dní' );
 	}
 	$h = intdiv( $m, 60 );
 	$r = $m % 60;
@@ -154,6 +169,32 @@ function sousvide_time_text( $text ): string {
 	return $t;
 }
 
+/** Horní mez rozsahu v minutách („2-5 hodin“ → 300), 0 když text rozsah nemá. */
+function sousvide_parse_minutes_hi( string $text ): int {
+	$s = mb_strtolower( $text );
+	if ( preg_match( '/\d+(?:[.,]\d+)?\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*(?:hod|h\b|hr)/u', $s, $m ) ) {
+		return (int) round( (float) str_replace( ',', '.', $m[1] ) * 60 ) + ( preg_match( '/(\d+)\s*min/u', $s, $x ) ? (int) $x[1] : 0 );
+	}
+	if ( preg_match( '/\d+\s*[-–]\s*(\d+)\s*min/u', $s, $m ) ) {
+		return (int) $m[1];
+	}
+	return 0;
+}
+
+/**
+ * Celkový čas nesmí být kratší než příprava + čas v lázni (audit: karta, detail i Recipe musí sedět).
+ * Když redakce zadala celkem méně, dopočítá se; u rozsahu („2-5 hodin“) vznikne rozsah („2 h 25 min – 5 h 25 min“).
+ */
+function sousvide_total_text( string $prep, string $sv, string $total ): string {
+	$p  = sousvide_parse_minutes( $prep );
+	$lo = sousvide_parse_minutes( $sv );
+	if ( ! $lo || sousvide_parse_minutes( $total ) >= $p + $lo ) {
+		return $total;
+	}
+	$hi = sousvide_parse_minutes_hi( $sv );
+	return sousvide_format_minutes( $p + $lo ) . ( $hi > $lo ? ' – ' . sousvide_format_minutes( $p + $hi ) : '' );
+}
+
 /** Počet porcí z textu „6 porcí“ → 6. */
 function sousvide_servings( $text ): int {
 	return ( is_string( $text ) && preg_match( '/(\d+)/', $text, $m ) ) ? max( 1, (int) $m[1] ) : 0;
@@ -169,13 +210,16 @@ function sousvide_recipe( int $post_id ): array {
 	$sv_text   = (string) sousvide_field( 'recipe_just_cooking_time', $post_id );
 	$diff      = (string) sousvide_field( 'recipe_difficulty', $post_id );
 
+	$prep_text  = sousvide_time_text( sousvide_field( 'recipe_preparation_time', $post_id ) );
+	$total_text = sousvide_time_text( sousvide_field( 'recipe_cooking_time', $post_id ) );
+
 	return $cache[ $post_id ] = [
 		'temp_text'   => trim( $temp_text ),
 		'temp'        => sousvide_parse_temp( $temp_text ),
 		'sv_text'     => sousvide_time_text( $sv_text ),
 		'sv_minutes'  => sousvide_parse_minutes( $sv_text ),
-		'prep'        => sousvide_time_text( sousvide_field( 'recipe_preparation_time', $post_id ) ),
-		'total'       => sousvide_time_text( sousvide_field( 'recipe_cooking_time', $post_id ) ),
+		'prep'        => $prep_text,
+		'total'       => sousvide_total_text( $prep_text, $sv_text, $total_text ),
 		'serves_text' => trim( (string) sousvide_field( 'recipe_serves', $post_id ) ),
 		'serves'      => sousvide_servings( sousvide_field( 'recipe_serves', $post_id ) ),
 		'difficulty'  => [ '1' => 'Snadná', '2' => 'Střední', '3' => 'Náročná' ][ $diff ] ?? '',
