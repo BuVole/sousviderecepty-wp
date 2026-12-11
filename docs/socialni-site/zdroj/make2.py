@@ -34,7 +34,7 @@ html=f"""<!doctype html><html lang=cs><head><meta charset=utf-8><style>{css}
 .laptop iframe.shift,.phone iframe.shift{{transform:scale(var(--s)) translateY(var(--y))}}
 html,body{{width:{W}px;height:{H}px}}
 {lay}</style></head><body><div class=bgdeco></div><div class=wrap>
-<div class=txt><img class=logo src=../../../themes/sousvide/assets/img/logo.png alt=""><span class=kicker>Novinka na webu</span>
+<div class=txt><img class=logo src=../../logo/final/logo.svg alt=""><span class=kicker>Novinka na webu</span>
 <h1>Kolik stupňů?<br><em>Už žádné hádání.</em></h1>
 <p>Interaktivní tabulka teplot a časů: 100 potravin, stupně propečení a posuvník. Nastavte, na kolik máte lázeň, a hned uvidíte, co uvařit.</p>
 <span class=url>sousviderecepty.cz</span></div>

@@ -33,7 +33,7 @@ else:
 html=f"""<!doctype html><html lang=cs><head><meta charset=utf-8><style>{css}
 html,body{{width:{W}px;height:{H}px}}
 {lay}</style></head><body><div class=bgdeco></div><div class=wrap>
-<div class=txt><img class=logo src=../../../themes/sousvide/assets/img/logo.png alt=""><span class=kicker>Nový web je tady</span>
+<div class=txt><img class=logo src=../../logo/final/logo.svg alt=""><span class=kicker>Nový web je tady</span>
 <h1>Vařte přesně.<br><em>Každý den.</em></h1>
 <p>Přes 480 sous vide receptů s přesnou teplotou a časem, interaktivní tabulka teplot a režim vaření krok za krokem.</p>
 <span class=url>sousviderecepty.cz</span></div>
