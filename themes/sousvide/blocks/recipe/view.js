@@ -133,6 +133,8 @@ const num = ( n ) => ( Math.round( n * 10 ) / 10 ).toString().replace( '.', ',' 
 const clock = ( s ) => Math.floor( s / 3600 ) + ':' + String( Math.floor( ( s % 3600 ) / 60 ) ).padStart( 2, '0' ) + ':' + String( s % 60 ).padStart( 2, '0' );
 const timers = new Map();
 let wakeLock = null;
+let cookOpener = null; // prvek, na který se po zavření režimu vaření vrátí fokus
+const cookFocusables = () => [ ...document.querySelectorAll( '.sv-cook button:not([disabled])' ) ].filter( ( b ) => b.offsetParent !== null );
 
 const { state, actions } = store( 'sousvide/recipe', {
 	state: {
@@ -200,9 +202,11 @@ const { state, actions } = store( 'sousvide/recipe', {
 		},
 		*openCook() {
 			const c = getContext();
+			cookOpener = document.activeElement;
 			c.step = 0;
 			c.cook = true;
 			document.documentElement.style.overflow = 'hidden';
+			setTimeout( () => document.querySelector( '.sv-cook .sv-cook-top button' )?.focus(), 0 );
 			try {
 				wakeLock = yield navigator.wakeLock.request( 'screen' );
 				c.lockOk = true;
@@ -216,6 +220,8 @@ const { state, actions } = store( 'sousvide/recipe', {
 			document.documentElement.style.overflow = '';
 			wakeLock?.release();
 			wakeLock = null;
+			cookOpener?.focus?.();
+			cookOpener = null;
 		},
 		next() {
 			const c = getContext();
@@ -232,6 +238,19 @@ const { state, actions } = store( 'sousvide/recipe', {
 			if ( event.key === 'ArrowRight' ) actions.next();
 			if ( event.key === 'ArrowLeft' ) actions.prev();
 			if ( event.key === 'Escape' ) actions.closeCook();
+			if ( event.key === 'Tab' ) {
+				// Fokus zůstává uvnitř dialogu.
+				const f = cookFocusables();
+				if ( ! f.length ) return;
+				const i = f.indexOf( document.activeElement );
+				if ( event.shiftKey && i <= 0 ) {
+					event.preventDefault();
+					f[ f.length - 1 ].focus();
+				} else if ( ! event.shiftKey && ( i === -1 || i === f.length - 1 ) ) {
+					event.preventDefault();
+					f[ 0 ].focus();
+				}
+			}
 		},
 		print() {
 			window.print();

@@ -112,7 +112,22 @@ $context = [
 
 	<div class="sv-intro">
 		<div class="sv-quick"><?php echo wp_kses_post( $r['quick'] ); ?></div>
-		<aside class="sv-why"><b>Proč sous vide?</b><ul><li>Stejně propečené od kraje ke kraji</li><li>Nemůže se převařit</li><li>Šťáva ze sáčku je základ omáčky</li></ul></aside>
+		<?php
+		// Věcné poznámky podle teploty a času tohoto receptu (jen u receptů s vodní lázní).
+		$sv_notes = [];
+		if ( $r['temp'] ) {
+			$sv_notes[] = 'Lázeň drží přesně ' . sousvide_format_temp( $r['temp'] ) . ', takže je jídlo hotové stejně od kraje ke kraji.';
+		}
+		if ( $r['sv_minutes'] ) {
+			$sv_notes[] = 'Sáček vkládejte až do nahřáté lázně, čas ' . $r['sv_text'] . ' se počítá od vložení.';
+		}
+		if ( $r['temp'] && $r['temp'] <= 70 ) {
+			$sv_notes[] = 'Šťávu ze sáčku nevylévejte, je to dobrý základ omáčky.';
+		}
+		if ( $sv_notes ) :
+			?>
+		<aside class="sv-why"><b>Na co myslet</b><ul><?php foreach ( $sv_notes as $note ) : ?><li><?php echo esc_html( $note ); ?></li><?php endforeach; ?></ul></aside>
+		<?php endif; ?>
 	</div>
 
 	<div class="sv-r-body" id="postup">

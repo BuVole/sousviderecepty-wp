@@ -126,3 +126,23 @@ add_filter( 'wpseo_robots_array', function ( $robots ) {
 	}
 	return $robots;
 }, 20 );
+
+/**
+ * Affiliate a partnerské odkazy v obsahu dostanou rel="sponsored nofollow" (pokyny Googlu pro placené odkazy).
+ * Seznam domén: affiliate sítě CJ (anrdoezrs, dpbolvw, jdoqocy, tkqlhce, kqzyfj), Hamty a partner Lauben.
+ */
+add_filter( 'the_content', function ( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, '<a ' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $html;
+	}
+	$re = '~^https?://([a-z0-9-]+\.)*(anrdoezrs\.net|dpbolvw\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com|hamty\.cz|lauben\.com)(/|$)~i';
+	$p  = new WP_HTML_Tag_Processor( $html );
+	while ( $p->next_tag( 'a' ) ) {
+		$href = (string) $p->get_attribute( 'href' );
+		if ( preg_match( $re, $href ) ) {
+			$rel = preg_split( '/\s+/', strtolower( (string) $p->get_attribute( 'rel' ) ), -1, PREG_SPLIT_NO_EMPTY );
+			$p->set_attribute( 'rel', implode( ' ', array_unique( array_merge( $rel, [ 'sponsored', 'nofollow' ] ) ) ) );
+		}
+	}
+	return $p->get_updated_html();
+}, 20 );
