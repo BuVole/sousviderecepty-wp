@@ -146,3 +146,40 @@ add_filter( 'the_content', function ( $html ) {
 	}
 	return $p->get_updated_html();
 }, 20 );
+
+/**
+ * Robots.txt: kombinace filtrů (?surovina=…&cas=…) a RSS kanály štítků, kategorií a příloh
+ * jsou pro Google jen tisíce prázdných adres. Mají noindex, ale Google je i tak prochází
+ * a ubírá tím kapacitu skutečným receptům. Hlavní kanál /feed/ zůstává povolený.
+ */
+function sousvide_robots_extra(): string {
+	$lines = [];
+	foreach ( [ 'surovina', 'cas', 'teplota', 'strava', 'razeni' ] as $param ) {
+		$lines[] = "Disallow: /*?$param=";
+		$lines[] = "Disallow: /*&$param=";
+	}
+	$lines[] = 'Disallow: /*/feed/';
+	return implode( "\n", $lines ) . "\n";
+}
+
+/* Odkazy na RSS kanály jednotlivých štítků, kategorií a komentářů z hlavičky pryč. */
+remove_action( 'wp_head', 'feed_links_extra', 3 );
+
+/**
+ * Starý odkaz na článek se špatným datem (/2016/06/29/slug/ místo /2016/06/24/slug/) vede na 404.
+ * Když na 404 existuje publikovaný článek se stejným slugem, přesměrujeme na něj 301.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$name = (string) get_query_var( 'name' );
+	if ( '' === $name ) {
+		return;
+	}
+	$found = get_posts( [ 'name' => $name, 'post_type' => [ 'post', 'osetin_recipe' ], 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ] );
+	if ( $found ) {
+		wp_safe_redirect( get_permalink( $found[0] ), 301, 'sousvide' );
+		exit;
+	}
+}, 0 );

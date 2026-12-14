@@ -393,4 +393,5 @@ add_action( 'template_redirect', function () {
 }, 1 );
 
 /* Odkazy ?sv_go= nemají být v Google. */
-add_filter( 'robots_txt', fn( $out ) => $out . "\nDisallow: /?sv_go=\n" );
+// Vlastní skupina „User-agent: *“ na konci souboru (Google pravidla stejných skupin slučuje).
+add_filter( 'robots_txt', fn( $out ) => rtrim( $out ) . "\n\nUser-agent: *\nDisallow: /?sv_go=\n" . sousvide_robots_extra(), PHP_INT_MAX );
